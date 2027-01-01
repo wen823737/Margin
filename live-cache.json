@@ -1,0 +1,341 @@
+{
+  "updatedAt": "2027-01-01T18:28:55.194Z",
+  "status": [
+    {
+      "source": "Aeon RSS",
+      "ok": true,
+      "count": 20,
+      "message": "已更新 20 条"
+    },
+    {
+      "source": "BBC 6 Minute English",
+      "ok": true,
+      "count": 10,
+      "message": "已更新 10 条"
+    },
+    {
+      "source": "VOA Learning English",
+      "ok": false,
+      "count": 0,
+      "message": "HTTP 429"
+    },
+    {
+      "source": "British Council 栏目页",
+      "ok": false,
+      "count": 0,
+      "message": "请求超时"
+    }
+  ],
+  "items": [
+    {
+      "id": "srv-2452127361",
+      "kind": "listening",
+      "source": "BBC Learning English",
+      "title": "Why can alcohol make you anxious?",
+      "author": "BBC Radio",
+      "summary": "It's New Year's Eve, which for many people around the world means a party, and perhaps an alcoholic drink. Becca and Phil find out how drinking alcohol affects your brain and why it can make you feel anxious the day…",
+      "url": "http://www.bbc.co.uk/programmes/p0pvfv2d",
+      "date": "2026-12-31",
+      "audio": "http://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0pvfsg8.mp3"
+    },
+    {
+      "id": "srv-2851325837",
+      "kind": "listening",
+      "source": "BBC Learning English",
+      "title": "What makes a good gift?",
+      "author": "BBC Radio",
+      "summary": "Do you prefer to get a present you've asked for, or a surprise? Find out why a surprise gift might not be the best idea and learn some useful vocabulary. Becca and Phil talk about giving and receiving gifts for…",
+      "url": "http://www.bbc.co.uk/programmes/p0pvfs6d",
+      "date": "2026-12-24",
+      "audio": "http://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0pvfnw7.mp3"
+    },
+    {
+      "id": "srv-1968234650",
+      "kind": "listening",
+      "source": "BBC Learning English",
+      "title": "How to enjoy winter",
+      "author": "BBC Radio",
+      "summary": "What is your favourite season? Do you prefer it when it's hot, cold, dry or wet? Or perhaps you don't have a winter season where you live! Many people in the UK find the winter months hard, as they don't get as much…",
+      "url": "http://www.bbc.co.uk/programmes/p0ptq39n",
+      "date": "2026-12-17",
+      "audio": "http://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0ptq316.mp3"
+    },
+    {
+      "id": "srv-3587966101",
+      "kind": "listening",
+      "source": "BBC Learning English",
+      "title": "The future of Vietnam’s coffee",
+      "author": "BBC Radio",
+      "summary": "How many coffees have you had today? We do of course love a cup of tea in the UK, but many of us also like to drink coffee... in fact, some of us actually prefer it! But do you know where the coffee you drink is grown?…",
+      "url": "http://www.bbc.co.uk/programmes/p0psgn8p",
+      "date": "2026-12-10",
+      "audio": "http://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0psghlz.mp3"
+    },
+    {
+      "id": "srv-4147081862",
+      "kind": "listening",
+      "source": "BBC Learning English",
+      "title": "Is ignoring someone ever OK?",
+      "author": "BBC Radio",
+      "summary": "Imagine the situation… you go on a first date with someone and everything seems like it went quite well. You say you'll see each other again and you send a message trying to arrange a second date. But there's no…",
+      "url": "http://www.bbc.co.uk/programmes/p0pr6jv8",
+      "date": "2026-12-03",
+      "audio": "http://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0pr6j7k.mp3"
+    },
+    {
+      "id": "srv-2742209258",
+      "kind": "listening",
+      "source": "BBC Learning English",
+      "title": "Is Gen Z getting less intelligent?",
+      "author": "BBC Radio",
+      "summary": "When was the last time you read a physical book? For older generations, school was full of textbooks and workbooks, but for younger generations these have been replaced with laptops and tablets. But is this technology…",
+      "url": "http://www.bbc.co.uk/programmes/p0ppzy2r",
+      "date": "2026-11-26",
+      "audio": "http://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0ppzxv4.mp3"
+    },
+    {
+      "id": "srv-931460329",
+      "kind": "listening",
+      "source": "BBC Learning English",
+      "title": "Are microplastics harming us?",
+      "author": "BBC Radio",
+      "summary": "How much plastic do you use on a daily basis? And how much of it is used to package or prepare food? Recently, scientists are becoming increasingly concerned that microplastics, tiny bits of plastic invisible to the…",
+      "url": "http://www.bbc.co.uk/programmes/p0pnt62q",
+      "date": "2026-11-19",
+      "audio": "http://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0pnsz8p.mp3"
+    },
+    {
+      "id": "srv-2930963976",
+      "kind": "listening",
+      "source": "BBC Learning English",
+      "title": "Learning from different generations",
+      "author": "BBC Radio",
+      "summary": "When you were younger, did you have a special bond with your grandparents? Many of us develop particularly close attachments with older family members, but did you know that this ability for the oldest and youngest of…",
+      "url": "http://www.bbc.co.uk/programmes/p0pmkr5c",
+      "date": "2026-11-12",
+      "audio": "http://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0pmkqml.mp3"
+    },
+    {
+      "id": "srv-4109942529",
+      "kind": "listening",
+      "source": "BBC Learning English",
+      "title": "Could vaccines cure cancer?",
+      "author": "BBC Radio",
+      "summary": "When was the last time you had a vaccination, and what was it for? Many of us get vaccinations when we are children or when we go travelling, but did you know that scientists have been developing vaccines that can be…",
+      "url": "http://www.bbc.co.uk/programmes/p0pldm3h",
+      "date": "2026-11-05",
+      "audio": "http://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0pldlfg.mp3"
+    },
+    {
+      "id": "srv-607201158",
+      "kind": "listening",
+      "source": "BBC Learning English",
+      "title": "Is aircon the answer to a heating world?",
+      "author": "BBC Radio",
+      "summary": "Do you ever feel it is too hot to sleep? With climate change gradually increasing world temperatures, people across the world are becoming increasingly affected by hot weather. In many locations, air conditioning is…",
+      "url": "http://www.bbc.co.uk/programmes/p0pk7d0p",
+      "date": "2026-10-29",
+      "audio": "http://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0pk7c8b.mp3"
+    },
+    {
+      "id": "srv-580490150",
+      "kind": "video",
+      "source": "Aeon",
+      "title": "Gatorville",
+      "author": "Aeon Video",
+      "summary": "As Lily enters her teens, she and her little brother Bodhi ponder their shifting bond and life beyond Colorado’s high desert - by Aeon Video Watch on Aeon",
+      "url": "https://aeon.co/videos/on-an-alligator-sanctuary-two-siblings-feel-the-pangs-of-growing-up",
+      "date": ""
+    },
+    {
+      "id": "srv-3775162898",
+      "kind": "article",
+      "source": "Aeon",
+      "title": "What is a non-foolish risk?",
+      "author": "Duncan Pritchard",
+      "summary": "Everybody weighs up risks, whether trivial or life-changing. Here’s a radically better way to understand what risk is - by Duncan Pritchard Read on Aeon",
+      "url": "https://aeon.co/essays/to-flourish-you-need-the-right-theory-of-risk",
+      "date": ""
+    },
+    {
+      "id": "srv-3334563003",
+      "kind": "video",
+      "source": "Aeon",
+      "title": "Penny, here",
+      "author": "Aeon Video",
+      "summary": "On California’s wild coast, a free-spirited nonagenarian greets old age with Persian poetry and improvised piano - by Aeon Video Watch on Aeon",
+      "url": "https://aeon.co/videos/life-itself-seems-a-long-mystical-poem-for-95-year-old-penny",
+      "date": ""
+    },
+    {
+      "id": "srv-1646886503",
+      "kind": "article",
+      "source": "Aeon",
+      "title": "Mapping our dynamic minds",
+      "author": "Morten L Kringelbach & Gustavo Deco",
+      "summary": "Whole-brain modelling promises a cartography of the turbulent, efficient patterns that make emotion and thought possible - by Morten L Kringelbach & Gustavo Deco Read on Aeon",
+      "url": "https://aeon.co/essays/how-whole-brain-models-map-our-turbulent-consciousness",
+      "date": ""
+    },
+    {
+      "id": "srv-2149963842",
+      "kind": "video",
+      "source": "Aeon",
+      "title": "Lost and found",
+      "author": "Aeon Video",
+      "summary": "Follow the Rohingya refugee who reconnects children and parents torn apart amid the chaos of fleeing violence in Myanmar - by Aeon Video Watch on Aeon",
+      "url": "https://aeon.co/videos/the-man-reuniting-families-in-the-worlds-largest-refugee-camp",
+      "date": ""
+    },
+    {
+      "id": "srv-2156895",
+      "kind": "article",
+      "source": "Aeon",
+      "title": "The hominin in the mirror",
+      "author": "Peter Sahlins",
+      "summary": "Our lesser doppelganger, a liminal figure between nature and culture, the Neanderthal has always been ‘good to think with’ - by Peter Sahlins Read on Aeon",
+      "url": "https://aeon.co/essays/what-the-science-and-fiction-of-neanderthals-says-about-us",
+      "date": ""
+    },
+    {
+      "id": "srv-1905998053",
+      "kind": "article",
+      "source": "Aeon",
+      "title": "Doulas at the threshold",
+      "author": "Sunni Hart",
+      "summary": "The war over childbirth pits safety against sovereignty. I’m a doula, and I’ve learned that each side sees only half the risk - by Sunni Hart Read on Aeon",
+      "url": "https://aeon.co/essays/the-work-of-a-doula-is-not-as-midwife-or-doctor-but-witness",
+      "date": ""
+    },
+    {
+      "id": "srv-782108749",
+      "kind": "video",
+      "source": "Aeon",
+      "title": "The search for dark matter",
+      "author": "Aeon Video",
+      "summary": "Something is holding galaxies together, and we know an awful lot about it, but we still don’t know what it actually is - by Aeon Video Watch on Aeon",
+      "url": "https://aeon.co/videos/a-mystery-particle-hidden-black-holes-five-theories-of-dark-matter",
+      "date": ""
+    },
+    {
+      "id": "srv-508458013",
+      "kind": "article",
+      "source": "Aeon",
+      "title": "The afterlife of certainty",
+      "author": "Henrick Karoliszyn",
+      "summary": "In 1997, 39 members of Heaven’s Gate killed themselves to board a spacecraft. Two ex-members still believe they made it. Why? - by Henrick Karoliszyn Read on Aeon",
+      "url": "https://aeon.co/essays/how-the-heavens-gate-cult-survived-its-own-mass-suicide",
+      "date": ""
+    },
+    {
+      "id": "srv-147947529",
+      "kind": "video",
+      "source": "Aeon",
+      "title": "Plato’s ship of state",
+      "author": "Aeon Video",
+      "summary": "For Plato, the state was a ship ruled by the power of persuasion rather than the art of navigation – sound familiar? - by Aeon Video Watch on Aeon",
+      "url": "https://aeon.co/videos/why-plato-believed-charisma-would-steer-democracy-into-tyranny",
+      "date": ""
+    },
+    {
+      "id": "srv-532730284",
+      "kind": "article",
+      "source": "Aeon",
+      "title": "Structural limits",
+      "author": "Gregor Greslehner",
+      "summary": "AlphaFold is AI’s greatest gift to science. But predicting a protein’s shape is not the same as understanding why it folds - by Gregor Greslehner Read on Aeon",
+      "url": "https://aeon.co/essays/ai-is-a-good-scientific-tool-no-more-but-also-no-less",
+      "date": ""
+    },
+    {
+      "id": "srv-4041147670",
+      "kind": "video",
+      "source": "Aeon",
+      "title": "Do forests feel?",
+      "author": "Aeon Video",
+      "summary": "From family networks to the wisdom of age, the study of plant intelligence is now testing the limits of Western science - by Aeon Video Watch on Aeon",
+      "url": "https://aeon.co/videos/why-scientists-are-asking-a-once-taboo-question-are-plants-conscious",
+      "date": ""
+    },
+    {
+      "id": "srv-971982113",
+      "kind": "article",
+      "source": "Aeon",
+      "title": "Liberal absolutism",
+      "author": "Harvey Neptune",
+      "summary": "The great and misunderstood Louis Hartz warned that American liberalism, held as a national faith, leaves no room for dissent - by Harvey Neptune Read on Aeon",
+      "url": "https://aeon.co/essays/louis-hartzs-critique-of-the-liberal-tradition-in-america",
+      "date": ""
+    },
+    {
+      "id": "srv-1343895778",
+      "kind": "article",
+      "source": "Aeon",
+      "title": "The vindication of Ernst Mach?",
+      "author": "Katharine Mullen",
+      "summary": "Is physics meant to describe reality – or only what we observe? His explosive quarrel with Max Planck may finally be settled - by Katharine Mullen Read on Aeon",
+      "url": "https://aeon.co/essays/mach-vs-planck-the-feud-over-whether-reality-exists-without-us",
+      "date": ""
+    },
+    {
+      "id": "srv-3049566897",
+      "kind": "video",
+      "source": "Aeon",
+      "title": "Ani",
+      "author": "Aeon Video",
+      "summary": "To help the dead in their journey to reincarnation, these Tibetan nuns work, pray, and keep a light burning day and night - by Aeon Video Watch on Aeon",
+      "url": "https://aeon.co/videos/step-inside-a-himalayan-monastery-where-work-and-prayer-become-one",
+      "date": ""
+    },
+    {
+      "id": "srv-2030268914",
+      "kind": "article",
+      "source": "Aeon",
+      "title": "Our vital systems",
+      "author": "Nathalie Pettorelli",
+      "summary": "The world runs on ecosystems. But most nations cannot say which they have, where they are, or whether they’re failing - by Nathalie Pettorelli Read on Aeon",
+      "url": "https://aeon.co/essays/why-do-so-few-nations-know-which-ecosystems-they-have",
+      "date": ""
+    },
+    {
+      "id": "srv-1776618845",
+      "kind": "video",
+      "source": "Aeon",
+      "title": "The mystery of ‘Green Arabia’",
+      "author": "Aeon Video",
+      "summary": "This ‘Empty Quarter’ of the world is teaching us that ancient humans were looking for more than just the right climate - by Aeon Video Watch on Aeon",
+      "url": "https://aeon.co/videos/why-did-we-avoid-once-lush-landscapes-a-new-theory-of-human-migration",
+      "date": ""
+    },
+    {
+      "id": "srv-1279891777",
+      "kind": "article",
+      "source": "Aeon",
+      "title": "The whole of capitalism",
+      "author": "Sven Beckert",
+      "summary": "The economic order that made the modern world is as much Asian as European. Only its full history can explain the present - by Sven Beckert Read on Aeon",
+      "url": "https://aeon.co/essays/we-need-to-rethink-global-capitalism-to-see-asias-role",
+      "date": ""
+    },
+    {
+      "id": "srv-3383372717",
+      "kind": "video",
+      "source": "Aeon",
+      "title": "The roots weaver",
+      "author": "Aeon Video",
+      "summary": "Ordinary blades of grass are transformed into works of art in the patient and skilled hands of this Indigenous artist - by Aeon Video Watch on Aeon",
+      "url": "https://aeon.co/videos/dexterity-yields-beauty-in-the-ancient-indigenous-art-of-grass-weaving",
+      "date": ""
+    },
+    {
+      "id": "srv-1873504188",
+      "kind": "article",
+      "source": "Aeon",
+      "title": "Permission to belong",
+      "author": "Ambihai Akilan",
+      "summary": "From Mullaitivu to Vancouver Island, refugees are welcomed by people and detained by states. Who should get to decide? - by Ambihai Akilan Read on Aeon",
+      "url": "https://aeon.co/essays/deciding-who-belongs-is-not-a-states-prerogative",
+      "date": ""
+    }
+  ]
+}
