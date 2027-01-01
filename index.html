@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>页边 · Margin — 每天一点，读进英文的缝隙里</title>
+  <meta name="description" content="页边 Margin：为四六级与好奇心准备的英语自学小站。精选 Aeon、British Council、BBC、VOA 视频、新闻、文章，配点击查词、逐篇仿写批改与主题/日常听力。">
+  <meta name="theme-color" content="#1f4d3a">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="页边">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231f4d3a'/%3E%3Cpath d='M18 14h28v38l-14-9-14 9z' fill='%23f7f1e5'/%3E%3Cpath d='M24 25h16M24 32h11' stroke='%23c1582f' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles-app.css">
+</head>
+<body>
+  <a class="skip-link" href="#app">跳到主要内容</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#/" aria-label="页边 Margin 首页">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="28" height="28"><rect width="32" height="32" rx="8" fill="currentColor"/><path d="M9 7h14v19l-7-4.5L9 26z" fill="#f7f1e5"/><path d="M12.5 13h7M12.5 17h4.5" stroke="#c1582f" stroke-width="1.8" stroke-linecap="round"/></svg>
+        </span>
+        <span class="brand-text">页边 <em>Margin</em></span>
+      </a>
+      <nav class="site-nav" aria-label="主导航">
+        <a href="#/videos" data-nav="videos">视频</a>
+        <a href="#/news" data-nav="news">新闻</a>
+        <a href="#/articles" data-nav="articles">文章</a>
+        <a href="#/listening" data-nav="listening">听力</a>
+        <a href="#/notebook" data-nav="notebook">我的页边</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="app" class="container" tabindex="-1">
+    <noscript>
+      <div class="empty-card" style="margin:40px 0">
+        <h2>需要启用 JavaScript</h2>
+        <p>页边的查词弹窗、写作批改和听力播放都在浏览器本地运行，请启用 JavaScript 后刷新页面。</p>
+      </div>
+    </noscript>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>页边 · Margin</strong>
+        <p>学习记录默认保存在本机，可在「我的页边」开启云端同步。</p>
+      </div>
+      <div class="footer-links">
+        <a href="https://aeon.co" target="_blank" rel="noopener noreferrer">Aeon</a>
+        <a href="https://learnenglish.britishcouncil.org" target="_blank" rel="noopener noreferrer">British Council</a>
+        <a href="https://www.bbc.co.uk/learningenglish" target="_blank" rel="noopener noreferrer">BBC Learning English</a>
+        <a href="https://learningenglish.voanews.com" target="_blank" rel="noopener noreferrer">VOA Learning English</a>
+      </div>
+      <p class="footer-note">内容版权归原作者与来源网站所有，站内仅作学习导览与链接。</p>
+    </div>
+  </footer>
+
+  <div id="exprBackdrop" class="sheet-backdrop" hidden></div>
+  <aside id="exprPopover" class="expr-popover" role="dialog" aria-label="表达释义" hidden></aside>
+  <div id="selCard" class="sel-card" role="dialog" aria-label="划词翻译" hidden>
+    <button type="button" class="sel-close" data-sel-close aria-label="关闭翻译">×</button>
+    <div class="sel-card-inner"></div>
+  </div>
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="data-core.js"></script>
+  <script src="data-videos-1.js"></script>
+  <script src="data-videos-2.js"></script>
+  <script src="data-videos-3.js"></script>
+  <script src="data-articles-1.js"></script>
+  <script src="data-articles-2.js"></script>
+  <script src="data-articles-3.js"></script>
+  <script src="data-news-1.js"></script>
+  <script src="data-news-2.js"></script>
+  <script src="data-listening-1.js"></script>
+  <script src="data-listening-2.js"></script>
+  <script src="data-listening-mid.js"></script>
+  <script src="data-listening-3.js"></script>
+  <script src="data-live.js"></script>
+  <script src="core.js"></script>
+  <script src="ocr.js"></script>
+  <script src="sync.js"></script>
+  <script src="coach.js"></script>
+  <script src="coach-ui.js"></script>
+  <script src="views-media.js"></script>
+  <script src="views-reader.js"></script>
+  <script src="views-listen.js"></script>
+  <script src="views-notebook.js"></script>
+  <script src="pwa.js"></script>
+  <script src="boot.js"></script>
+</body>
+</html>

@@ -1,0 +1,51 @@
+{
+  "name": "页边 · Margin",
+  "short_name": "页边",
+  "description": "为四六级与好奇心准备的英语自学小站：视频、新闻、文章、仿写批改与听力。",
+  "lang": "zh-CN",
+  "dir": "ltr",
+  "start_url": "./index.html#/",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f7f1e5",
+  "theme_color": "#1f4d3a",
+  "categories": ["education", "productivity"],
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "读文章",
+      "short_name": "文章",
+      "url": "./index.html#/articles"
+    },
+    {
+      "name": "练听力",
+      "short_name": "听力",
+      "url": "./index.html#/listening"
+    },
+    {
+      "name": "我的页边",
+      "short_name": "我的",
+      "url": "./index.html#/notebook"
+    }
+  ]
+}

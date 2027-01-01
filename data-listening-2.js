@@ -1,0 +1,186 @@
+/* 页边 · Margin — 听力：日常对话 */
+window.MARGIN_LISTENING = window.MARGIN_LISTENING || [];
+
+window.MARGIN_LISTENING.push(
+  {
+    id: 'daily-coffee',
+    title: 'At the café',
+    zh: '在咖啡店点单',
+    category: 'daily',
+    topic: '日常 · 咖啡店',
+    level: 'A2–B1',
+    accent: 'en-US',
+    sourceNote: '页边原创日常对话。',
+    summaryZh: '点一杯燕麦拿铁：听懂咖啡店里最常用的问句与回答——for here or to go、lightly sweetened、keep the change。',
+    sentences: [
+      { speaker: 'Barista', text: 'Hi there! What can I get started for you today?', zh: '你好！今天想点些什么？' },
+      { speaker: 'Leo', text: 'Hi. Could I have a medium latte, please?', zh: '你好，请给我一杯中杯拿铁。' },
+      { speaker: 'Barista', text: 'Sure. Would you like regular milk or oat milk?', zh: '好的。要普通牛奶还是燕麦奶？' },
+      { speaker: 'Leo', text: 'Oat milk, please. And could you make it lightly sweetened?', zh: '燕麦奶。能做得微甜一点吗？' },
+      { speaker: 'Barista', text: 'No problem. Is that for here or to go?', zh: '没问题。在这儿喝还是带走？' },
+      { speaker: 'Leo', text: 'To go, please.', zh: '带走。' },
+      { speaker: 'Barista', text: 'That’ll be five twenty. Cash or card?', zh: '一共五块二。现金还是刷卡？' },
+      { speaker: 'Leo', text: 'Card. Here you go. Oh, and keep the change.', zh: '刷卡。给你。哦，不用找零了。' },
+      { speaker: 'Barista', text: 'Thanks so much! Your latte will be ready in just a minute.', zh: '太谢谢了！你的拿铁马上就好。' },
+      { speaker: 'Leo', text: 'Great, thank you.', zh: '好的，谢谢。' },
+      { speaker: 'Barista', text: 'Here you are – a medium oat latte, lightly sweetened. Have a good one!', zh: '给你——中杯燕麦拿铁，微甜。祝你今天愉快！' },
+      { speaker: 'Leo', text: 'You too. Thanks!', zh: '你也是，谢谢！' }
+    ],
+    phrases: [
+      { en: 'What can I get started for you?', zh: '（店员）请问您想点什么？', note: '比 What would you like 更随意的咖啡店常用问法。' },
+      { en: 'oat milk', zh: '燕麦奶' },
+      { en: 'lightly sweetened', zh: '微甜的，少糖的' },
+      { en: 'for here or to go', zh: '堂食还是外带', note: '英式英语常说 eat in or takeaway。' },
+      { en: 'keep the change', zh: '不用找零了' },
+      { en: 'Have a good one!', zh: '祝你今天愉快！（口语告别）' }
+    ],
+    tip: '美式发音里 to go 的 /t/ 常变成闪音，听起来像 “də go”；“That’ll be...” 是报价格的地道说法，注意听连读。'
+  },
+  {
+    id: 'daily-library',
+    title: 'The book that isn’t there',
+    zh: '想借的书被借走了',
+    category: 'daily',
+    topic: '日常 · 图书馆',
+    level: 'B1',
+    accent: 'en-GB',
+    sourceNote: '页边原创日常对话。',
+    summaryZh: '想借的书不在架上？学会“预约、续借、投还书箱”的英文说法，以及英式礼貌口头禅 I’m afraid。',
+    sentences: [
+      { speaker: 'Nadia', text: 'Excuse me, I’m looking for a book called The Long Season. Is it in yet?', zh: '打扰一下，我在找一本叫《漫长的季节》的书。还回来了吗？' },
+      { speaker: 'Librarian', text: 'Let me check. Ah, I’m afraid it’s checked out at the moment.', zh: '我查一下。啊，很遗憾，它目前被借走了。' },
+      { speaker: 'Nadia', text: 'Oh no. Do you know when it’s due back?', zh: '不是吧。你知道它什么时候该还回来吗？' },
+      { speaker: 'Librarian', text: 'It should be back by Friday. Would you like me to put a hold on it for you?', zh: '周五之前应该会还。要我帮你预约保留吗？' },
+      { speaker: 'Nadia', text: 'Yes, please. How long can I keep it once I get it?', zh: '好的，麻烦了。拿到之后我能借多久？' },
+      { speaker: 'Librarian', text: 'Three weeks, and you can renew it online twice if nobody else is waiting.', zh: '三周；如果没别人在等，你可以在网上续借两次。' },
+      { speaker: 'Nadia', text: 'Perfect. I’m also returning this one – it’s a bit late, I’m afraid.', zh: '太好了。我还要还这本——恐怕有点逾期了。' },
+      { speaker: 'Librarian', text: 'That’s all right. Just drop it in the drop box over there.', zh: '没关系。放进那边的还书箱就行。' },
+      { speaker: 'Nadia', text: 'Thanks. Oh, one last thing – do you have a quiet room I can book?', zh: '谢谢。哦，最后一件事——有可以预约的安静自习室吗？' },
+      { speaker: 'Librarian', text: 'We do. You can reserve one on the website. You’re all set.', zh: '有的。你可以在网站上预约。都办好了。' },
+      { speaker: 'Nadia', text: 'Great. I’ll drop in again on Friday, then.', zh: '太好了。那我周五再来。' },
+      { speaker: 'Librarian', text: 'See you then. Have a lovely day!', zh: '到时见。祝你今天愉快！' }
+    ],
+    phrases: [
+      { en: 'checked out', zh: '（书）已被借出' },
+      { en: 'due back', zh: '应归还的；到期归还', note: 'be due back by Friday 周五前应还。' },
+      { en: 'put a hold on it', zh: '预约保留（某本书）' },
+      { en: 'renew', zh: '续借；续期' },
+      { en: 'I’m afraid...', zh: '很遗憾……（礼貌地说坏消息）', note: '不是“我害怕”，而是委婉表达歉意或遗憾。' },
+      { en: 'drop box', zh: '（还书）投放箱' },
+      { en: 'one last thing', zh: '最后一件事' },
+      { en: 'You’re all set.', zh: '都办好了；你可以走了。' },
+      { en: 'drop in', zh: '顺便来访，再来一趟' }
+    ],
+    tip: '这是英式对话：at the moment 的 /t/ 常不发音，听起来像 “a’ the moment”。注意 “I’m afraid” 在不同句子里都表示礼貌的遗憾，而不是害怕。'
+  },
+  {
+    id: 'daily-dorm',
+    title: 'The dishes in the sink',
+    zh: '宿舍水槽里的碗碟',
+    category: 'daily',
+    topic: '日常 · 宿舍',
+    level: 'B1',
+    accent: 'en-US',
+    sourceNote: '页边原创日常对话。',
+    summaryZh: '室友三天没洗碗，怎么用英文“不伤和气地抱怨”？学会 get on my nerves、that’s on me、pull your weight 等口语表达。',
+    sentences: [
+      { speaker: 'Mia', text: 'Hey Sam, can we talk about the dishes in the sink?', zh: '嘿，山姆，我们能聊聊水槽里的碗碟吗？' },
+      { speaker: 'Sam', text: 'Oh – yeah. I’ve been meaning to wash them. I’ve just been swamped with midterms.', zh: '哦——好啊。我一直想洗的，只是被期中考试忙坏了。' },
+      { speaker: 'Mia', text: 'I get it. But it’s been three days, and it’s starting to get on my nerves.', zh: '我理解。但已经三天了，我开始有点受不了了。' },
+      { speaker: 'Sam', text: 'That’s fair. I’m sorry. That’s on me.', zh: '你说得对，抱歉，是我的问题。' },
+      { speaker: 'Mia', text: 'It’s okay. Maybe we could take turns? One day each?', zh: '没关系。要不我们轮流？一人一天？' },
+      { speaker: 'Sam', text: 'Good idea. I’ll wash up now, and you can do tomorrow.', zh: '好主意。我现在就洗，明天你来。' },
+      { speaker: 'Mia', text: 'Deal. And if one of us is really slammed, just say so.', zh: '成交。要是谁真的忙不过来，就说一声。' },
+      { speaker: 'Sam', text: 'Right. Otherwise the dishes will pile up, and we’ll never hear the end of it from the others.', zh: '对。不然碗碟越堆越多，其他人会没完没了地念叨我们。' },
+      { speaker: 'Mia', text: 'Exactly. Everyone has to pull their weight.', zh: '没错，每个人都得出自己那份力。' },
+      { speaker: 'Sam', text: 'No arguments here. I’ll do the sink right now.', zh: '没意见。我现在就去收拾水槽。' },
+      { speaker: 'Mia', text: 'Thanks, Sam. I owe you one.', zh: '谢谢，山姆。我欠你一个人情。' },
+      { speaker: 'Sam', text: 'You don’t. It’s my turn anyway.', zh: '别这么说，本来就轮到我。' }
+    ],
+    phrases: [
+      { en: 'mean to do sth', zh: '打算做某事（常指一直想做却没做）' },
+      { en: 'be swamped with', zh: '被……忙得不可开交' },
+      { en: 'get on my nerves', zh: '让我心烦，惹恼我' },
+      { en: 'That’s on me.', zh: '是我的错 / 算我的。' },
+      { en: 'take turns', zh: '轮流' },
+      { en: 'wash up', zh: '洗碗；洗餐具' },
+      { en: 'slammed', zh: '忙得不可开交（口语）' },
+      { en: 'pile up', zh: '堆积起来' },
+      { en: 'pull your weight', zh: '尽自己的一份力' },
+      { en: 'hear the end of it', zh: '被反复唠叨 / 没完没了地听人数落', note: '常与 never 连用：you’ll never hear the end of it。' }
+    ],
+    tip: '注意 “I’ve been meaning to...” 的现在完成进行时，表示“一直打算却没做”；“That’s fair / That’s on me” 是英语室友沟通中非常自然、不伤和气的认错方式。'
+  },
+  {
+    id: 'daily-rain',
+    title: 'Caught in the rain',
+    zh: '街角躲雨',
+    category: 'daily',
+    topic: '日常 · 街头',
+    level: 'A2–B1',
+    accent: 'en-GB',
+    sourceNote: '页边原创日常对话。',
+    summaryZh: '和陌生人一起躲雨，是最自然的英文寒暄现场：It’s really coming down、Tell me about it、soaked through、right on cue。',
+    sentences: [
+      { speaker: 'Stranger', text: 'Oh, it’s really coming down, isn’t it?', zh: '哎呀，雨下得真大，是吧？' },
+      { speaker: 'Ivy', text: 'Tell me about it! I didn’t bring an umbrella.', zh: '可不是嘛！我还没带伞。' },
+      { speaker: 'Stranger', text: 'Neither did I. The forecast said it would pour all morning.', zh: '我也没带。天气预报说整个上午都会下大雨。' },
+      { speaker: 'Ivy', text: 'I was hoping it would let up by now.', zh: '我还以为这会儿雨会小一点。' },
+      { speaker: 'Stranger', text: 'Fingers crossed. I’m soaked through.', zh: '但愿吧。我都湿透了。' },
+      { speaker: 'Ivy', text: 'Here, you can stand under this awning a bit. It’s a bit drier over here.', zh: '来，你可以在这块雨棚下站一会儿。这边干一点。' },
+      { speaker: 'Stranger', text: 'Thank you, that’s kind of you.', zh: '谢谢，你真好。' },
+      { speaker: 'Ivy', text: 'Looks like it’s easing off a little.', zh: '看起来雨小了一点。' },
+      { speaker: 'Stranger', text: 'Right on cue! I think I can make a run for it now.', zh: '来得正是时候！我想我现在可以冲过去了。' },
+      { speaker: 'Ivy', text: 'Go on, then. After you.', zh: '那你先走吧。' },
+      { speaker: 'Stranger', text: 'Thanks again. Have a good one!', zh: '再次感谢。祝你愉快！' },
+      { speaker: 'Ivy', text: 'You too. Stay dry!', zh: '你也是，别淋湿了！' }
+    ],
+    phrases: [
+      { en: 'come down', zh: '（雨）下起来，倾泻', note: 'It’s really coming down. = 雨下得真大。' },
+      { en: 'pour', zh: '倾盆而下，下大雨' },
+      { en: 'Tell me about it!', zh: '可不是嘛！（表示强烈同感）' },
+      { en: 'let up', zh: '（雨、风等）减弱，停下来' },
+      { en: 'fingers crossed', zh: '但愿如此；祈祷好运' },
+      { en: 'soaked through', zh: '浑身湿透' },
+      { en: 'ease off', zh: '缓和，减弱' },
+      { en: 'right on cue', zh: '恰好在这时；来得正是时候' },
+      { en: 'after you', zh: '您先请' }
+    ],
+    tip: '“It’s coming down” 和 “It’s pouring” 都是下大雨的地道说法；“Tell me about it!” 不是让对方讲讲，而是强烈附和：“可不是嘛！”'
+  },
+  {
+    id: 'daily-club',
+    title: 'The club interview',
+    zh: '校报社团面试',
+    category: 'daily',
+    topic: '日常 · 社团面试',
+    level: 'B1–B2',
+    accent: 'en-US',
+    sourceNote: '页边原创日常对话。',
+    summaryZh: '参加校报社团面试：聊经历、讲选题思路、面对“时间紧”的追问。积累 on the side、pitch a story、carry the story、stand out。',
+    sentences: [
+      { speaker: 'Interviewer', text: 'Thanks for coming in, Jun. Tell me a little about yourself.', zh: '谢谢你过来，小俊。先简单介绍一下自己吧。' },
+      { speaker: 'Jun', text: 'Sure. I’m a first-year student, and I write short film reviews on the side.', zh: '好的。我是大一学生，业余会写一些短影评。' },
+      { speaker: 'Interviewer', text: 'Nice. Why do you want to join the campus paper?', zh: '不错。你为什么想加入校报？' },
+      { speaker: 'Jun', text: 'I love telling stories, and I’d like to learn how to pitch a story in a proper newsroom.', zh: '我喜欢讲故事，也想学学在真正的编辑部里怎样报选题。' },
+      { speaker: 'Interviewer', text: 'We usually ask new members to cover small events first. How would you go about that?', zh: '我们通常先让新成员报道小活动。你会怎么做？' },
+      { speaker: 'Jun', text: 'I’d talk to the organisers, find one detail that nobody else notices, and build the piece around it.', zh: '我会先和主办方聊，找到一个别人没注意到的细节，再围绕它来写。' },
+      { speaker: 'Interviewer', text: 'Interesting. The deadline is tight, though – two days per story. Can you carry the story in that time?', zh: '有意思。不过截稿很紧——每篇两天。你能在这段时间里把稿子撑下来吗？' },
+      { speaker: 'Jun', text: 'I think so. I’d send the draft early, so the editor has time to give feedback.', zh: '我想可以。我会早点交初稿，这样编辑有时间给反馈。' },
+      { speaker: 'Interviewer', text: 'Good answer. We’d like to try you out on one story this week.', zh: '回答得好。这周我们想让你试写一篇。' },
+      { speaker: 'Jun', text: 'That sounds great. Thank you!', zh: '太好了，谢谢！' },
+      { speaker: 'Interviewer', text: 'Don’t thank me yet. The editor is tough. But if you can make your piece stand out, you’re in.', zh: '先别谢我。编辑很严格。要是你的稿子能脱颖而出，你就留下。' },
+      { speaker: 'Jun', text: 'Challenge accepted. I’ll get started right away.', zh: '接受挑战。我马上开始。' }
+    ],
+    phrases: [
+      { en: 'on the side', zh: '作为副业；业余顺手做' },
+      { en: 'pitch a story', zh: '向编辑报选题', note: '新闻与内容行业常用：pitch an idea / a story。' },
+      { en: 'go about (sth)', zh: '着手做，处理（某事）', note: 'How would you go about that? 你会怎么着手？' },
+      { en: 'tight', zh: '（时间）紧的', note: 'The deadline is tight. 截稿时间很紧。' },
+      { en: 'carry the story', zh: '把报道撑下来、完成', note: '这里 carry 指独立承担并完成一篇稿子。' },
+      { en: 'try you out', zh: '试用你，让你试一试' },
+      { en: 'stand out', zh: '脱颖而出，显眼' }
+    ],
+    tip: '听第 5、7 句的面试追问：How would you go about that? / Can you carry the story in that time? 注意用 “I’d...” 表示假设性的做法，回答更自然。'
+  }
+);

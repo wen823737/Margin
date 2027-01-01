@@ -1,0 +1,119 @@
+/* 页边 · Margin — 精选短片（一） */
+window.MARGIN_VIDEOS = window.MARGIN_VIDEOS || [];
+
+window.MARGIN_VIDEOS.push(
+  {
+    id: 'to-know-a-place',
+    title: 'To know a place',
+    zhTitle: '用一生去认识一个地方',
+    heading: 'Why it takes more than a lifetime to truly understand a single meadow',
+    source: 'Aeon',
+    sourceUrl: 'https://aeon.co/videos/why-it-takes-more-than-a-lifetime-to-truly-understand-a-single-meadow',
+    embed: { type: 'vimeo', id: '1026937707' },
+    poster: 'https://images.aeonmedia.co/images/df42e584-3b96-4960-9a13-2ed48599d820/to-know-a-place-landscape-1-v2.jpg?width=1600&quality=75&format=auto',
+    duration: '11 min',
+    date: '2024-11-21',
+    topic: '自然 · 时间',
+    group: 'nature',
+    level: 'B2',
+    blurbZh: '生态学家 David Inouye 在科罗拉多高山的草甸上度过了五十多个夏天，如今带着儿子和孙女一起走同一条小路。',
+    blurbEn: 'An ecologist returns to the same meadow for more than fifty summers – now with his son and granddaughter beside him.',
+    credits: 'Director: Brendan Young · Aeon Video',
+    whyWatch: '全片几乎没有旁白轰炸，只有草甸、蜂鸟和一位老人慢慢说出的观察。留意那些关于“时间尺度”的英文表达：当一件事以 generations 而不是 hours 计算，你的句子也会跟着安静下来。',
+    subtitles: {
+      note: '学习字幕稿 · 关键句与表达，编辑整理，非逐字转写',
+      lines: [
+        { en: 'A meadow looks the same every summer — until you have watched it for fifty of them.', zh: '一片草甸每年夏天看上去都差不多——除非你已经连续看了五十个夏天。' },
+        { en: 'David Inouye first came to this valley as a young ecologist. He never really left.', zh: '大卫·伊努耶年轻时作为生态学家第一次来到这座山谷，此后便再没有真正离开。' },
+        { en: 'He knows which flower opens first, which hummingbird returns, and which dry year will be followed by a quiet one.', zh: '他知道哪一朵花最先开放，哪一只蜂鸟会回来，也知道哪一个干旱之年之后会跟着一个安静之年。' },
+        { en: 'The land keeps a record, but it is written slowly, in generations of plants and animals.', zh: '这片土地一直在记录，只是写得很慢，以植物和动物的一代代更替为笔迹。' },
+        { en: 'Now he walks these paths with his son and his granddaughter beside him.', zh: '如今，他走在这条小路上，身边是他的儿子和孙女。' },
+        { en: 'What they are learning cannot be rushed. A place reveals itself across a lifetime — and then asks for one more summer.', zh: '他们正在学的东西急不得。一个地方要用一生才肯显露自己——然后还会再向你要一个夏天。' }
+      ],
+      words: [
+        { en: 'meadow', zh: '草甸，草地' },
+        { en: 'ecologist', zh: '生态学家' },
+        { en: 'hummingbird', zh: '蜂鸟' },
+        { en: 'a dry year', zh: '干旱之年' },
+        { en: 'in generations', zh: '一代又一代地' },
+        { en: 'reveal itself', zh: '显露自身，展现本来面目' },
+        { en: 'across a lifetime', zh: '穷尽一生' }
+      ]
+    }
+  },
+  {
+    id: 'plato-ship',
+    title: 'Plato’s ship of state',
+    zhTitle: '柏拉图的“国家之船”',
+    heading: 'Why Plato believed charisma would steer democracy into tyranny',
+    source: 'Aeon · TED-Ed',
+    sourceUrl: 'https://aeon.co/videos/why-plato-believed-charisma-would-steer-democracy-into-tyranny',
+    embed: { type: 'youtube', id: 'QyRqlTV60zM' },
+    poster: 'https://images.aeonmedia.co/images/616e35fa-bb7d-4a22-8e27-e7254899a16d/platos-ship-of-state-landscape-1.jpg?width=1600&quality=75&format=auto',
+    duration: '6 min',
+    date: '2026-12-16',
+    topic: '哲学 · 政治',
+    group: 'ideas',
+    level: 'B2–C1',
+    blurbZh: '如果把国家比作一艘船，谁才配掌舵？柏拉图用“船喻”解释：为什么讨好众人的雄辩家，可能把民主引向暴政。',
+    blurbEn: 'For Plato, the state was a ship ruled by the power of persuasion rather than the art of navigation – sound familiar?',
+    credits: 'Director: Luis Torres · Writer: Michael Vazquez · TED-Ed for Aeon Video',
+    whyWatch: '6 分钟把《理想国》里最著名的比喻讲得清楚又好看。适合积累政治与修辞类词汇：charisma、flattery、persuasion、navigation、tyranny，以及 “on deck” 这种生动的介词短语。',
+    subtitles: {
+      note: '学习字幕稿 · 关键句与表达，编辑整理，非逐字转写',
+      lines: [
+        { en: 'Imagine a ship at sea. Who should be allowed to steer it?', zh: '想象一艘航行在海上的船。谁才配来掌舵？' },
+        { en: 'Plato’s answer was radical: not the loudest voice on deck, but the one who has studied the stars, the winds and the waves.', zh: '柏拉图的回答很激进：不是甲板上嗓门最大的人，而是研究过星辰、风与海浪的人。' },
+        { en: 'A democracy, he warned, can be charmed by a persuasive speaker who flatters the crowd.', zh: '他警告说，民主制度可能被一个讨好众人的雄辩家所迷惑。' },
+        { en: 'Charisma, in his telling, is not the same thing as navigation.', zh: '在他看来，个人魅力并不等于航海术。' },
+        { en: 'The question is older than Athens, and it has never really gone away.', zh: '这个问题比雅典还要古老，而且从未真正消失。' }
+      ],
+      words: [
+        { en: 'steer', zh: '掌舵；引导' },
+        { en: 'radical', zh: '激进的，根本性的' },
+        { en: 'on deck', zh: '在甲板上' },
+        { en: 'flatter', zh: '奉承，讨好' },
+        { en: 'charisma', zh: '个人魅力，感召力' },
+        { en: 'persuasion', zh: '说服，劝说' },
+        { en: 'navigation', zh: '航海术；导航' },
+        { en: 'tyranny', zh: '暴政，专制' }
+      ]
+    }
+  },
+  {
+    id: 'grasshopper',
+    title: 'Cricket, grasshopper and beetle jumps',
+    zhTitle: '慢镜头里的蚱蜢之跃',
+    heading: 'In slo-mo, grasshopper leaps are a thing of rare biological beauty',
+    source: 'Aeon · Ant Lab',
+    sourceUrl: 'https://aeon.co/videos/in-slo-mo-grasshopper-leaps-are-a-thing-of-rare-biological-beauty',
+    embed: { type: 'youtube', id: 'Wr8mGF4P188' },
+    poster: 'https://images.aeonmedia.co/images/e023e0de-c5ec-4219-8149-7996ae890eb0/cricket_-grasshopper-and-beetle-jumps-landscape-1.jpg?width=1600&quality=75&format=auto',
+    duration: '6 min',
+    date: '2026-11-30',
+    topic: '自然 · 生物',
+    group: 'nature',
+    level: 'B1–B2',
+    blurbZh: '高速摄影把一次不到一秒的起跳拉长成一场慢动作芭蕾：后腿像拉满的弓，能量在瞬间释放。',
+    blurbEn: 'High-speed cameras turn a fraction of a second into a slow ballet of springs and levers.',
+    credits: 'Video by Ant Lab (Adrian Smith / Insect Research Lab) for Aeon Video',
+    whyWatch: '画面极美，英文也短小好懂。看完可以顺手记住一组描述动作与力学的词：spring、lever、drawn bow、a fraction of a second。下次写“难忘的瞬间”，它们比 very fast 好用得多。',
+    subtitles: {
+      note: '学习字幕稿 · 关键句与表达，编辑整理，非逐字转写',
+      lines: [
+        { en: 'A grasshopper does not look like an athlete. Until you slow time down.', zh: '蚱蜢看起来不像运动员——除非你把时间放慢。' },
+        { en: 'At thousands of frames per second, a single leap becomes a slow ballet of springs and levers.', zh: '在每秒数千帧的画面里，一次跳跃变成了一场由弹簧与杠杆构成的慢速芭蕾。' },
+        { en: 'Its hind legs store energy like a drawn bow, then release it in a fraction of a second.', zh: '它的后腿像一张拉满的弓一样储存能量，再在几分之一秒内释放出来。' },
+        { en: 'The insect does not need to think about the physics. It simply jumps.', zh: '昆虫不需要思考物理原理，它只管跳。' }
+      ],
+      words: [
+        { en: 'hind legs', zh: '后腿' },
+        { en: 'spring', zh: '弹簧' },
+        { en: 'lever', zh: '杠杆' },
+        { en: 'a drawn bow', zh: '拉满的弓' },
+        { en: 'a fraction of a second', zh: '几分之一秒' },
+        { en: 'leap', zh: '跳跃' }
+      ]
+    }
+  }
+);
