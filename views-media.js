@@ -37,7 +37,9 @@
     var curated = M.curatedUrls();
     return M.live.getItems().filter(function (it) {
       if (kind && it.kind !== kind) return false;
-      return !curated[normUrl(it.url)];
+      if (curated[normUrl(it.url)]) return false;
+      if (M.marks.isRead(it.id)) return false;
+      return true;
     });
   }
 
@@ -61,16 +63,33 @@
 
   function liveItemCard(it) {
     return '' +
-      '<a class="live-item" href="' + esc(it.url) + '" target="_blank" rel="noopener noreferrer">' +
-        '<div class="live-item-top">' +
-          '<span class="live-kind k-' + esc(it.kind) + '">' + esc(KIND_LABEL[it.kind] || '外链') + '</span>' +
-          '<span class="live-source">' + esc(it.source) + '</span>' +
-          '<span class="live-date">' + esc(M.fmtDateShort(it.date || '')) + '</span>' +
+      '<article class="live-item">' +
+        '<a class="live-item-link" href="' + esc(it.url) + '" target="_blank" rel="noopener noreferrer">' +
+          '<div class="live-item-top">' +
+            '<span class="live-kind k-' + esc(it.kind) + '">' + esc(KIND_LABEL[it.kind] || '外链') + '</span>' +
+            '<span class="live-source">' + esc(it.source) + '</span>' +
+            '<span class="live-date">' + esc(M.fmtDateShort(it.date || '')) + '</span>' +
+          '</div>' +
+          '<h3>' + esc(it.title) + '</h3>' +
+          (it.summary ? '<p>' + esc(clip(it.summary, 118)) + '</p>' : '') +
+          '<span class="live-ext">去原站阅读 / 收听 ↗</span>' +
+        '</a>' +
+        '<div class="live-item-actions">' +
+          '<button type="button" class="live-read-btn" data-live-read="' + esc(it.id) + '">看过 · 隐藏</button>' +
         '</div>' +
-        '<h3>' + esc(it.title) + '</h3>' +
-        (it.summary ? '<p>' + esc(clip(it.summary, 118)) + '</p>' : '') +
-        '<span class="live-ext">去原站阅读 / 收听 ↗</span>' +
-      '</a>';
+      '</article>';
+  }
+
+  function externalVideoStrip() {
+    var items = freshLive('video');
+    return '' +
+      '<section class="section external-section">' +
+        '<div class="section-head"><div><div class="section-kicker">最新更新</div><h2>站外最新视频</h2></div></div>' +
+        liveStatusHtml() +
+        (items.length
+          ? '<div class="live-grid">' + items.slice(0, 6).map(liveItemCard).join('') + '</div>'
+          : '<div class="empty-note">暂无未看的站外视频条目，点击“检查更新”获取。</div>') +
+      '</section>';
   }
 
   function getBatch() {
@@ -84,6 +103,15 @@
     if (!list || !list.length) return null;
     var h = M.hashStr(M.todayKey() + '|' + salt);
     return list[(h + batchN) % list.length];
+  }
+
+  function dailyPickUnseen(list, salt, batchN, isDone) {
+    var arr = list || [];
+    if (!arr.length) return null;
+    var pool = arr.filter(function (it) { return !isDone(it); });
+    if (!pool.length) pool = arr;
+    var h = M.hashStr(M.todayKey() + '|' + salt);
+    return pool[(h + batchN) % pool.length];
   }
 
   function notFoundOut(title) {
@@ -105,19 +133,23 @@
     var date = M.todayKey();
     var quotes = M.data.quotes || [];
     var q = dailyPick(quotes, 'quote', 0) || { en: '', zh: '', by: '', from: '' };
-    var vp = dailyPick(M.data.videos, 'video', batch.n);
+    var vp = dailyPickUnseen(M.data.videos, 'video', batch.n, function (v) { return M.marks.isWatched(v.id); });
     var newsPool = (M.data.news || []).concat(M.data.briefs || []);
-    var np = dailyPick(newsPool, 'news', batch.n);
-    var ap = dailyPick(M.data.articles, 'article', batch.n);
-    var lp = dailyPick(M.data.listening, 'listen', batch.n);
+    var np = dailyPickUnseen(newsPool, 'news', batch.n, function (n) { return M.marks.isRead(n.id); });
+    var ap = dailyPickUnseen(M.data.articles, 'article', batch.n, function (a) { return M.marks.isRead(a.id); });
+    var lp = dailyPickUnseen(M.data.listening, 'listen', batch.n, function (l) { return M.marks.isListened(l.id); });
 
     var vocab = M.vocab.all();
     var readIds = M.store.get(M.K.read, []);
     var listenedIds = M.store.get(M.K.listened, []);
+    var watchedN = readIds.filter(function (id) { return id.indexOf('video:') === 0; }).length;
+    var readN = readIds.filter(function (id) {
+      return id.indexOf('video:') !== 0 && !!(M.find.reading(id) || M.find.newsItem(id));
+    }).length;
     var drafts = M.getDrafts();
     var stats = [
       { n: vocab.length, label: '收藏表达' },
-      { n: readIds.length, label: '读完文章 / 新闻' },
+      { n: readN + watchedN, label: '读完 / 看完' },
       { n: listenedIds.length, label: '听完听力课' },
       { n: Object.keys(drafts).length, label: '仿写草稿' }
     ];
@@ -129,7 +161,7 @@
     var liveItems = freshLive(null).slice(0, 6);
     var liveHtml = liveItems.length
       ? '<div class="live-grid">' + liveItems.map(liveItemCard).join('') + '</div>'
-      : '<div class="empty-note">暂无站外新条目，点击“检查更新”获取。</div>';
+      : '<div class="empty-note">暂无未看的站外新条目，点击“检查更新”获取。</div>';
 
     var picks = [
       {
@@ -201,7 +233,7 @@
         '<div class="listen-teaser-grid">' +
           (lp ? '' +
             '<a class="listen-teaser" href="#/listening/' + esc(lp.id) + '">' +
-              '<div class="lt-top"><span class="lt-chip">' + (lp.category === 'daily' ? '日常对话' : '主题精听') + '</span><span>' + esc(lp.level) + ' · ' + accentLabel(lp.accent) + ' · ' + lp.sentences.length + ' 句</span></div>' +
+              '<div class="lt-top"><span class="lt-chip">' + (lp.category === 'daily' ? '日常英语' : '主题精听') + '</span><span>' + esc(lp.level) + ' · ' + accentLabel(lp.accent) + ' · ' + lp.sentences.length + ' 句</span></div>' +
               '<h3>' + esc(lp.title) + '</h3>' +
               '<div class="lt-zh">' + esc(lp.zh) + '</div>' +
               '<p>' + esc(clip(lp.summaryZh || '', 116)) + '</p>' +
@@ -209,7 +241,7 @@
             '</a>' : '') +
           '<div class="listen-paths">' +
             '<div class="lp-item"><div class="lp-info"><b>主题精听</b><span>' + themedN + ' 课</span></div><a class="btn btn-ghost btn-sm" href="#/listening">去看看</a></div>' +
-            '<div class="lp-item"><div class="lp-info"><b>日常对话</b><span>' + dailyN + ' 课</span></div><a class="btn btn-ghost btn-sm" href="#/listening">去看看</a></div>' +
+            '<div class="lp-item"><div class="lp-info"><b>日常英语</b><span>' + dailyN + ' 课</span></div><a class="btn btn-ghost btn-sm" href="#/listening">去看看</a></div>' +
             '<div class="lp-item"><div class="lp-info"><b>站外原声</b><span>BBC · VOA</span></div><a class="btn btn-ghost btn-sm" href="#/listening">打开原声</a></div>' +
           '</div>' +
         '</div>' +
@@ -238,24 +270,23 @@
   }
 
   /* ================= 视频列表 ================= */
+  var videoShowDone = false;
+
   function videosView() {
     var all = (M.data.videos || []).slice().sort(function (a, b) { return String(b.date).localeCompare(String(a.date)); });
-    var list = all.filter(function (v) { return videoGroup === 'all' || v.group === videoGroup; });
-    var readSet = {};
-    var html = '' +
-      '<section class="page-head">' +
-        '<div class="eyebrow">视频 · Videos</div>' +
-        '<h1>看一段短片，<br>把耳朵交给英语。</h1>' +
-      '</section>' +
-      '<div class="filter-row" role="group" aria-label="按主题筛选视频">' +
-        VIDEO_GROUPS.map(function (g) {
-          return '<button type="button" class="filter-chip' + (videoGroup === g.key ? ' is-active' : '') + '" data-vgroup="' + g.key + '">' + g.label + '</button>';
-        }).join('') +
-      '</div>' +
-      '<div class="video-grid">' +
+    var doneN = all.filter(function (v) { return M.marks.isWatched(v.id); }).length;
+    var base = videoShowDone ? all : all.filter(function (v) { return !M.marks.isWatched(v.id); });
+    var list = base.filter(function (v) { return videoGroup === 'all' || v.group === videoGroup; });
+    var toggleChip = doneN
+      ? '<button type="button" class="filter-chip filter-chip-toggle' + (videoShowDone ? ' is-active' : '') + '" data-vshowdone="1" aria-pressed="' + (videoShowDone ? 'true' : 'false') + '">含已看 ' + doneN + '</button>'
+      : '';
+    var emptyHtml;
+    if (list.length) {
+      emptyHtml = '<div class="video-grid">' +
         list.map(function (v) {
+          var done = M.marks.isWatched(v.id);
           return '' +
-            '<a class="video-card" href="#/videos/' + esc(v.id) + '">' +
+            '<a class="video-card' + (done ? ' is-done' : '') + '" href="#/videos/' + esc(v.id) + '">' +
               '<div class="video-thumb">' +
                 (v.poster ? '<img loading="lazy" src="' + esc(v.poster) + '" alt="" onerror="this.style.display=\'none\'">' : '') +
                 '<span class="thumb-dur">' + esc(v.duration) + '</span>' +
@@ -267,11 +298,29 @@
                 '<h3>' + esc(v.title) + '</h3>' +
                 '<div class="video-zh">' + esc(v.zhTitle) + '</div>' +
                 '<p>' + esc(clip(v.blurbZh || '', 86)) + '</p>' +
-                '<div class="video-card-foot"><span>' + esc(GROUP_LABEL[v.group] || v.topic) + '</span><span>学习字幕稿</span></div>' +
+                '<div class="video-card-foot"><span>' + esc(GROUP_LABEL[v.group] || v.topic) + '</span>' +
+                  (done ? '<span class="done-tag">已看 ✓</span>' : '<span>精读稿</span>') + '</div>' +
               '</div>' +
             '</a>';
         }).join('') +
       '</div>';
+    } else if (all.length && !videoShowDone && doneN === all.length) {
+      emptyHtml = '<div class="empty-note">内置短片已全部看完 ✓ 下方“站外最新视频”还有新内容，也可以把已看过的重新打开复习。<div class="empty-actions"><button type="button" class="btn btn-ghost btn-sm" data-vshowdone="1">显示已看</button></div></div>';
+    } else {
+      emptyHtml = '<div class="empty-note">这个筛选下暂时没有未看的短片。' + (doneN ? '<div class="empty-actions"><button type="button" class="btn btn-ghost btn-sm" data-vshowdone="1">显示已看</button></div>' : '') + '</div>';
+    }
+    var html = '' +
+      '<section class="page-head">' +
+        '<div class="eyebrow">视频 · Videos</div>' +
+        '<h1>看一段短片，<br>把耳朵交给英语。</h1>' +
+      '</section>' +
+      '<div class="filter-row" role="group" aria-label="按主题筛选视频">' +
+        VIDEO_GROUPS.map(function (g) {
+          return '<button type="button" class="filter-chip' + (videoGroup === g.key ? ' is-active' : '') + '" data-vgroup="' + g.key + '">' + g.label + '</button>';
+        }).join('') + toggleChip +
+      '</div>' +
+      emptyHtml +
+      externalVideoStrip();
 
     return {
       title: '视频',
@@ -280,6 +329,13 @@
         app.querySelectorAll('[data-vgroup]').forEach(function (btn) {
           btn.addEventListener('click', function () {
             videoGroup = btn.getAttribute('data-vgroup');
+            M.handleRoute.keepScroll = true;
+            M.handleRoute();
+          });
+        });
+        app.querySelectorAll('[data-vshowdone]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            videoShowDone = !videoShowDone;
             M.handleRoute.keepScroll = true;
             M.handleRoute();
           });
@@ -321,10 +377,38 @@
     var subs = v.subtitles || { note: '', lines: [], words: [] };
     var comp = COMPANIONS[v.id];
     var origin = /^https?:/.test(location.protocol) ? location.origin : '';
+    var watched = M.marks.isWatched(v.id);
+
+    var ytId = (v.embed && v.embed.type === 'youtube') ? v.embed.id : '';
+    var vimeoId = (v.embed && v.embed.type === 'vimeo') ? v.embed.id : '';
+    var officialLinks = [];
+    if (ytId) officialLinks.push({
+      href: 'https://www.youtube.com/watch?v=' + encodeURIComponent(ytId),
+      label: 'YouTube 官方完整字幕稿 ↗',
+      hint: '打开后点视频下方“更多…”→“显示字幕稿”（Show transcript）；字幕设置里可自动翻译成中文。'
+    });
+    if (v.lessonUrl) officialLinks.push({
+      href: v.lessonUrl,
+      label: 'TED-Ed 原课页 ↗',
+      hint: 'TED-Ed 官方课程页，提供多语言字幕与课程资料。'
+    });
+    if (vimeoId) officialLinks.push({
+      href: 'https://vimeo.com/' + encodeURIComponent(vimeoId),
+      label: 'Vimeo 原片 ↗',
+      hint: '若上传者提供了字幕，可在播放器里用 CC 开启；上方“字幕”开关也会自动请求 Vimeo 原生字幕。'
+    });
+    if (v.sourceUrl) officialLinks.push({
+      href: v.sourceUrl,
+      label: 'Aeon 原页 ↗',
+      hint: '原片介绍、创作者信息与官方播放器。'
+    });
 
     var html = '' +
       '<div class="reader-top">' +
         '<a class="back-link" href="#/videos">← 全部视频</a>' +
+        '<div class="reader-tools">' +
+          '<button type="button" class="btn btn-ghost btn-sm js-watched-toggle' + (watched ? ' is-read' : '') + '" aria-pressed="' + (watched ? 'true' : 'false') + '">' + (watched ? '已看过 ✓' : '标记看过') + '</button>' +
+        '</div>' +
       '</div>' +
       '<header class="video-head">' +
         '<div class="eyebrow">' + esc(v.source) + ' · ' + esc(v.topic) + ' · ' + esc(v.level) + ' · ' + esc(v.duration) + '</div>' +
@@ -349,9 +433,30 @@
             '<div class="fallback-actions">' +
               (v.sourceUrl ? '<a class="btn btn-primary btn-sm" href="' + esc(v.sourceUrl) + '" target="_blank" rel="noopener noreferrer">去来源网站观看 ↗</a>' : '') +
               '<button type="button" class="btn btn-ghost btn-sm" id="fallbackWait">继续等待</button>' +
-              '<button type="button" class="btn btn-ghost btn-sm" id="fallbackSubs">用学习字幕稿学习 ↓</button>' +
+              '<button type="button" class="btn btn-ghost btn-sm" id="fallbackSubs">用精读稿学习 ↓</button>' +
             '</div>' +
           '</div>' +
+        '</div>' +
+      '</section>' +
+
+      '<section class="full-script" id="fullScript" aria-label="完整中英字幕稿">' +
+        '<div class="subs-title">完整中英字幕稿</div>' +
+        '<p class="full-script-note">原片完整逐字稿属 Aeon / TED-Ed / Pioneer Works 的版权内容，这里不转存；可点下方官方入口看完整稿，或在播放器里开启原生字幕。也可以把自己从官方页面复制的字幕放在下方“我的字幕稿”里（仅保存在当前浏览器，不上传云端）。下面的“精读稿”是编辑整理的浓缩中英对照稿（非逐字），删去语气词与重复，保留影片内容主线与关键表达。若原片没有旁白或未上传字幕，则不存在逐字稿。</p>' +
+        '<div class="official-links">' +
+          officialLinks.map(function (l) {
+            return '<a class="official-link" href="' + esc(l.href) + '" target="_blank" rel="noopener noreferrer">' +
+              '<b>' + esc(l.label) + '</b>' +
+              (l.hint ? '<span>' + esc(l.hint) + '</span>' : '') +
+            '</a>';
+          }).join('') +
+        '</div>' +
+        '<div class="user-script" id="userScript">' +
+          '<div class="user-script-head">' +
+            '<b>我的字幕稿</b>' +
+            '<span class="user-script-tag">仅存本机</span>' +
+            '<span class="user-script-count" id="userScriptCount"></span>' +
+          '</div>' +
+          '<div id="userScriptBody"></div>' +
         '</div>' +
       '</section>' +
 
@@ -361,12 +466,15 @@
           '<span class="switch" aria-hidden="true"></span>' +
           '<span class="switch-label">字幕 <b id="subState">开启</b></span>' +
         '</label>' +
-        '<span class="cc-status" id="ccStatus">学习字幕稿已就绪</span>' +
+        '<span class="cc-status" id="ccStatus">精读稿已就绪</span>' +
       '</div>' +
 
-      '<section class="study-subs" id="studySubs" aria-label="学习字幕稿">' +
+      '<section class="study-subs" id="studySubs" aria-label="精读稿">' +
         '<div class="subs-head">' +
-          '<div class="subs-title">学习字幕稿</div>' +
+          '<div>' +
+            '<div class="subs-title">精读稿 <span class="subs-tag">浓缩</span></div>' +
+            (subs.note ? '<div class="subs-note">' + esc(subs.note) + '</div>' : '') +
+          '</div>' +
           '<label class="mini-check"><input type="checkbox" id="zhToggle" checked><span>显示中文</span></label>' +
         '</div>' +
         '<ol class="sub-lines" id="subLines">' +
@@ -415,8 +523,154 @@
     return {
       title: v.title,
       html: html,
-      bind: function (app) { bindVideo(app, v, subs, origin); }
+      bind: function (app) {
+        bindVideo(app, v, subs, origin);
+        bindWatchedToggle(app, v);
+        bindUserScript(app, v);
+      }
     };
+  }
+
+  function bindWatchedToggle(app, v) {
+    var btn = app.querySelector('.js-watched-toggle');
+    if (!btn) return;
+    btn.addEventListener('click', function () {
+      var now = !M.marks.isWatched(v.id);
+      M.marks.setWatched(v.id, now);
+      btn.classList.toggle('is-read', now);
+      btn.setAttribute('aria-pressed', now ? 'true' : 'false');
+      btn.textContent = now ? '已看过 ✓' : '标记看过';
+      M.showToast(now ? '已标记为看过' : '已取消看过标记');
+    });
+  }
+
+  function cleanSubtitleText(raw) {
+    var text = String(raw || '').replace(/^\uFEFF/, '').replace(/\r\n?/g, '\n');
+    var out = [];
+    text.split('\n').forEach(function (line) {
+      var s = line.trim();
+      if (!s) return;
+      if (/^WEBVTT/i.test(s) || /^NOTE(\s|$)/i.test(s) || /^STYLE(\s|$)/i.test(s)) return;
+      if (/^\d+$/.test(s)) return;
+      if (/^\d{1,2}:\d{2}(:\d{2})?[.,]\d{1,3}\s*-->\s*\d{1,2}:\d{2}(:\d{2})?[.,]\d{1,3}/.test(s)) return;
+      s = s.replace(/^\d{1,2}:\d{2}(?::\d{2})?\s+/, '');
+      s = s.replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&')
+        .replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"')
+        .replace(/&#0?39;|&#x27;|&apos;/g, "'").replace(/\s+/g, ' ').trim();
+      if (!s) return;
+      if (out.length && out[out.length - 1].toLowerCase() === s.toLowerCase()) return;
+      out.push(s);
+    });
+    var merged = [];
+    out.forEach(function (s) {
+      var last = merged[merged.length - 1];
+      if (last && !/[.!?;:。！？…"”’']$/.test(last) && (last + ' ' + s).length <= 260) {
+        merged[merged.length - 1] = last + ' ' + s;
+      } else {
+        merged.push(s);
+      }
+    });
+    return merged;
+  }
+
+  function bindUserScript(app, v) {
+    var root = app.querySelector('#userScript');
+    var body = app.querySelector('#userScriptBody');
+    var countEl = app.querySelector('#userScriptCount');
+    if (!root || !body) return;
+    var editing = false;
+
+    function readRaw() {
+      var map = M.store.get(M.K.userSubs, {});
+      if (!map || typeof map !== 'object' || Array.isArray(map)) return '';
+      return typeof map[v.id] === 'string' ? map[v.id] : '';
+    }
+    function writeRaw(text) {
+      var map = M.store.get(M.K.userSubs, {});
+      if (!map || typeof map !== 'object' || Array.isArray(map)) map = {};
+      if (String(text || '').trim()) map[v.id] = String(text);
+      else delete map[v.id];
+      M.store.set(M.K.userSubs, map);
+    }
+    function render() {
+      var raw = readRaw();
+      if (!raw && !editing) editing = true;
+      if (countEl) countEl.textContent = raw ? '已保存' : '';
+      if (!editing && raw) {
+        var lines = cleanSubtitleText(raw);
+        body.innerHTML =
+          '<div class="user-script-tools">' +
+            '<button type="button" class="btn btn-ghost btn-sm" id="userScriptEdit">编辑 / 替换</button>' +
+            '<button type="button" class="btn btn-text btn-sm btn-danger-text" id="userScriptClear">清空</button>' +
+          '</div>' +
+          '<div class="user-script-lines">' + (lines.length
+            ? lines.map(function (l) { return '<p class="user-sub-line">' + esc(l) + '</p>'; }).join('')
+            : '<p class="empty-inline">没有识别到可用字幕行。</p>') + '</div>';
+        if (countEl) countEl.textContent = '共 ' + lines.length + ' 段';
+        return;
+      }
+      body.innerHTML =
+        '<p class="user-script-hint">从 YouTube「显示字幕稿」、TED-Ed 或 Vimeo 复制完整字幕，或导入 SRT / VTT 文件；保存后只存在当前浏览器，不上传、不同步。</p>' +
+        '<textarea id="userScriptInput" class="user-script-input" rows="6" placeholder="粘贴英文字幕或 SRT / VTT 内容…" spellcheck="false">' + esc(raw) + '</textarea>' +
+        '<div class="user-script-actions">' +
+          '<button type="button" class="btn btn-primary btn-sm" id="userScriptSave">保存字幕</button>' +
+          '<label class="btn btn-ghost btn-sm user-script-file">导入 .srt / .vtt / .txt<input type="file" id="userScriptFile" accept=".srt,.vtt,.txt,text/plain,text/vtt" hidden></label>' +
+          (raw ? '<button type="button" class="btn btn-text btn-sm" id="userScriptCancel">取消</button>' : '') +
+        '</div>';
+    }
+
+    root.addEventListener('click', function (e) {
+      var t = e.target;
+      if (!t || !t.closest) return;
+      if (t.closest('#userScriptEdit')) {
+        editing = true;
+        render();
+        return;
+      }
+      if (t.closest('#userScriptCancel')) {
+        editing = false;
+        render();
+        return;
+      }
+      if (t.closest('#userScriptSave')) {
+        var ta = body.querySelector('#userScriptInput');
+        var val = ta ? ta.value : '';
+        if (!val.trim()) { M.showToast('请先粘贴字幕内容', 'warn'); return; }
+        if (val.length > 400000) { M.showToast('字幕文件太大了，请换小一点的文件', 'warn'); return; }
+        writeRaw(val);
+        editing = false;
+        render();
+        M.showToast('字幕已保存到本机');
+        return;
+      }
+      if (t.closest('#userScriptClear')) {
+        if (window.confirm('清空这篇视频的本机字幕稿吗？')) {
+          writeRaw('');
+          editing = true;
+          render();
+          M.showToast('已清空本机字幕稿');
+        }
+      }
+    });
+    root.addEventListener('change', function (e) {
+      var t = e.target;
+      if (!t || t.id !== 'userScriptFile') return;
+      var f = t.files && t.files[0];
+      if (!f) return;
+      if (f.size > 400000) { M.showToast('字幕文件太大了（超过 400 KB）', 'warn'); t.value = ''; return; }
+      var reader = new FileReader();
+      reader.onload = function () {
+        var text = String(reader.result || '');
+        writeRaw(text);
+        editing = false;
+        render();
+        M.showToast('已导入字幕到本机');
+      };
+      reader.onerror = function () { M.showToast('读取字幕文件失败', 'warn'); };
+      reader.readAsText(f);
+      t.value = '';
+    });
+    render();
   }
 
   function bindVideo(app, v, subs, origin) {
@@ -504,7 +758,7 @@
             player.disableTextTrack().then(function () {
               if (!destroyed) marker('字幕已关闭');
             }, function () {
-              if (!destroyed) marker('学习字幕稿已关闭');
+              if (!destroyed) marker('精读稿已关闭');
             });
           }
         }, function () {
@@ -608,8 +862,8 @@
       subsPanel.hidden = !on;
       subState.textContent = on ? '开启' : '关闭';
       if (nativeCtl) nativeCtl.set(on);
-      else if (!embedLoaded) marker(on ? '学习字幕稿已开启' : '字幕已关闭');
-      else marker(on ? '学习字幕稿已开启' : '学习字幕稿已关闭');
+      else if (!embedLoaded) marker(on ? '精读稿已开启' : '字幕已关闭');
+      else marker(on ? '精读稿已开启' : '精读稿已关闭');
     });
 
     if (zhToggle) zhToggle.addEventListener('change', function () {

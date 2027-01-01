@@ -1,186 +1,990 @@
-/* 页边 · Margin — 听力：日常对话 */
+/* 页边 · Margin — 听力：主题精听（二）· VOA Learning English 真人原声 */
 window.MARGIN_LISTENING = window.MARGIN_LISTENING || [];
 
 window.MARGIN_LISTENING.push(
   {
-    id: 'daily-coffee',
-    title: 'At the café',
-    zh: '在咖啡店点单',
-    category: 'daily',
-    topic: '日常 · 咖啡店',
-    level: 'A2–B1',
-    accent: 'en-US',
-    sourceNote: '页边原创日常对话。',
-    summaryZh: '点一杯燕麦拿铁：听懂咖啡店里最常用的问句与回答——for here or to go、lightly sweetened、keep the change。',
-    sentences: [
-      { speaker: 'Barista', text: 'Hi there! What can I get started for you today?', zh: '你好！今天想点些什么？' },
-      { speaker: 'Leo', text: 'Hi. Could I have a medium latte, please?', zh: '你好，请给我一杯中杯拿铁。' },
-      { speaker: 'Barista', text: 'Sure. Would you like regular milk or oat milk?', zh: '好的。要普通牛奶还是燕麦奶？' },
-      { speaker: 'Leo', text: 'Oat milk, please. And could you make it lightly sweetened?', zh: '燕麦奶。能做得微甜一点吗？' },
-      { speaker: 'Barista', text: 'No problem. Is that for here or to go?', zh: '没问题。在这儿喝还是带走？' },
-      { speaker: 'Leo', text: 'To go, please.', zh: '带走。' },
-      { speaker: 'Barista', text: 'That’ll be five twenty. Cash or card?', zh: '一共五块二。现金还是刷卡？' },
-      { speaker: 'Leo', text: 'Card. Here you go. Oh, and keep the change.', zh: '刷卡。给你。哦，不用找零了。' },
-      { speaker: 'Barista', text: 'Thanks so much! Your latte will be ready in just a minute.', zh: '太谢谢了！你的拿铁马上就好。' },
-      { speaker: 'Leo', text: 'Great, thank you.', zh: '好的，谢谢。' },
-      { speaker: 'Barista', text: 'Here you are – a medium oat latte, lightly sweetened. Have a good one!', zh: '给你——中杯燕麦拿铁，微甜。祝你今天愉快！' },
-      { speaker: 'Leo', text: 'You too. Thanks!', zh: '你也是，谢谢！' }
+    "id": "listen-golden-gate",
+    "title": "The Golden Gate Bridge: San Francisco’s Historic Suspension Bridge",
+    "zh": "金门大桥：旧金山的历史悬索桥",
+    "category": "themed",
+    "topic": "文化 · 建筑",
+    "level": "B1–B2",
+    "accent": "en-US",
+    "audio": "audio/golden-gate.mp3",
+    "duration": 224.63,
+    "sourceUrl": "https://voa-story.com/2025-03-10-the-golden-gate-bridge-san-franciscos-historic-suspension-bridge/",
+    "sourceNote": "真人原声来自 VOA Learning English《America’s National Parks / U.S. History》栏目，本站整理时间轴、译文与注释；版权归 VOA 所有。",
+    "summaryZh": "从 1937 年通车到今天的 20 多亿辆车，金门大桥不只是一座桥。听它的数字、颜色和一首写给它的诗。",
+    "sentences": [
+      {
+        "start": 0.26,
+        "end": 8.7,
+        "text": "Every day, more than 110,000 automobiles cross a historic and beautiful bridge in northern California.",
+        "zh": "每天，有超过 11 万辆汽车穿过加利福尼亚州北部一座历史悠久而美丽的桥。"
+      },
+      {
+        "start": 8.86,
+        "end": 14.4,
+        "text": "The span is called the Golden Gate Bridge.",
+        "zh": "这座桥叫做金门大桥。"
+      },
+      {
+        "start": 14.64,
+        "end": 20.62,
+        "text": "It is named after the body of water below it.",
+        "zh": "它得名于下方的那片水域。"
+      },
+      {
+        "start": 20.84,
+        "end": 29.32,
+        "text": "The Golden Gate Strait connects the Pacific Ocean with San Francisco Bay.",
+        "zh": "金门海峡连接太平洋和旧金山湾。"
+      },
+      {
+        "start": 30.6,
+        "end": 40.52,
+        "text": "The bridge links the city of San Francisco with Marin County to the north.",
+        "zh": "这座桥把旧金山市与北边的马林县连接起来。"
+      },
+      {
+        "start": 40.78,
+        "end": 48.16,
+        "text": "Joseph Strauss was the chief engineer of the Golden Gate Bridge.",
+        "zh": "约瑟夫·施特劳斯是金门大桥的总工程师。"
+      },
+      {
+        "start": 48.3,
+        "end": 51.98,
+        "text": "Building began in 1933.",
+        "zh": "大桥于 1933 年动工。"
+      },
+      {
+        "start": 52.16,
+        "end": 57.02,
+        "text": "The bridge was opened for use in 1937.",
+        "zh": "大桥于 1937 年通车。"
+      },
+      {
+        "start": 57.22,
+        "end": 63.28,
+        "text": "The distance between the main towers is almost 1,300 meters long.",
+        "zh": "主塔之间的距离近 1300 米。"
+      },
+      {
+        "start": 63.54,
+        "end": 73.26,
+        "text": "That was the longest suspension bridge span in the world for almost thirty years.",
+        "zh": "在近 30 年里，那是世界上跨度最长的悬索桥。"
+      },
+      {
+        "start": 74.6,
+        "end": 81.06,
+        "text": "Then, in 1964, the larger Verrazano Narrows bridge opened in New York City.",
+        "zh": "后来，1964 年，规模更大的韦拉札诺海峡大桥在纽约市通车。"
+      },
+      {
+        "start": 81.76,
+        "end": 88.26,
+        "text": "Today, the Akashi-Kaikyo Bridge in Japan has the longest span.",
+        "zh": "如今，日本明石海峡大桥拥有最长的跨度。"
+      },
+      {
+        "start": 88.38,
+        "end": 97.4,
+        "text": "Strauss used newly developed protective equipment for the men who worked on the bridge.",
+        "zh": "施特劳斯为参与建桥的工人使用了新开发的防护设备。"
+      },
+      {
+        "start": 97.54,
+        "end": 103.54,
+        "text": "These included a special safety net under the bridge.",
+        "zh": "其中包括桥下的一张特殊安全网。"
+      },
+      {
+        "start": 103.82,
+        "end": 110.58,
+        "text": "But still, 11 workers fell to their deaths during the building project.",
+        "zh": "但仍有 11 名工人在建造过程中坠亡。"
+      },
+      {
+        "start": 110.84,
+        "end": 118.06,
+        "text": "The color of the bridge, international orange, is very important.",
+        "zh": "大桥的颜色——国际橙——非常重要。"
+      },
+      {
+        "start": 118.44,
+        "end": 130.98,
+        "text": "It was chosen partly because it is easier to see through the heavy fog that often covers San Francisco.",
+        "zh": "选择这种颜色，部分原因是它更容易在经常笼罩旧金山的浓雾中被看见。"
+      },
+      {
+        "start": 131.56,
+        "end": 142.84,
+        "text": "Many people consider the Golden Gate Bridge the most beautiful bridge of its kind in the world.",
+        "zh": "许多人认为金门大桥是世界上同类桥中最美的一座。"
+      },
+      {
+        "start": 143.12,
+        "end": 150.7,
+        "text": "More than 2 billion vehicles have crossed the bridge since its opening.",
+        "zh": "自通车以来，已有超过 20 亿辆车驶过这座桥。"
+      },
+      {
+        "start": 150.84,
+        "end": 157.38,
+        "text": "But wheels are not the only way to cross the bridge.",
+        "zh": "但车轮并不是过桥的唯一方式。"
+      },
+      {
+        "start": 158.5,
+        "end": 162.4,
+        "text": "The Golden Gate is also open to walkers.",
+        "zh": "金门大桥也向步行者开放。"
+      },
+      {
+        "start": 163.56,
+        "end": 172.62,
+        "text": "Many people walk across each year and there is no cost to do so.",
+        "zh": "每年都有许多人步行过桥，而且不收费。"
+      },
+      {
+        "start": 172.92,
+        "end": 182.56,
+        "text": "On clear days, the bridge provides excellent views of San Francisco, ships down below and birds all around.",
+        "zh": "在晴朗的日子里，大桥可以让人饱览旧金山、下方船只和四周飞鸟的景色。"
+      },
+      {
+        "start": 184.14,
+        "end": 191.52,
+        "text": "Strauss wrote a poem about his bridge when the work was completed.",
+        "zh": "大桥完工时，施特劳斯写了一首诗来赞美它。"
+      },
+      {
+        "start": 191.68,
+        "end": 198.04,
+        "text": "Here is part of “The Mighty Task is Done.”",
+        "zh": "以下是《伟大的任务完成了》的节选。"
+      },
+      {
+        "start": 198.34,
+        "end": 202.1,
+        "text": "“At last the mighty task is done;",
+        "zh": "“终于，伟大的任务完成了；"
+      },
+      {
+        "start": 202.34,
+        "end": 205.58,
+        "text": "Resplendent in the western sun",
+        "zh": "在西部阳光下熠熠生辉，"
+      },
+      {
+        "start": 205.58,
+        "end": 207.66,
+        "text": "The Bridge looms mountain high;",
+        "zh": "大桥巍然耸立如山；"
+      },
+      {
+        "start": 208.42,
+        "end": 211.66,
+        "text": "Its titan piers grip ocean floor,",
+        "zh": "它巨大的桥墩紧抓洋底，"
+      },
+      {
+        "start": 212.62,
+        "end": 216.44,
+        "text": "Its great steel arms link shore with shore,",
+        "zh": "它雄伟的钢臂连接两岸，"
+      },
+      {
+        "start": 216.58,
+        "end": 220.7,
+        "text": "Its towers pierce the sky.”",
+        "zh": "它的塔楼直刺云霄。”"
+      },
+      {
+        "start": 222.32,
+        "end": 223.56,
+        "text": "I’m Caty Weaver.",
+        "zh": "我是凯蒂·韦弗。"
+      }
     ],
-    phrases: [
-      { en: 'What can I get started for you?', zh: '（店员）请问您想点什么？', note: '比 What would you like 更随意的咖啡店常用问法。' },
-      { en: 'oat milk', zh: '燕麦奶' },
-      { en: 'lightly sweetened', zh: '微甜的，少糖的' },
-      { en: 'for here or to go', zh: '堂食还是外带', note: '英式英语常说 eat in or takeaway。' },
-      { en: 'keep the change', zh: '不用找零了' },
-      { en: 'Have a good one!', zh: '祝你今天愉快！（口语告别）' }
+    "phrases": [
+      {
+        "en": "suspension bridge",
+        "zh": "悬索桥"
+      },
+      {
+        "en": "span",
+        "zh": "跨度；桥段"
+      },
+      {
+        "en": "be named after",
+        "zh": "以……命名"
+      },
+      {
+        "en": "protective equipment",
+        "zh": "防护设备"
+      },
+      {
+        "en": "international orange",
+        "zh": "国际橙（金门大桥的标志色）"
+      },
+      {
+        "en": "loom mountain high",
+        "zh": "如山般巍然耸立"
+      },
+      {
+        "en": "pierce the sky",
+        "zh": "直刺云霄"
+      }
     ],
-    tip: '美式发音里 to go 的 /t/ 常变成闪音，听起来像 “də go”；“That’ll be...” 是报价格的地道说法，注意听连读。'
+    "tip": "注意年份和数字：1933、1937、1,300 meters、almost thirty years、11 workers、2 billion。结尾的诗句要读出停顿和重音（resplendent / mountain high / link shore with shore）。",
+    "sourceDate": "2025-03-17"
   },
   {
-    id: 'daily-library',
-    title: 'The book that isn’t there',
-    zh: '想借的书被借走了',
-    category: 'daily',
-    topic: '日常 · 图书馆',
-    level: 'B1',
-    accent: 'en-GB',
-    sourceNote: '页边原创日常对话。',
-    summaryZh: '想借的书不在架上？学会“预约、续借、投还书箱”的英文说法，以及英式礼貌口头禅 I’m afraid。',
-    sentences: [
-      { speaker: 'Nadia', text: 'Excuse me, I’m looking for a book called The Long Season. Is it in yet?', zh: '打扰一下，我在找一本叫《漫长的季节》的书。还回来了吗？' },
-      { speaker: 'Librarian', text: 'Let me check. Ah, I’m afraid it’s checked out at the moment.', zh: '我查一下。啊，很遗憾，它目前被借走了。' },
-      { speaker: 'Nadia', text: 'Oh no. Do you know when it’s due back?', zh: '不是吧。你知道它什么时候该还回来吗？' },
-      { speaker: 'Librarian', text: 'It should be back by Friday. Would you like me to put a hold on it for you?', zh: '周五之前应该会还。要我帮你预约保留吗？' },
-      { speaker: 'Nadia', text: 'Yes, please. How long can I keep it once I get it?', zh: '好的，麻烦了。拿到之后我能借多久？' },
-      { speaker: 'Librarian', text: 'Three weeks, and you can renew it online twice if nobody else is waiting.', zh: '三周；如果没别人在等，你可以在网上续借两次。' },
-      { speaker: 'Nadia', text: 'Perfect. I’m also returning this one – it’s a bit late, I’m afraid.', zh: '太好了。我还要还这本——恐怕有点逾期了。' },
-      { speaker: 'Librarian', text: 'That’s all right. Just drop it in the drop box over there.', zh: '没关系。放进那边的还书箱就行。' },
-      { speaker: 'Nadia', text: 'Thanks. Oh, one last thing – do you have a quiet room I can book?', zh: '谢谢。哦，最后一件事——有可以预约的安静自习室吗？' },
-      { speaker: 'Librarian', text: 'We do. You can reserve one on the website. You’re all set.', zh: '有的。你可以在网站上预约。都办好了。' },
-      { speaker: 'Nadia', text: 'Great. I’ll drop in again on Friday, then.', zh: '太好了。那我周五再来。' },
-      { speaker: 'Librarian', text: 'See you then. Have a lovely day!', zh: '到时见。祝你今天愉快！' }
+    "id": "listen-lincoln-cottage",
+    "title": "Lincoln’s Cottage: a Country House for the President",
+    "zh": "林肯小屋：总统的乡间居所",
+    "category": "themed",
+    "topic": "历史 · 人物",
+    "level": "B1–B2",
+    "accent": "en-US",
+    "audio": "audio/lincoln-cottage.mp3",
+    "duration": 215.35,
+    "sourceUrl": "https://voa-story.com/2025-03-16-lincolns-cottage-a-country-house-for-the-president/",
+    "sourceNote": "真人原声来自 VOA Learning English《U.S. History》栏目，本站整理时间轴、译文与注释；版权归 VOA 所有。",
+    "summaryZh": "白宫以北五公里，有一座安静凉爽的乡间小屋。林肯在那里写下《解放黑奴宣言》的早期版本，也在那里躲过一次暗杀。",
+    "sentences": [
+      {
+        "start": 0.86,
+        "end": 14.44,
+        "text": "About five kilometers from the White House in Washington, D.C., stands an historic building closely linked to one of America’s most famous presidents: Abraham Lincoln.",
+        "zh": "在华盛顿特区白宫约五公里外，矗立着一座与美国总统之一亚伯拉罕·林肯密切相关的历史建筑。"
+      },
+      {
+        "start": 15.16,
+        "end": 25.58,
+        "text": "The building, known as President Lincoln’s Cottage, is where Lincoln spent about one-fourth of his time while in office.",
+        "zh": "这座建筑被称为林肯总统小屋，林肯在任期间约有四分之一的时间在这里度过。"
+      },
+      {
+        "start": 25.92,
+        "end": 30.26,
+        "text": "And he made some very important decisions while there.",
+        "zh": "他在那里做出了一些非常重要的决定。"
+      },
+      {
+        "start": 30.44,
+        "end": 44.02,
+        "text": "Summertime can get very hot in Washington, D.C. So, President Lincoln used a country house to escape the worst of the heat.",
+        "zh": "华盛顿特区的夏天会非常炎热。因此，林肯总统用一座乡间别墅来避开最酷热的天气。"
+      },
+      {
+        "start": 44.22,
+        "end": 51.68,
+        "text": "Each morning and evening, Lincoln rode between the two houses on horseback, unguarded.",
+        "zh": "每天早晚，林肯都独自骑马往返于两座房子之间，没有卫兵随行。"
+      },
+      {
+        "start": 52.14,
+        "end": 56.38,
+        "text": "The trip took about thirty minutes.",
+        "zh": "这段路程大约需要三十分钟。"
+      },
+      {
+        "start": 56.5,
+        "end": 62.54,
+        "text": "The large house he rode to was on the grounds of the Soldiers’ Home.",
+        "zh": "他骑马前往的那座大房子位于士兵之家的场地上。"
+      },
+      {
+        "start": 63.6,
+        "end": 72.4,
+        "text": "The house stood on much higher ground than the White House, so the wind kept it cooler.",
+        "zh": "这座房子所处地势比白宫高得多，所以风让它更凉爽。"
+      },
+      {
+        "start": 73.24,
+        "end": 77.76,
+        "text": "It was also quiet — a place to think.",
+        "zh": "那里也很安静——是个思考的好地方。"
+      },
+      {
+        "start": 77.76,
+        "end": 82.14,
+        "text": "Lincoln spent much of his time there writing.",
+        "zh": "林肯在那里度过了大量时间用于写作。"
+      },
+      {
+        "start": 82.54,
+        "end": 94.82,
+        "text": "That work included early versions of what would become one of the most important documents in American history: The Emancipation Proclamation.",
+        "zh": "这些写作包括后来成为美国历史上最重要文件之一——《解放黑奴宣言》的早期版本。"
+      },
+      {
+        "start": 95.24,
+        "end": 101,
+        "text": "The Emancipation Proclamation came during the Civil War in the United States.",
+        "zh": "《解放黑奴宣言》诞生于美国内战期间。"
+      },
+      {
+        "start": 101,
+        "end": 106.78,
+        "text": "The proclamation declared people held as slaves in the rebellious states were free.",
+        "zh": "宣言宣布，叛乱州中被当作奴隶的人获得自由。"
+      },
+      {
+        "start": 107.9,
+        "end": 111.78,
+        "text": "The Civil War lasted from 1861 to 1865.",
+        "zh": "内战持续于 1861 年至 1865 年。"
+      },
+      {
+        "start": 112.18,
+        "end": 120.18,
+        "text": "Troops remained at the Soldiers’ Home to protect President Lincoln during the war.",
+        "zh": "战争期间，士兵之家一直驻有部队保护林肯总统。"
+      },
+      {
+        "start": 120.32,
+        "end": 125.04,
+        "text": "At first, Lincoln did not welcome the soldiers.",
+        "zh": "起初，林肯并不欢迎这些士兵。"
+      },
+      {
+        "start": 125.16,
+        "end": 130.1,
+        "text": "He did not think he needed their protection.",
+        "zh": "他认为自己不需要他们的保护。"
+      },
+      {
+        "start": 131.1,
+        "end": 135.08,
+        "text": "But he began to enjoy talking to them.",
+        "zh": "但他开始喜欢和他们交谈。"
+      },
+      {
+        "start": 135.66,
+        "end": 144.62,
+        "text": "In fact, much of what historians know about the president’s time at the house is from stories told by those soldiers.",
+        "zh": "事实上，历史学家对总统在这座房子里那段时光的了解，很多都来自那些士兵讲述的故事。"
+      },
+      {
+        "start": 145.88,
+        "end": 150.34,
+        "text": "One night in 1864, President Lincoln survived a murder attempt.",
+        "zh": "1864 年的一天夜里，林肯总统躲过了一次暗杀。"
+      },
+      {
+        "start": 150.72,
+        "end": 158.8,
+        "text": "He was alone and on horseback near the country house when someone shot at him.",
+        "zh": "当时他独自一人在乡间别墅附近骑马，有人朝他开枪。"
+      },
+      {
+        "start": 159,
+        "end": 163.34,
+        "text": "His tall hat flew off his head.",
+        "zh": "他的高礼帽从头上飞落。"
+      },
+      {
+        "start": 164.36,
+        "end": 172,
+        "text": "Soldiers found the hat and saw that a bullet had torn through it.",
+        "zh": "士兵们找到了帽子，发现一颗子弹打穿了它。"
+      },
+      {
+        "start": 172.24,
+        "end": 177.08,
+        "text": "The president was not injured in the attack.",
+        "zh": "总统在这次袭击中没有受伤。"
+      },
+      {
+        "start": 177.38,
+        "end": 181.66,
+        "text": "After that, the War Department increased protection for Lincoln.",
+        "zh": "在那之后，战争部加强了对林肯的保护。"
+      },
+      {
+        "start": 181.86,
+        "end": 186.72,
+        "text": "But it was not enough to save his life.",
+        "zh": "但这仍不足以挽救他的生命。"
+      },
+      {
+        "start": 186.72,
+        "end": 196.42,
+        "text": "Records show that he visited his country house for the last time on April 13, 1865.",
+        "zh": "记录显示，他最后一次造访乡间别墅是在 1865 年 4 月 13 日。"
+      },
+      {
+        "start": 197.08,
+        "end": 206.36,
+        "text": "The next day, John Wilkes Booth, an actor and supporter of the defeated Confederacy, shot President Lincoln at Ford’s Theatre in Washington.",
+        "zh": "第二天，演员、败北的邦联支持者约翰·威尔克斯·布斯在华盛顿的福特剧院开枪击中了林肯总统。"
+      },
+      {
+        "start": 207.42,
+        "end": 211.9,
+        "text": "President Lincoln’s Cottage opened to the public in 2008.",
+        "zh": "林肯总统小屋于 2008 年对公众开放。"
+      },
+      {
+        "start": 211.9,
+        "end": 214.32,
+        "text": "I’m John Russell.",
+        "zh": "我是约翰·拉塞尔。"
+      }
     ],
-    phrases: [
-      { en: 'checked out', zh: '（书）已被借出' },
-      { en: 'due back', zh: '应归还的；到期归还', note: 'be due back by Friday 周五前应还。' },
-      { en: 'put a hold on it', zh: '预约保留（某本书）' },
-      { en: 'renew', zh: '续借；续期' },
-      { en: 'I’m afraid...', zh: '很遗憾……（礼貌地说坏消息）', note: '不是“我害怕”，而是委婉表达歉意或遗憾。' },
-      { en: 'drop box', zh: '（还书）投放箱' },
-      { en: 'one last thing', zh: '最后一件事' },
-      { en: 'You’re all set.', zh: '都办好了；你可以走了。' },
-      { en: 'drop in', zh: '顺便来访，再来一趟' }
+    "phrases": [
+      {
+        "en": "closely linked to",
+        "zh": "与……密切相关"
+      },
+      {
+        "en": "while in office",
+        "zh": "在任期间"
+      },
+      {
+        "en": "escape the heat",
+        "zh": "避暑"
+      },
+      {
+        "en": "on horseback",
+        "zh": "骑马"
+      },
+      {
+        "en": "on the grounds of",
+        "zh": "在……的园区/场地内"
+      },
+      {
+        "en": "Emancipation Proclamation",
+        "zh": "《解放黑奴宣言》"
+      },
+      {
+        "en": "survive a murder attempt",
+        "zh": "在一次暗杀中活下来"
+      }
     ],
-    tip: '这是英式对话：at the moment 的 /t/ 常不发音，听起来像 “a’ the moment”。注意 “I’m afraid” 在不同句子里都表示礼貌的遗憾，而不是害怕。'
+    "tip": "听清时间线：1861 to 1865、1864、April 13 1865。注意 shot at him 和 torn through it 的连读，以及 while in office 中 office 的弱读。",
+    "sourceDate": "2025-03-17"
   },
   {
-    id: 'daily-dorm',
-    title: 'The dishes in the sink',
-    zh: '宿舍水槽里的碗碟',
-    category: 'daily',
-    topic: '日常 · 宿舍',
-    level: 'B1',
-    accent: 'en-US',
-    sourceNote: '页边原创日常对话。',
-    summaryZh: '室友三天没洗碗，怎么用英文“不伤和气地抱怨”？学会 get on my nerves、that’s on me、pull your weight 等口语表达。',
-    sentences: [
-      { speaker: 'Mia', text: 'Hey Sam, can we talk about the dishes in the sink?', zh: '嘿，山姆，我们能聊聊水槽里的碗碟吗？' },
-      { speaker: 'Sam', text: 'Oh – yeah. I’ve been meaning to wash them. I’ve just been swamped with midterms.', zh: '哦——好啊。我一直想洗的，只是被期中考试忙坏了。' },
-      { speaker: 'Mia', text: 'I get it. But it’s been three days, and it’s starting to get on my nerves.', zh: '我理解。但已经三天了，我开始有点受不了了。' },
-      { speaker: 'Sam', text: 'That’s fair. I’m sorry. That’s on me.', zh: '你说得对，抱歉，是我的问题。' },
-      { speaker: 'Mia', text: 'It’s okay. Maybe we could take turns? One day each?', zh: '没关系。要不我们轮流？一人一天？' },
-      { speaker: 'Sam', text: 'Good idea. I’ll wash up now, and you can do tomorrow.', zh: '好主意。我现在就洗，明天你来。' },
-      { speaker: 'Mia', text: 'Deal. And if one of us is really slammed, just say so.', zh: '成交。要是谁真的忙不过来，就说一声。' },
-      { speaker: 'Sam', text: 'Right. Otherwise the dishes will pile up, and we’ll never hear the end of it from the others.', zh: '对。不然碗碟越堆越多，其他人会没完没了地念叨我们。' },
-      { speaker: 'Mia', text: 'Exactly. Everyone has to pull their weight.', zh: '没错，每个人都得出自己那份力。' },
-      { speaker: 'Sam', text: 'No arguments here. I’ll do the sink right now.', zh: '没意见。我现在就去收拾水槽。' },
-      { speaker: 'Mia', text: 'Thanks, Sam. I owe you one.', zh: '谢谢，山姆。我欠你一个人情。' },
-      { speaker: 'Sam', text: 'You don’t. It’s my turn anyway.', zh: '别这么说，本来就轮到我。' }
+    "id": "listen-grass-grow",
+    "title": "‘Watching the Grass Grow’ Is Not Fun",
+    "zh": "“看着草长大”有多无聊",
+    "category": "themed",
+    "topic": "习语 · 自然",
+    "level": "B1",
+    "accent": "en-US",
+    "audio": "audio/grass-grow.mp3",
+    "duration": 199.83,
+    "sourceUrl": "https://voa-story.com/2025-03-15-watching-the-grass-grow-is-not-fun/",
+    "sourceNote": "真人原声来自 VOA Learning English《Words and Their Stories》栏目，本站整理时间轴、译文与注释；版权归 VOA 所有。",
+    "summaryZh": "春天草会长高，可要是让你盯着它看，那滋味可想而知。听两个和 grass 有关的习语：一个形容无聊透顶，一个形容闲不住的人。",
+    "sentences": [
+      {
+        "start": 0.42,
+        "end": 4.88,
+        "text": "And now Words and Their Stories from VOA Learning English.",
+        "zh": "这里是 VOA 英语学习频道的《词汇与故事》。"
+      },
+      {
+        "start": 5.18,
+        "end": 8.56,
+        "text": "Springtime is a time of renewal and growth.",
+        "zh": "春天是万物复苏、生长的时节。"
+      },
+      {
+        "start": 8.74,
+        "end": 14.4,
+        "text": "Many plants end their long winter sleep and form new buds and shoots.",
+        "zh": "许多植物结束了漫长的冬眠，长出新芽和新枝。"
+      },
+      {
+        "start": 14.8,
+        "end": 18.94,
+        "text": "Beautiful flowers will soon be showing their bright colors.",
+        "zh": "美丽的花朵很快就要绽放出鲜艳的色彩。"
+      },
+      {
+        "start": 19.38,
+        "end": 25.56,
+        "text": "And the grass will grow thicker and greener again.",
+        "zh": "草地也会重新长得更密、更绿。"
+      },
+      {
+        "start": 25.7,
+        "end": 36.12,
+        "text": "Some flowers bloom in a very noticeable way but that is not the case with grass.",
+        "zh": "有些花开放时非常引人注目，但草并不是这样。"
+      },
+      {
+        "start": 36.26,
+        "end": 41.8,
+        "text": "Imagine you are sitting in a grassy field.",
+        "zh": "想象你正坐在一片草地上。"
+      },
+      {
+        "start": 43.36,
+        "end": 49.34,
+        "text": "And you have only one job – to watch the grass grow.",
+        "zh": "而你只有一项任务——看着草生长。"
+      },
+      {
+        "start": 49.48,
+        "end": 54.3,
+        "text": "That does not sound very interesting.",
+        "zh": "这听起来不太有趣。"
+      },
+      {
+        "start": 54.3,
+        "end": 58.02,
+        "text": "In fact, it sounds really boring.",
+        "zh": "事实上，听起来真的很无聊。"
+      },
+      {
+        "start": 58.84,
+        "end": 65.82,
+        "text": "That idea is what gives us the expression “like watching grass grow.”",
+        "zh": "正是这个想法，给了我们“就像看着草生长”这个表达。"
+      },
+      {
+        "start": 66.1,
+        "end": 72.92,
+        "text": "We use this expression to describe an experience that is uninteresting.",
+        "zh": "我们用这个表达来形容一段索然无味的经历。"
+      },
+      {
+        "start": 73.38,
+        "end": 78.42,
+        "text": "Another good word to describe it is tedious.",
+        "zh": "另一个形容它的好词是 tedious（枯燥乏味的）。"
+      },
+      {
+        "start": 78.42,
+        "end": 81.82,
+        "text": "We use this expression in many situations.",
+        "zh": "我们在很多场合都会用到这个表达。"
+      },
+      {
+        "start": 83.3,
+        "end": 85.44,
+        "text": "Let’s hear a few examples:",
+        "zh": "让我们来听几个例子："
+      },
+      {
+        "start": 85.7,
+        "end": 92.44,
+        "text": "After the politician won his campaign, he gave a two-hour long acceptance speech.",
+        "zh": "那位政客赢得竞选后，发表了一场长达两小时的就职演讲。"
+      },
+      {
+        "start": 93.76,
+        "end": 94.6,
+        "text": "Two hours!",
+        "zh": "两个小时！"
+      },
+      {
+        "start": 94.72,
+        "end": 99.86,
+        "text": "It was as much fun as watching grass grow.",
+        "zh": "那和看着草长大一样“有趣”。"
+      },
+      {
+        "start": 100.64,
+        "end": 106.48,
+        "text": "I really don’t like watching long sports games.",
+        "zh": "我真的很不喜欢看漫长的体育比赛。"
+      },
+      {
+        "start": 107.14,
+        "end": 109.4,
+        "text": "It’s like watching grass grow.",
+        "zh": "那就像看着草生长一样。"
+      },
+      {
+        "start": 109.4,
+        "end": 114.98,
+        "text": "Now, grass grows on the ground all the time.",
+        "zh": "草其实一直都在地上生长着。"
+      },
+      {
+        "start": 116.28,
+        "end": 121.2,
+        "text": "And usually, we don’t give it much thought.",
+        "zh": "而我们通常不会太在意它。"
+      },
+      {
+        "start": 121.5,
+        "end": 133.46,
+        "text": "If you stand in one place for a long time, the grass will continue to grow under your feet.",
+        "zh": "如果你在一个地方站得太久，草就会一直长下去，从你的脚下冒出来。"
+      },
+      {
+        "start": 135.26,
+        "end": 148.64,
+        "text": "For people who are always active, always moving, always on-the-go, we can say they don’t let grass grow under their feet.",
+        "zh": "对于那些总是精力充沛、四处奔波、一刻不停的人，我们可以说他们不让草在脚下生长。"
+      },
+      {
+        "start": 148.76,
+        "end": 153.48,
+        "text": "We can also say beneath their feet.",
+        "zh": "我们也可以说 beneath their feet（在脚底下）。"
+      },
+      {
+        "start": 153.76,
+        "end": 159.94,
+        "text": "And sometimes we use this expression as a command.",
+        "zh": "有时我们还把这个表达当作命令来用。"
+      },
+      {
+        "start": 159.94,
+        "end": 162.6,
+        "text": "Let’s hear some examples:",
+        "zh": "让我们来听几个例子："
+      },
+      {
+        "start": 164.16,
+        "end": 167.26,
+        "text": "Don’t let the grass grow beneath your feet.",
+        "zh": "别让草在你的脚下长大。"
+      },
+      {
+        "start": 168.02,
+        "end": 169.96,
+        "text": "Get back to work.",
+        "zh": "回去干活吧。"
+      },
+      {
+        "start": 170.32,
+        "end": 176.7,
+        "text": "She certainly doesn’t let the grass grow under her feet.",
+        "zh": "她当然不会让草在她脚下生长。"
+      },
+      {
+        "start": 176.7,
+        "end": 181.5,
+        "text": "She’s been traveling non-stop for over a year.",
+        "zh": "她马不停蹄地旅行了一年多。"
+      },
+      {
+        "start": 181.82,
+        "end": 187.38,
+        "text": "And that’s all the time we have for this Words and Their Stories.",
+        "zh": "以上就是本期《词汇与故事》的全部时间。"
+      },
+      {
+        "start": 187.38,
+        "end": 191.66,
+        "text": "Until next time, I’m Anna Matteo.",
+        "zh": "我们下期再见，我是安娜·马泰奥。"
+      }
     ],
-    phrases: [
-      { en: 'mean to do sth', zh: '打算做某事（常指一直想做却没做）' },
-      { en: 'be swamped with', zh: '被……忙得不可开交' },
-      { en: 'get on my nerves', zh: '让我心烦，惹恼我' },
-      { en: 'That’s on me.', zh: '是我的错 / 算我的。' },
-      { en: 'take turns', zh: '轮流' },
-      { en: 'wash up', zh: '洗碗；洗餐具' },
-      { en: 'slammed', zh: '忙得不可开交（口语）' },
-      { en: 'pile up', zh: '堆积起来' },
-      { en: 'pull your weight', zh: '尽自己的一份力' },
-      { en: 'hear the end of it', zh: '被反复唠叨 / 没完没了地听人数落', note: '常与 never 连用：you’ll never hear the end of it。' }
+    "phrases": [
+      {
+        "en": "renewal and growth",
+        "zh": "新生与生长"
+      },
+      {
+        "en": "buds and shoots",
+        "zh": "花苞与嫩芽"
+      },
+      {
+        "en": "bloom",
+        "zh": "开花；绽放"
+      },
+      {
+        "en": "tedious",
+        "zh": "冗长乏味的；令人厌烦的"
+      },
+      {
+        "en": "acceptance speech",
+        "zh": "（获奖或当选后的）接受演讲"
+      },
+      {
+        "en": "on-the-go",
+        "zh": "忙个不停的；四处奔波的"
+      },
+      {
+        "en": "let grass grow under one’s feet",
+        "zh": "闲坐虚度；让光阴从脚下溜走",
+        "note": "常用于否定句：not let grass grow under one’s feet，形容一刻也不闲着。"
+      }
     ],
-    tip: '注意 “I’ve been meaning to...” 的现在完成进行时，表示“一直打算却没做”；“That’s fair / That’s on me” 是英语室友沟通中非常自然、不伤和气的认错方式。'
+    "tip": "注意两个习语的重音位置：like WATCHing grass GROW；don’t let grass grow under their FEET。第 22 句 the grass will continue to grow under your feet 故意用一般情况做铺垫，第 23 句才引出习语，留意语义的转折。",
+    "sourceDate": "2025-03-17"
   },
   {
-    id: 'daily-rain',
-    title: 'Caught in the rain',
-    zh: '街角躲雨',
-    category: 'daily',
-    topic: '日常 · 街头',
-    level: 'A2–B1',
-    accent: 'en-GB',
-    sourceNote: '页边原创日常对话。',
-    summaryZh: '和陌生人一起躲雨，是最自然的英文寒暄现场：It’s really coming down、Tell me about it、soaked through、right on cue。',
-    sentences: [
-      { speaker: 'Stranger', text: 'Oh, it’s really coming down, isn’t it?', zh: '哎呀，雨下得真大，是吧？' },
-      { speaker: 'Ivy', text: 'Tell me about it! I didn’t bring an umbrella.', zh: '可不是嘛！我还没带伞。' },
-      { speaker: 'Stranger', text: 'Neither did I. The forecast said it would pour all morning.', zh: '我也没带。天气预报说整个上午都会下大雨。' },
-      { speaker: 'Ivy', text: 'I was hoping it would let up by now.', zh: '我还以为这会儿雨会小一点。' },
-      { speaker: 'Stranger', text: 'Fingers crossed. I’m soaked through.', zh: '但愿吧。我都湿透了。' },
-      { speaker: 'Ivy', text: 'Here, you can stand under this awning a bit. It’s a bit drier over here.', zh: '来，你可以在这块雨棚下站一会儿。这边干一点。' },
-      { speaker: 'Stranger', text: 'Thank you, that’s kind of you.', zh: '谢谢，你真好。' },
-      { speaker: 'Ivy', text: 'Looks like it’s easing off a little.', zh: '看起来雨小了一点。' },
-      { speaker: 'Stranger', text: 'Right on cue! I think I can make a run for it now.', zh: '来得正是时候！我想我现在可以冲过去了。' },
-      { speaker: 'Ivy', text: 'Go on, then. After you.', zh: '那你先走吧。' },
-      { speaker: 'Stranger', text: 'Thanks again. Have a good one!', zh: '再次感谢。祝你愉快！' },
-      { speaker: 'Ivy', text: 'You too. Stay dry!', zh: '你也是，别淋湿了！' }
+    "id": "listen-dish-up",
+    "title": "How to ‘Dish Up’ Something Good",
+    "zh": "“Dish up” 端出好东西",
+    "category": "themed",
+    "topic": "习语 · 饮食",
+    "level": "B1–B2",
+    "accent": "en-US",
+    "audio": "audio/dish-up.mp3",
+    "duration": 221.34,
+    "sourceUrl": "https://voa-story.com/2025-03-01-how-to-dish-up-something-good/",
+    "sourceNote": "真人原声来自 VOA Learning English《Words and Their Stories》栏目，本站整理时间轴、译文与注释；版权归 VOA 所有。",
+    "summaryZh": "dish 不只是“盘子”和“一道菜”。听听它的招牌菜、娱乐圈式的夸人说法，再到 dish out 和 dish up 的动词用法，最后还有一句很实用的俗语。",
+    "sentences": [
+      {
+        "start": 8.56,
+        "end": 12.72,
+        "text": "And now, Words and Their Stories, from VOA Learning English.",
+        "zh": "这里是 VOA 英语学习频道的《词汇与故事》。"
+      },
+      {
+        "start": 12.92,
+        "end": 18.16,
+        "text": "Food is a popular subject with many people around the world.",
+        "zh": "食物是全世界许多人都热衷的话题。"
+      },
+      {
+        "start": 18.72,
+        "end": 21.94,
+        "text": "It is fun to talk about our favorite dishes.",
+        "zh": "聊聊我们最喜欢的菜肴很有趣。"
+      },
+      {
+        "start": 21.94,
+        "end": 27.64,
+        "text": "It is even more fun to share a favorite dish with others.",
+        "zh": "和他人分享一道最爱的菜就更有趣了。"
+      },
+      {
+        "start": 28.62,
+        "end": 31.06,
+        "text": "Today we talk about the word “dish.”",
+        "zh": "今天我们来聊聊 dish 这个词。"
+      },
+      {
+        "start": 31.06,
+        "end": 36.68,
+        "text": "A dish can be the object on which you serve food.",
+        "zh": "dish 可以是你用来盛放食物的器皿。"
+      },
+      {
+        "start": 37.8,
+        "end": 41.38,
+        "text": "But, a dish can also mean a specially prepared food.",
+        "zh": "不过，dish 也可以指一道精心烹制的食物。"
+      },
+      {
+        "start": 42.18,
+        "end": 44.18,
+        "text": "Do you have a signature dish?",
+        "zh": "你有自己的招牌菜吗？"
+      },
+      {
+        "start": 44.36,
+        "end": 48.7,
+        "text": "Our signature is how we sign our names.",
+        "zh": "signature 是我们签名的方式。"
+      },
+      {
+        "start": 49.04,
+        "end": 54.32,
+        "text": "So, a signature dish is a dish we are known for making well.",
+        "zh": "所以，招牌菜就是一道我们以做得好而出名的菜。"
+      },
+      {
+        "start": 55.16,
+        "end": 57.66,
+        "text": "In a way, it identifies us.",
+        "zh": "在某种程度上，它代表了我们的身份。"
+      },
+      {
+        "start": 57.78,
+        "end": 61.74,
+        "text": "My signature dish is sweet potato rosemary dinner rolls.",
+        "zh": "我的招牌菜是迷迭香甜薯餐包。"
+      },
+      {
+        "start": 61.9,
+        "end": 67,
+        "text": "I am often asked to make them, especially for holiday parties.",
+        "zh": "经常有人请我做这道菜，尤其是在节日聚会上。"
+      },
+      {
+        "start": 67.14,
+        "end": 71.96,
+        "text": "In my circle of friends, I am known for this dish.",
+        "zh": "在我的朋友圈里，我以这道菜闻名。"
+      },
+      {
+        "start": 71.96,
+        "end": 78.12,
+        "text": "When the rolls are on the table, people know that I made them.",
+        "zh": "餐包一上桌，大家就知道是我做的。"
+      },
+      {
+        "start": 78.42,
+        "end": 84.66,
+        "text": "A tasty dish is something that makes a table look good and inviting.",
+        "zh": "一道美味的菜能让整张餐桌看起来赏心悦目、令人食指大动。"
+      },
+      {
+        "start": 84.66,
+        "end": 89.22,
+        "text": "Sometimes the same can be said about a person.",
+        "zh": "有时候，同样的话也可以用来说一个人。"
+      },
+      {
+        "start": 89.22,
+        "end": 92.72,
+        "text": "Someone who is good-looking can be called a dish.",
+        "zh": "长得好看的人可以被称作 a dish。"
+      },
+      {
+        "start": 93.92,
+        "end": 99.4,
+        "text": "While this usage might be a bit dated, it is still used.",
+        "zh": "虽然这种用法可能有点过时，但如今仍有人用。"
+      },
+      {
+        "start": 99.4,
+        "end": 102.18,
+        "text": "Now, let’s talk about the verb “dish.”",
+        "zh": "现在，我们来说说动词 dish。"
+      },
+      {
+        "start": 103.52,
+        "end": 107.92,
+        "text": "“To dish” can mean to talk about private or personal information.",
+        "zh": "to dish 可以指谈论私人的信息。"
+      },
+      {
+        "start": 109.64,
+        "end": 111,
+        "text": "It might be gossip.",
+        "zh": "那可能是八卦。"
+      },
+      {
+        "start": 111,
+        "end": 115.02,
+        "text": "But I can also dish about myself.",
+        "zh": "不过我也可以聊我自己的事。"
+      },
+      {
+        "start": 115.02,
+        "end": 120.82,
+        "text": "For example, a friend may ask me to dish about my new job.",
+        "zh": "比如，朋友可能会让我聊聊我的新工作。"
+      },
+      {
+        "start": 122.1,
+        "end": 133.72,
+        "text": "I could also use a phrasal verb form and say my friend want me to dish out all the interesting details.",
+        "zh": "我也可以用短语动词的形式说：我的朋友想让我把有趣的细节全都倒出来。"
+      },
+      {
+        "start": 133.88,
+        "end": 140.88,
+        "text": "Now, to dish up something means to put food on a dish for someone to eat.",
+        "zh": "那么，dish up something 的意思是把食物盛到盘子里给别人吃。"
+      },
+      {
+        "start": 142.48,
+        "end": 147.72,
+        "text": "However, it can also mean sharing personal details, our own and others.",
+        "zh": "不过，它也可以指分享私人细节——无论是我们自己的还是别人的。"
+      },
+      {
+        "start": 148.74,
+        "end": 153.26,
+        "text": "We can also dish out things, like jokes or even insults.",
+        "zh": "我们还可以 dish out 一些东西，比如笑话，甚至是侮辱。"
+      },
+      {
+        "start": 153.58,
+        "end": 157.78,
+        "text": "Some people like to tease or insult.",
+        "zh": "有些人喜欢打趣或挖苦别人。"
+      },
+      {
+        "start": 158,
+        "end": 163.66,
+        "text": "They can dish out jokes and insults all day long.",
+        "zh": "他们可以一整天不停地抛笑话、损人。"
+      },
+      {
+        "start": 163.66,
+        "end": 171,
+        "text": "But sometimes these same people do not like it if you do the same to them.",
+        "zh": "但有时候，同样这些人却不喜欢别人这样对待自己。"
+      },
+      {
+        "start": 172.1,
+        "end": 174.94,
+        "text": "We have a saying for just such people.",
+        "zh": "我们正好有一句俗语来形容这种人。"
+      },
+      {
+        "start": 174.94,
+        "end": 180.52,
+        "text": "We say, “They can dish it out, but they can’t take it.”",
+        "zh": "我们说：“他们说得别人，却说不得自己。”"
+      },
+      {
+        "start": 181.26,
+        "end": 192.5,
+        "text": "They are able and willing to share harsh thoughts, criticisms, or insults about others, but they do not think they, themselves, deserve such treatment.",
+        "zh": "他们有能力也乐意分享关于别人的尖刻想法、批评或侮辱，却觉得自己不该受到这样的对待。"
+      },
+      {
+        "start": 192.5,
+        "end": 195.88,
+        "text": "And that’s Words and Their Stories.",
+        "zh": "以上就是本期《词汇与故事》。"
+      },
+      {
+        "start": 195.88,
+        "end": 198.22,
+        "text": "Until next time, I’m Anna Matteo.",
+        "zh": "我们下期再见，我是安娜·马泰奥。"
+      }
     ],
-    phrases: [
-      { en: 'come down', zh: '（雨）下起来，倾泻', note: 'It’s really coming down. = 雨下得真大。' },
-      { en: 'pour', zh: '倾盆而下，下大雨' },
-      { en: 'Tell me about it!', zh: '可不是嘛！（表示强烈同感）' },
-      { en: 'let up', zh: '（雨、风等）减弱，停下来' },
-      { en: 'fingers crossed', zh: '但愿如此；祈祷好运' },
-      { en: 'soaked through', zh: '浑身湿透' },
-      { en: 'ease off', zh: '缓和，减弱' },
-      { en: 'right on cue', zh: '恰好在这时；来得正是时候' },
-      { en: 'after you', zh: '您先请' }
+    "phrases": [
+      {
+        "en": "signature dish",
+        "zh": "招牌菜；拿手菜"
+      },
+      {
+        "en": "be known for",
+        "zh": "以……闻名"
+      },
+      {
+        "en": "inviting",
+        "zh": "诱人的；令人向往的"
+      },
+      {
+        "en": "dated",
+        "zh": "过时的；老派的"
+      },
+      {
+        "en": "gossip",
+        "zh": "八卦；闲话"
+      },
+      {
+        "en": "dish out",
+        "zh": "滔滔不绝地讲出；大量抛售/分发",
+        "note": "课文中可指抖出细节，也可指甩出笑话、侮辱。"
+      },
+      {
+        "en": "dish up",
+        "zh": "把（食物）端上桌；也指讲述、分享"
+      },
+      {
+        "en": "They can dish it out, but they can’t take it.",
+        "zh": "他们说得别人，却说不得自己。",
+        "note": "形容只许自己批评挖苦别人，受不了别人同样对待。"
+      }
     ],
-    tip: '“It’s coming down” 和 “It’s pouring” 都是下大雨的地道说法；“Tell me about it!” 不是让对方讲讲，而是强烈附和：“可不是嘛！”'
-  },
-  {
-    id: 'daily-club',
-    title: 'The club interview',
-    zh: '校报社团面试',
-    category: 'daily',
-    topic: '日常 · 社团面试',
-    level: 'B1–B2',
-    accent: 'en-US',
-    sourceNote: '页边原创日常对话。',
-    summaryZh: '参加校报社团面试：聊经历、讲选题思路、面对“时间紧”的追问。积累 on the side、pitch a story、carry the story、stand out。',
-    sentences: [
-      { speaker: 'Interviewer', text: 'Thanks for coming in, Jun. Tell me a little about yourself.', zh: '谢谢你过来，小俊。先简单介绍一下自己吧。' },
-      { speaker: 'Jun', text: 'Sure. I’m a first-year student, and I write short film reviews on the side.', zh: '好的。我是大一学生，业余会写一些短影评。' },
-      { speaker: 'Interviewer', text: 'Nice. Why do you want to join the campus paper?', zh: '不错。你为什么想加入校报？' },
-      { speaker: 'Jun', text: 'I love telling stories, and I’d like to learn how to pitch a story in a proper newsroom.', zh: '我喜欢讲故事，也想学学在真正的编辑部里怎样报选题。' },
-      { speaker: 'Interviewer', text: 'We usually ask new members to cover small events first. How would you go about that?', zh: '我们通常先让新成员报道小活动。你会怎么做？' },
-      { speaker: 'Jun', text: 'I’d talk to the organisers, find one detail that nobody else notices, and build the piece around it.', zh: '我会先和主办方聊，找到一个别人没注意到的细节，再围绕它来写。' },
-      { speaker: 'Interviewer', text: 'Interesting. The deadline is tight, though – two days per story. Can you carry the story in that time?', zh: '有意思。不过截稿很紧——每篇两天。你能在这段时间里把稿子撑下来吗？' },
-      { speaker: 'Jun', text: 'I think so. I’d send the draft early, so the editor has time to give feedback.', zh: '我想可以。我会早点交初稿，这样编辑有时间给反馈。' },
-      { speaker: 'Interviewer', text: 'Good answer. We’d like to try you out on one story this week.', zh: '回答得好。这周我们想让你试写一篇。' },
-      { speaker: 'Jun', text: 'That sounds great. Thank you!', zh: '太好了，谢谢！' },
-      { speaker: 'Interviewer', text: 'Don’t thank me yet. The editor is tough. But if you can make your piece stand out, you’re in.', zh: '先别谢我。编辑很严格。要是你的稿子能脱颖而出，你就留下。' },
-      { speaker: 'Jun', text: 'Challenge accepted. I’ll get started right away.', zh: '接受挑战。我马上开始。' }
-    ],
-    phrases: [
-      { en: 'on the side', zh: '作为副业；业余顺手做' },
-      { en: 'pitch a story', zh: '向编辑报选题', note: '新闻与内容行业常用：pitch an idea / a story。' },
-      { en: 'go about (sth)', zh: '着手做，处理（某事）', note: 'How would you go about that? 你会怎么着手？' },
-      { en: 'tight', zh: '（时间）紧的', note: 'The deadline is tight. 截稿时间很紧。' },
-      { en: 'carry the story', zh: '把报道撑下来、完成', note: '这里 carry 指独立承担并完成一篇稿子。' },
-      { en: 'try you out', zh: '试用你，让你试一试' },
-      { en: 'stand out', zh: '脱颖而出，显眼' }
-    ],
-    tip: '听第 5、7 句的面试追问：How would you go about that? / Can you carry the story in that time? 注意用 “I’d...” 表示假设性的做法，回答更自然。'
+    "tip": "这期节目里同一个词 dish 反复变身：名词“盘子/菜”、动词“闲聊爆料”、短语 dish out / dish up。留意词典里容易混的发音：dish 中的 /ʃ/ 不要读成 /s/。announcer 开头有约 8 秒片头音乐，可直接从第 1 句开始听。",
+    "sourceDate": "2025-03-17"
   }
 );

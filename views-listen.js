@@ -1,4 +1,4 @@
-/* 页边 · Margin — 视图：听力列表、逐句听力播放器 */
+/* 页边 · Margin — 视图：听力列表、真人音频逐句播放器 */
 (function () {
   'use strict';
 
@@ -8,8 +8,9 @@
 
   var listenFilter = 'all';
   var listenLength = 'all';
-  var WORDS_PER_MIN = 145;
+  var listenShowDone = false;
   var LONG_MIN_MINUTES = 3.5;
+  var END_EPS = 0.03;
 
   function clip(s, n) {
     s = String(s == null ? '' : s);
@@ -20,20 +21,30 @@
     return /gb/i.test(a || '') ? '英音' : '美音';
   }
 
+  function fmtTime(sec) {
+    sec = Math.max(0, Math.floor(Number(sec) || 0));
+    var m = Math.floor(sec / 60), s = sec % 60;
+    return m + ':' + (s < 10 ? '0' : '') + s;
+  }
+
   function lessonLength(lesson) {
-    var words = 0;
-    (lesson.sentences || []).forEach(function (s) {
-      var t = String(s.text || '').trim();
-      if (t) words += t.split(/\s+/).length;
-    });
-    var minutes = words / WORDS_PER_MIN;
+    var ss = lesson.sentences || [];
+    var dur = 0;
+    if (ss.length) {
+      var a = Number(ss[0].start), b = Number(ss[ss.length - 1].end);
+      if (isFinite(a) && isFinite(b) && b > a) dur = b - a;
+    }
+    if (!dur) dur = Number(lesson.duration) || 0;
+    var minutes = dur / 60;
     var isLong = minutes >= LONG_MIN_MINUTES;
+    var rounded = Math.round(minutes * 2) / 2;
+    var mins = rounded % 1 === 0 ? String(rounded) : rounded.toFixed(1);
     return {
-      words: words,
+      seconds: dur,
       minutes: minutes,
       isLong: isLong,
       key: isLong ? 'long' : 'short',
-      label: (isLong ? '偏长' : '偏短') + ' · 约 ' + Math.max(1, Math.round(minutes)) + ' 分钟'
+      label: (isLong ? '偏长' : '偏短') + ' · 约 ' + mins + ' 分钟'
     };
   }
 
@@ -62,17 +73,22 @@
         (it.audio
           ? '<audio controls preload="none" src="' + esc(it.audio) + '"></audio>'
           : '<a class="btn btn-ghost btn-sm" href="' + esc(it.url) + '" target="_blank" rel="noopener noreferrer">去原站听原声 ↗</a>') +
+        '<div class="live-item-actions">' +
+          '<button type="button" class="live-read-btn" data-live-read="' + esc(it.id) + '">看过 · 隐藏</button>' +
+        '</div>' +
       '</div>';
   }
 
   /* ================= 听力列表 ================= */
   function listeningView() {
     var all = M.data.listening || [];
-    var list = all.filter(function (l) {
+    var doneN = all.filter(function (l) { return M.marks.isListened(l.id); }).length;
+    var base = listenShowDone ? all : all.filter(function (l) { return !M.marks.isListened(l.id); });
+    var list = base.filter(function (l) {
       return categoryMatch(l, listenFilter) && lengthMatch(l, listenLength);
     });
-    var catBase = all.filter(function (l) { return lengthMatch(l, listenLength); });
-    var lenBase = all.filter(function (l) { return categoryMatch(l, listenFilter); });
+    var catBase = base.filter(function (l) { return lengthMatch(l, listenLength); });
+    var lenBase = base.filter(function (l) { return categoryMatch(l, listenFilter); });
     var themedN = catBase.filter(function (l) { return l.category === 'themed'; }).length;
     var dailyN = catBase.filter(function (l) { return l.category === 'daily'; }).length;
     var shortN = lenBase.filter(function (l) { return !lessonLength(l).isLong; }).length;
@@ -80,39 +96,25 @@
     var filters = [
       { key: 'all', label: '全部' },
       { key: 'themed', label: '主题精听 ' + themedN },
-      { key: 'daily', label: '日常对话 ' + dailyN }
+      { key: 'daily', label: '日常英语 ' + dailyN }
     ];
     var lenFilters = [
       { key: 'all', label: '全部', title: '全部篇幅' },
-      { key: 'short', label: '偏短 ' + shortN, title: '约 1–3 分钟' },
-      { key: 'long', label: '偏长 ' + longN, title: '约 3–5 分钟' }
+      { key: 'short', label: '偏短 ' + shortN, title: '约 2–3 分钟' },
+      { key: 'long', label: '偏长 ' + longN, title: '约 3.5–4.5 分钟' }
     ];
+    var toggleChip = doneN
+      ? '<button type="button" class="filter-chip filter-chip-toggle' + (listenShowDone ? ' is-active' : '') + '" data-lshowdone="1" aria-pressed="' + (listenShowDone ? 'true' : 'false') + '">含已听 ' + doneN + '</button>'
+      : '';
 
     var ext = M.media.freshLive('listening');
     var extHtml = ext.length
       ? '<div class="audio-ext-grid">' + ext.slice(0, 8).map(liveAudioCard).join('') + '</div>'
-      : '<div class="empty-note">暂无站外听力条目，点击“检查更新”获取。</div>';
+      : '<div class="empty-note">暂无未看的站外听力条目，点击“检查更新”获取。</div>';
 
-    var html = '' +
-      '<section class="page-head">' +
-        '<div class="eyebrow">听力 · Listening</div>' +
-        '<h1>一句一句听，<br>把声音听成自己的。</h1>' +
-      '</section>' +
-      '<div class="filter-stack">' +
-        '<div class="filter-row" role="group" aria-label="筛选听力类型">' +
-          '<span class="filter-label" aria-hidden="true">类型</span>' +
-          filters.map(function (f) {
-            return '<button type="button" class="filter-chip' + (listenFilter === f.key ? ' is-active' : '') + '" aria-pressed="' + (listenFilter === f.key ? 'true' : 'false') + '" data-lfilter="' + f.key + '">' + esc(f.label) + '</button>';
-          }).join('') +
-        '</div>' +
-        '<div class="filter-row filter-row-len" role="group" aria-label="筛选听力篇幅">' +
-          '<span class="filter-label" aria-hidden="true">篇幅</span>' +
-          lenFilters.map(function (f) {
-            return '<button type="button" class="filter-chip' + (listenLength === f.key ? ' is-active' : '') + '" title="' + esc(f.title) + '" aria-pressed="' + (listenLength === f.key ? 'true' : 'false') + '" data-llenfilter="' + f.key + '">' + esc(f.label) + '</button>';
-          }).join('') +
-        '</div>' +
-      '</div>' +
-      (list.length ? '<div class="lesson-grid">' +
+    var listHtml;
+    if (list.length) {
+      listHtml = '<div class="lesson-grid">' +
         list.map(function (l, i) {
           var done = M.marks.isListened(l.id);
           var len = lessonLength(l);
@@ -120,7 +122,7 @@
             '<a class="lesson-card' + (done ? ' is-done' : '') + '" href="#/listening/' + esc(l.id) + '">' +
               '<div class="lesson-main">' +
                 '<div class="lesson-cat-row">' +
-                  '<span class="lesson-cat ' + (l.category === 'daily' ? 'c-daily' : 'c-themed') + '">' + (l.category === 'daily' ? '日常对话' : '主题精听') + '</span>' +
+                  '<span class="lesson-cat ' + (l.category === 'daily' ? 'c-daily' : 'c-themed') + '">' + (l.category === 'daily' ? '日常英语' : '主题精听') + '</span>' +
                   '<span class="lesson-topic">' + esc(l.topic || '') + '</span>' +
                 '</div>' +
                 '<h3>' + esc(l.title) + '</h3>' +
@@ -138,7 +140,36 @@
               '</div>' +
             '</a>';
         }).join('') +
-      '</div>' : '<div class="empty-note">这个筛选组合下暂时没有听力课程。</div>') +
+      '</div>';
+    } else if (base.length || doneN === 0) {
+      listHtml = '<div class="empty-note">这个筛选组合下暂时没有听力课程。</div>';
+    } else if (!listenShowDone && doneN === all.length) {
+      listHtml = '<div class="empty-note">全部听力课都已听完 ✓ 下方“站外原声”还有新内容，也可以显示已听回顾。<div class="empty-actions"><button type="button" class="btn btn-ghost btn-sm" data-lshowdone="1">显示已听</button></div></div>';
+    } else {
+      listHtml = '<div class="empty-note">这里暂时没有未听的听力课。<div class="empty-actions"><button type="button" class="btn btn-ghost btn-sm" data-lshowdone="1">显示已听</button></div></div>';
+    }
+
+    var html = '' +
+      '<section class="page-head">' +
+        '<div class="eyebrow">听力 · Listening</div>' +
+        '<h1>一句一句听，<br>把声音听成自己的。</h1>' +
+        '<p class="listen-intro">内置 ' + all.length + ' 课均为 VOA Learning English 真人录音，逐句对齐时间轴，播放后自动缓存到本机，可离线收听。</p>' +
+      '</section>' +
+      '<div class="filter-stack">' +
+        '<div class="filter-row" role="group" aria-label="筛选听力类型">' +
+          '<span class="filter-label" aria-hidden="true">类型</span>' +
+          filters.map(function (f) {
+            return '<button type="button" class="filter-chip' + (listenFilter === f.key ? ' is-active' : '') + '" aria-pressed="' + (listenFilter === f.key ? 'true' : 'false') + '" data-lfilter="' + f.key + '">' + esc(f.label) + '</button>';
+          }).join('') + toggleChip +
+        '</div>' +
+        '<div class="filter-row filter-row-len" role="group" aria-label="筛选听力篇幅">' +
+          '<span class="filter-label" aria-hidden="true">篇幅</span>' +
+          lenFilters.map(function (f) {
+            return '<button type="button" class="filter-chip' + (listenLength === f.key ? ' is-active' : '') + '" title="' + esc(f.title) + '" aria-pressed="' + (listenLength === f.key ? 'true' : 'false') + '" data-llenfilter="' + f.key + '">' + esc(f.label) + '</button>';
+          }).join('') +
+        '</div>' +
+      '</div>' +
+      listHtml +
       '<section class="section" id="liveAudio">' +
         '<div class="section-head"><div><div class="section-kicker">Real Voices</div><h2>站外原声 · 最新听力</h2></div></div>' +
         M.media.liveStatusHtml() +
@@ -159,6 +190,13 @@
         app.querySelectorAll('[data-llenfilter]').forEach(function (btn) {
           btn.addEventListener('click', function () {
             listenLength = btn.getAttribute('data-llenfilter');
+            M.handleRoute.keepScroll = true;
+            M.handleRoute();
+          });
+        });
+        app.querySelectorAll('[data-lshowdone]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            listenShowDone = !listenShowDone;
             M.handleRoute.keepScroll = true;
             M.handleRoute();
           });
@@ -188,7 +226,9 @@
     var prev = idx > 0 ? all[idx - 1] : null;
     var next = idx >= 0 && idx < all.length - 1 ? all[idx + 1] : null;
     var isDone = M.marks.isListened(lesson.id);
-    var canTTS = ('speechSynthesis' in window) && (typeof SpeechSynthesisUtterance !== 'undefined');
+    var totalEnd = n ? (Number(sentences[n - 1].end) || 0) : 0;
+    var totalStart = n ? (Number(sentences[0].start) || 0) : 0;
+    var totalSpan = totalEnd > totalStart ? totalEnd - totalStart : (Number(lesson.duration) || 0);
 
     var linesHtml = sentences.map(function (s, i) {
       return '' +
@@ -216,22 +256,25 @@
           '</div>' +
         '</div>' +
         '<header class="lesson-head">' +
-          '<div class="eyebrow">' + (lesson.category === 'daily' ? '日常对话' : '主题精听') + ' · ' + esc(lesson.topic || '') + ' · ' + esc(lesson.level) + ' · ' + accentLabel(lesson.accent) + ' · ' + esc(len.label) + '</div>' +
+          '<div class="eyebrow">' + (lesson.category === 'daily' ? '日常英语' : '主题精听') + ' · ' + esc(lesson.topic || '') + ' · ' + esc(lesson.level) + ' · ' + accentLabel(lesson.accent) + ' · ' + esc(len.label) + '</div>' +
           '<h1>' + esc(lesson.title) + '</h1>' +
           '<div class="article-zh">' + esc(lesson.zh || '') + '</div>' +
           (lesson.summaryZh ? '<p class="lesson-summary">' + esc(lesson.summaryZh) + '</p>' : '') +
         '</header>' +
-        (!canTTS ? '<div class="warn-banner">当前浏览器不支持语音朗读，可打开文本阅读，或换用 Chrome / Edge / Safari。</div>' : '') +
         '<div class="listen-grid">' +
           '<div class="listen-main">' +
             '<section class="audio-player" id="audioPlayer" aria-label="逐句听力播放器">' +
               '<div class="np-head">' +
                 '<span class="np-label">当前句 · <b id="npPos">1 / ' + n + '</b></span>' +
-                '<span class="np-speaker" id="npSpeaker" hidden></span>' +
+                '<span class="np-tags">' +
+                  '<span class="np-time" id="npTime">0:00 / ' + fmtTime(totalSpan) + '</span>' +
+                  '<span class="np-speaker" id="npSpeaker" hidden></span>' +
+                '</span>' +
               '</div>' +
               '<p class="np-text" id="npText"></p>' +
               '<p class="np-zh" id="npZh" hidden></p>' +
               '<div class="np-progress"><i id="listenProgress" style="width:0%"></i></div>' +
+              '<p class="np-status" id="npStatus" hidden></p>' +
               '<div class="player-controls">' +
                 '<button type="button" class="pc-btn" id="btnPrev" title="上一句">⏮<span>上一句</span></button>' +
                 '<button type="button" class="pc-btn pc-main" id="btnPlay">▶ 播放</button>' +
@@ -240,7 +283,6 @@
               '</div>' +
               '<div class="player-options">' +
                 '<label class="opt">语速 <select id="rateSel"><option value="0.7">0.7× 慢速</option><option value="0.85">0.85× 稍慢</option><option value="1" selected>1.0× 正常</option><option value="1.15">1.15× 稍快</option><option value="1.3">1.3× 快速</option></select></label>' +
-                '<label class="opt">声音 <select id="voiceSel"><option value="">自动选择</option></select></label>' +
                 '<label class="check-opt"><input type="checkbox" id="loopToggle"><span>循环本句</span></label>' +
                 '<label class="check-opt"><input type="checkbox" id="autoToggle" checked><span>连续播放下一句</span></label>' +
                 '<label class="check-opt"><input type="checkbox" id="textToggle"><span>显示文本</span></label>' +
@@ -265,6 +307,7 @@
             '</section>' +
             (lesson.tip ? '<section class="side-card"><h3>听音提示</h3><p>' + esc(lesson.tip) + '</p></section>' : '') +
             '<p class="source-note">' + esc(lesson.sourceNote || '') + '</p>' +
+            (lesson.sourceUrl ? '<a class="source-link" href="' + esc(lesson.sourceUrl) + '" target="_blank" rel="noopener noreferrer">查看原页与文字稿 ↗</a>' : '') +
           '</aside>' +
         '</div>' +
         '<nav class="prev-next" aria-label="上一课 / 下一课">' +
@@ -276,14 +319,13 @@
     return {
       title: lesson.title,
       html: html,
-      bind: function (app) { bindLesson(app, lesson, canTTS); }
+      bind: function (app) { bindLesson(app, lesson); }
     };
   }
 
-  function bindLesson(app, lesson, canTTS) {
+  function bindLesson(app, lesson) {
     var sentences = lesson.sentences || [];
     var n = sentences.length;
-    var synth = canTTS ? window.speechSynthesis : null;
 
     var wrap = app.querySelector('#listenWrap');
     var playBtn = app.querySelector('#btnPlay');
@@ -291,7 +333,6 @@
     var nextBtn = app.querySelector('#btnNext');
     var replayBtn = app.querySelector('#btnReplay');
     var rateSel = app.querySelector('#rateSel');
-    var voiceSel = app.querySelector('#voiceSel');
     var loopToggle = app.querySelector('#loopToggle');
     var autoToggle = app.querySelector('#autoToggle');
     var textToggle = app.querySelector('#textToggle');
@@ -300,90 +341,85 @@
     var npSpeaker = app.querySelector('#npSpeaker');
     var npText = app.querySelector('#npText');
     var npZh = app.querySelector('#npZh');
+    var npTime = app.querySelector('#npTime');
+    var npStatus = app.querySelector('#npStatus');
     var progress = app.querySelector('#listenProgress');
     var linesEl = app.querySelector('#tlLines');
     var doneBtn = app.querySelector('.js-listened-toggle');
 
-    var speakerOrder = {};
-    var spkCount = 0;
-    sentences.forEach(function (s) {
-      if (s.speaker && !(s.speaker in speakerOrder)) speakerOrder[s.speaker] = spkCount++;
-    });
+    var firstStart = n ? (Number(sentences[0].start) || 0) : 0;
+    var lastEnd = n ? (Number(sentences[n - 1].end) || 0) : 0;
+    var totalSpan = lastEnd > firstStart ? lastEnd - firstStart : (Number(lesson.duration) || 0);
 
     var state = {
-      idx: 0, playing: false, paused: false, token: 0, rate: 1, voiceURI: '',
-      loop: false, auto: true, showText: false, showZh: false
+      idx: 0, playing: false, paused: false, loop: false, auto: true,
+      showText: false, showZh: false, rate: 1,
+      ready: false, loading: false, error: '', pendingIdx: -1, token: 0
     };
-    var speakTimer = null;
-    var voices = [];
-    var autoVoice = null;
 
-    function normLang(l) { return String(l || '').replace('_', '-').toLowerCase(); }
+    var audio = new Audio();
+    audio.preload = 'auto';
+    audio.setAttribute('playsinline', '');
+    try {
+      audio.preservesPitch = true;
+      audio.mozPreservesPitch = true;
+      audio.webkitPreservesPitch = true;
+    } catch (e0) { /* ignore */ }
 
-    function pickAutoVoice() {
-      if (!voices.length) return null;
-      var want = normLang(lesson.accent || 'en-US');
-      var best = null, bestScore = -1;
-      voices.forEach(function (v) {
-        var lang = normLang(v.lang);
-        var sc = 0;
-        if (lang === want) sc += 6;
-        else if (lang.indexOf(want.slice(0, 2)) === 0) sc += 1;
-        if (/natural|neural|premium|enhanced/i.test(v.name || '')) sc += 4;
-        if (/google/i.test(v.name || '')) sc += 3;
-        if (/samantha|daniel|sonia|libby|ryan|guy|jenny|aria|zira|david|mark|karen|moira|tessa/i.test(v.name || '')) sc += 2;
-        if (v.localService === false) sc += 1;
-        if (sc > bestScore) { bestScore = sc; best = v; }
-      });
-      return best;
+    var blobUrl = '';
+    var loadSeq = 0;
+    var destroyed = false;
+    var tickTimer = null;
+
+    function applyRate() {
+      var r = state.rate || 1;
+      try { audio.playbackRate = r; } catch (e) { /* ignore */ }
     }
 
-    function findVoice(uri) {
-      for (var i = 0; i < voices.length; i++) if (voices[i].voiceURI === uri) return voices[i];
-      return null;
-    }
-
-    function populateVoices() {
-      if (!voiceSel) return;
-      var saved = M.store.get(M.K.voice, {}) || {};
-      var savedUri = saved[lesson.accent || 'en-US'] || '';
-      var html = '<option value="">自动选择' + (autoVoice ? '（' + esc(autoVoice.name) + ' · ' + esc(autoVoice.lang) + '）' : '') + '</option>';
-      voices.forEach(function (v) {
-        html += '<option value="' + esc(v.voiceURI) + '">' + esc(v.name) + ' (' + esc(v.lang) + ')</option>';
-      });
-      voiceSel.innerHTML = html;
-      if (savedUri && findVoice(savedUri)) {
-        state.voiceURI = savedUri;
-        voiceSel.value = savedUri;
-      } else {
-        state.voiceURI = '';
-        voiceSel.value = '';
+    function setStatus(text, isError) {
+      if (!npStatus) return;
+      if (!text) {
+        npStatus.hidden = true;
+        npStatus.textContent = '';
+        npStatus.classList.remove('is-error');
+        return;
       }
-    }
-
-    function loadVoices() {
-      if (!synth) return;
-      var all = [];
-      try { all = synth.getVoices() || []; } catch (e) { all = []; }
-      voices = all.filter(function (v) { return /^en(-|_)/i.test(v.lang || ''); });
-      autoVoice = pickAutoVoice();
-      populateVoices();
-    }
-
-    function currentVoice() {
-      if (state.voiceURI) {
-        var v = findVoice(state.voiceURI);
-        if (v) return v;
-      }
-      return autoVoice;
+      npStatus.hidden = false;
+      npStatus.textContent = text;
+      npStatus.classList.toggle('is-error', !!isError);
     }
 
     function updatePlayBtn() {
       if (!playBtn) return;
+      if (state.error) {
+        playBtn.disabled = false;
+        playBtn.textContent = '↻ 重试';
+        playBtn.classList.remove('is-playing');
+        return;
+      }
+      if (state.playing && state.loading) {
+        playBtn.disabled = true;
+        playBtn.textContent = '⏳ 加载中';
+        playBtn.classList.remove('is-playing');
+        return;
+      }
+      playBtn.disabled = false;
       if (!state.playing) playBtn.textContent = '▶ 播放';
       else if (state.paused) playBtn.textContent = '▶ 继续';
       else playBtn.textContent = '⏸ 暂停';
-      playBtn.classList.toggle('is-playing', state.playing && !state.paused);
+      playBtn.classList.toggle('is-playing', state.playing && !state.paused && !state.loading);
+    }
+
+    function updateProgress() {
+      var t = 0;
+      if (state.ready) {
+        try { t = audio.currentTime || 0; } catch (e) { t = 0; }
+      }
+      var span = totalSpan > 0 ? totalSpan : 0;
+      var pct = span > 0 ? ((t - firstStart) / span) * 100 : 0;
+      pct = Math.max(0, Math.min(100, pct));
+      if (progress) progress.style.width = pct.toFixed(1) + '%';
+      if (npTime) npTime.textContent = fmtTime(Math.max(0, t - firstStart)) + ' / ' + fmtTime(span);
     }
 
     function renderUI() {
@@ -407,19 +443,19 @@
         npZh.hidden = !(state.showZh && state.showText);
       }
       if (zhToggle) zhToggle.disabled = !state.showText;
-      if (progress && n) {
-        var pct = ((state.idx + (state.playing && !state.paused ? 0.55 : 1)) / n) * 100;
-        progress.style.width = Math.max(4, Math.min(100, pct)) + '%';
-      }
+      if (state.loading && !state.error) setStatus('正在加载真人音频…');
+      else if (state.error) setStatus(state.error, true);
+      else setStatus('');
       if (wrap) {
         wrap.classList.toggle('blind', !state.showText);
         wrap.classList.toggle('show-zh', state.showZh);
       }
       updatePlayBtn();
+      updateProgress();
       var items = linesEl ? linesEl.querySelectorAll('.tl-line') : [];
       for (var i = 0; i < items.length; i++) items[i].classList.toggle('is-current', i === state.idx);
       var cur = items[state.idx];
-      if (state.showText && cur && cur.scrollIntoView && state.playing) {
+      if (state.showText && cur && cur.scrollIntoView && state.playing && !state.paused) {
         try { cur.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); } catch (e2) { /* ignore */ }
       }
     }
@@ -430,15 +466,6 @@
       doneBtn.classList.toggle('is-read', on);
       doneBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
       doneBtn.textContent = on ? '已听完 ✓' : '标记已听完';
-    }
-
-    function clearTimer() {
-      if (speakTimer) { clearTimeout(speakTimer); speakTimer = null; }
-    }
-
-    function cancelSpeech() {
-      if (!synth) return;
-      try { synth.cancel(); } catch (e) { /* ignore */ }
     }
 
     function markDone(silent) {
@@ -453,9 +480,21 @@
       }
     }
 
+    function stopTick() {
+      if (tickTimer) { clearInterval(tickTimer); tickTimer = null; }
+    }
+
+    function startTick() {
+      stopTick();
+      tickTimer = setInterval(tick, 40);
+    }
+
     function finishAtEnd() {
+      state.token++;
       state.playing = false;
       state.paused = false;
+      stopTick();
+      try { audio.pause(); } catch (e) { /* ignore */ }
       renderUI();
       if (!M.marks.isListened(lesson.id)) {
         M.marks.setListened(lesson.id, true);
@@ -464,138 +503,228 @@
       }
     }
 
-    function speak(i) {
-      if (!canTTS) {
-        M.showToast('当前浏览器不支持语音朗读，可以看文本跟读', 'warn');
+    function stopAtSentenceEnd() {
+      state.token++;
+      state.playing = false;
+      state.paused = false;
+      stopTick();
+      try { audio.pause(); } catch (e) { /* ignore */ }
+      renderUI();
+    }
+
+    function tick() {
+      if (destroyed || !state.playing || state.paused) return;
+      var s = sentences[state.idx];
+      if (!s) return;
+      var t = 0;
+      try { t = audio.currentTime || 0; } catch (e) { return; }
+      if (t >= (Number(s.end) || 0) - END_EPS) {
+        if (state.loop) {
+          try { audio.currentTime = Math.max(0, (Number(s.start) || 0) - 0.02); } catch (e2) { /* ignore */ }
+          try { var lp = audio.play(); if (lp && lp.catch) lp.catch(function () {}); } catch (e3) { /* ignore */ }
+          updateProgress();
+          return;
+        }
+        if (state.auto && state.idx < n - 1) {
+          startSentence(state.idx + 1);
+          return;
+        }
+        if (!state.auto) {
+          stopAtSentenceEnd();
+          return;
+        }
+        finishAtEnd();
         return;
       }
+      updateProgress();
+    }
+
+    function seekPlay(token) {
+      var s = sentences[state.idx];
+      if (!s) return;
+      try { audio.currentTime = Math.max(0, (Number(s.start) || 0) - 0.02); } catch (e) { /* ignore */ }
+      applyRate();
+      startTick();
+      var p = null;
+      try { p = audio.play(); } catch (e2) { p = null; }
+      if (p && typeof p.then === 'function') {
+        p.catch(function (err) {
+          if (destroyed || token !== state.token) return;
+          var name = err && err.name;
+          if (name === 'AbortError') return;
+          stopTick();
+          state.playing = false;
+          state.paused = false;
+          if (name === 'NotSupportedError') {
+            state.error = '当前浏览器无法播放这个音频。';
+            renderUI();
+          } else {
+            renderUI();
+            if (name === 'NotAllowedError') M.showToast('浏览器阻止了播放，请再点一次播放', 'warn');
+            else M.showToast('播放中断了，请再点一次播放', 'warn');
+          }
+        });
+      }
+    }
+
+    function startSentence(i) {
       if (i < 0 || i >= n) return;
       var token = ++state.token;
-      clearTimer();
-      cancelSpeech();
       state.idx = i;
       state.playing = true;
       state.paused = false;
-      renderUI();
-
-      var s = sentences[i];
-      var u = new SpeechSynthesisUtterance(s.text);
-      var v = currentVoice();
-      if (v) u.voice = v;
-      u.lang = v ? v.lang : (lesson.accent || 'en-US');
-      u.rate = state.rate;
-      if (s.speaker != null) {
-        var order = speakerOrder[s.speaker] || 0;
-        u.pitch = order % 2 === 0 ? 1.0 : 0.82;
-      } else {
-        u.pitch = 1;
-      }
-      u.onstart = function () {
-        if (token !== state.token) return;
-        state.playing = true;
-        state.paused = false;
-        updatePlayBtn();
-      };
-      u.onend = function () {
-        if (token !== state.token) return;
-        if (state.loop) { speak(state.idx); return; }
-        if (state.auto && state.idx < n - 1) { speak(state.idx + 1); return; }
-        finishAtEnd();
-      };
-      u.onerror = function (ev) {
-        if (token !== state.token) return;
-        var err = ev && ev.error;
-        if (err === 'canceled' || err === 'interrupted') return;
-        state.playing = false;
-        state.paused = false;
+      if (state.error) state.error = '';
+      if (!state.ready) {
+        state.pendingIdx = i;
         renderUI();
-        if (err === 'not-allowed') M.showToast('浏览器阻止了自动朗读，请再点一次播放', 'warn');
-        else if (err === 'synthesis-unavailable' || err === 'language-unavailable' || err === 'voice-unavailable') M.showToast('设备缺少可用的英语语音，换个“声音”试试', 'warn');
-        else M.showToast('朗读中断了，请再点一次播放', 'warn');
-      };
-      speakTimer = setTimeout(function () {
-        speakTimer = null;
-        if (token !== state.token) return;
-        try {
-          synth.speak(u);
-        } catch (e) {
-          state.playing = false;
-          renderUI();
-          M.showToast('朗读启动失败，请检查系统语音设置', 'warn');
-        }
-      }, 60);
+        if (!state.loading) loadAudio();
+        return;
+      }
+      renderUI();
+      seekPlay(token);
+    }
+
+    function onLoaded() {
+      if (destroyed) return;
+      state.loading = false;
+      state.ready = true;
+      state.error = '';
+      applyRate();
+      if (state.pendingIdx >= 0 && state.playing) {
+        var i = state.pendingIdx;
+        state.pendingIdx = -1;
+        startSentence(i);
+      } else {
+        renderUI();
+      }
+    }
+
+    function onAudioError() {
+      if (destroyed) return;
+      state.loading = false;
+      state.ready = false;
+      state.playing = false;
+      state.paused = false;
+      state.pendingIdx = -1;
+      stopTick();
+      state.error = '音频加载失败。首次播放需要联网加载一次（约 2–3 MB），加载后即可离线收听；网络恢复后再点“重试”。';
+      renderUI();
+    }
+
+    function onEnded() {
+      if (destroyed || !state.playing) return;
+      if (state.loop) {
+        try { audio.currentTime = Math.max(0, (Number(sentences[state.idx].start) || 0) - 0.02); } catch (e) { /* ignore */ }
+        try { var p = audio.play(); if (p && p.catch) p.catch(function () {}); } catch (e2) { /* ignore */ }
+        return;
+      }
+      if (state.auto && state.idx < n - 1) { startSentence(state.idx + 1); return; }
+      if (!state.auto) { stopAtSentenceEnd(); return; }
+      finishAtEnd();
+    }
+
+    function revokeBlob() {
+      if (blobUrl) {
+        try { URL.revokeObjectURL(blobUrl); } catch (e) { /* ignore */ }
+        blobUrl = '';
+      }
+    }
+
+    function attachSrc(src) {
+      try {
+        audio.src = src;
+        audio.load();
+        applyRate();
+      } catch (e) {
+        onAudioError();
+      }
+    }
+
+    function loadAudio() {
+      if (state.loading || state.ready) return;
+      var seq = ++loadSeq;
+      state.loading = true;
+      state.error = '';
+      renderUI();
+      var src = lesson.audio || '';
+      if (!src) {
+        state.loading = false;
+        state.error = '这一课缺少音频文件。';
+        renderUI();
+        return;
+      }
+      fetch(src, { credentials: 'same-origin' }).then(function (res) {
+        if (!res || !res.ok) throw new Error('HTTP ' + (res ? res.status : '?'));
+        return res.blob();
+      }).then(function (blob) {
+        if (destroyed || seq !== loadSeq) return;
+        if (!blob || !blob.size) throw new Error('empty');
+        revokeBlob();
+        blobUrl = URL.createObjectURL(blob);
+        attachSrc(blobUrl);
+      }).catch(function () {
+        if (destroyed || seq !== loadSeq) return;
+        attachSrc(src);
+      });
+    }
+
+    function retryAfterError() {
+      state.error = '';
+      state.ready = false;
+      state.loading = false;
+      state.playing = true;
+      state.paused = false;
+      state.pendingIdx = state.idx;
+      loadAudio();
     }
 
     function togglePlay() {
-      if (!canTTS) return;
-      if (!state.playing) { speak(state.idx); return; }
+      if (state.error) { retryAfterError(); return; }
+      if (!state.playing) { startSentence(state.idx); return; }
       if (state.paused) {
-        try { synth.resume(); } catch (e) { /* ignore */ }
         state.paused = false;
+        applyRate();
+        startTick();
+        var p = null;
+        try { p = audio.play(); } catch (e) { p = null; }
+        if (p && typeof p.then === 'function') {
+          p.catch(function (err) {
+            if (destroyed) return;
+            if (err && err.name === 'AbortError') return;
+            state.paused = true;
+            stopTick();
+            updatePlayBtn();
+            M.showToast('播放中断了，请再点一次播放', 'warn');
+          });
+        }
         updatePlayBtn();
-      } else {
-        try { synth.pause(); } catch (e2) { /* ignore */ }
-        state.paused = true;
-        updatePlayBtn();
+        return;
       }
+      try { audio.pause(); } catch (e2) { /* ignore */ }
+      state.paused = true;
+      stopTick();
+      updatePlayBtn();
     }
 
-    function stopPlayback() {
-      state.token++;
-      clearTimer();
-      cancelSpeech();
-      state.playing = false;
-      state.paused = false;
-      renderUI();
-    }
+    audio.addEventListener('loadedmetadata', onLoaded);
+    audio.addEventListener('error', onAudioError);
+    audio.addEventListener('ended', onEnded);
 
-    if (canTTS) {
-      playBtn.addEventListener('click', togglePlay);
-      prevBtn.addEventListener('click', function () {
-        if (state.idx > 0) speak(state.idx - 1);
-        else speak(0);
-      });
-      nextBtn.addEventListener('click', function () {
-        if (state.idx < n - 1) speak(state.idx + 1);
-        else stopPlayback();
-      });
-      replayBtn.addEventListener('click', function () { speak(state.idx); });
+    playBtn.addEventListener('click', togglePlay);
+    prevBtn.addEventListener('click', function () {
+      startSentence(state.idx > 0 ? state.idx - 1 : 0);
+    });
+    nextBtn.addEventListener('click', function () {
+      if (state.idx < n - 1) startSentence(state.idx + 1);
+      else stopAtSentenceEnd();
+    });
+    replayBtn.addEventListener('click', function () { startSentence(state.idx); });
 
-      rateSel.addEventListener('change', function () {
-        var r = parseFloat(rateSel.value);
-        state.rate = isFinite(r) && r > 0.3 && r < 2.5 ? r : 1;
-        if (state.playing) speak(state.idx);
-      });
-
-      voiceSel.addEventListener('change', function () {
-        state.voiceURI = voiceSel.value || '';
-        var saved = M.store.get(M.K.voice, {}) || {};
-        saved[lesson.accent || 'en-US'] = state.voiceURI;
-        M.store.set(M.K.voice, saved);
-        if (state.playing) speak(state.idx);
-        else if (state.voiceURI) M.showToast('已切换声音，点“播放”试听');
-      });
-
-      loadVoices();
-      var voiceHandler = function () { loadVoices(); };
-      try {
-        if (synth.addEventListener) synth.addEventListener('voiceschanged', voiceHandler);
-        else synth.onvoiceschanged = voiceHandler;
-      } catch (e3) { /* ignore */ }
-      M.registerCleanup(function () {
-        state.token++;
-        clearTimer();
-        cancelSpeech();
-        try {
-          if (synth.removeEventListener) synth.removeEventListener('voiceschanged', voiceHandler);
-          if (synth.onvoiceschanged === voiceHandler) synth.onvoiceschanged = null;
-        } catch (e4) { /* ignore */ }
-      });
-    } else {
-      [playBtn, prevBtn, nextBtn, replayBtn].forEach(function (b) {
-        if (b) { b.disabled = true; b.title = '当前浏览器不支持语音朗读'; }
-      });
-    }
+    rateSel.addEventListener('change', function () {
+      var r = parseFloat(rateSel.value);
+      state.rate = isFinite(r) && r > 0.3 && r < 2.5 ? r : 1;
+      applyRate();
+    });
 
     if (loopToggle) loopToggle.addEventListener('change', function () { state.loop = loopToggle.checked; });
     if (autoToggle) autoToggle.addEventListener('change', function () { state.auto = autoToggle.checked; });
@@ -610,19 +739,32 @@
       var loopBtn = t.closest('[data-loop-line]');
       if (loopBtn) {
         var li = parseInt(loopBtn.getAttribute('data-loop-line'), 10);
-        state.loop = true;
-        if (loopToggle) loopToggle.checked = true;
-        speak(li);
+        if (isFinite(li)) {
+          state.loop = true;
+          if (loopToggle) loopToggle.checked = true;
+          startSentence(li);
+        }
         return;
       }
       var line = t.closest('.tl-line');
       if (line) {
         var i2 = parseInt(line.getAttribute('data-line'), 10);
-        if (isFinite(i2)) speak(i2);
+        if (isFinite(i2)) startSentence(i2);
       }
     });
 
+    M.registerCleanup(function () {
+      destroyed = true;
+      loadSeq++;
+      state.token++;
+      stopTick();
+      try { audio.pause(); } catch (e) { /* ignore */ }
+      try { audio.removeAttribute('src'); audio.load(); } catch (e2) { /* ignore */ }
+      revokeBlob();
+    });
+
     renderUI();
+    loadAudio();
   }
 
   M.registerView('listening', listeningView);

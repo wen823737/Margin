@@ -25,7 +25,9 @@
     rssKey: 'margin.rsskey.v1',
     trans: 'margin.translate.v1',
     sync: 'margin.sync.v1',
-    syncMeta: 'margin.sync.meta.v1'
+    syncMeta: 'margin.sync.meta.v1',
+    userSubs: 'margin.usersubs.v1',
+    liveAuto: 'margin.liveauto.v1'
   };
 
   var storeSubs = [];
@@ -230,6 +232,13 @@
       var a = getArr(K.listened).filter(function (x) { return x !== id; });
       if (on) a.push(id);
       store.set(K.listened, a);
+    },
+    isWatched: function (id) { return getArr(K.read).indexOf('video:' + id) >= 0; },
+    setWatched: function (id, on) {
+      var key = 'video:' + id;
+      var a = getArr(K.read).filter(function (x) { return x !== key; });
+      if (on) a.push(key);
+      store.set(K.read, a);
     }
   };
 
@@ -302,16 +311,23 @@
   var live = {
     cache: null,
     remote: savedRemote,
+    cacheStamp: function () {
+      if (!live.cache) return '';
+      return String(live.cache.updatedAt || '') + '|' + (live.cache.items || []).length;
+    },
     loadCache: function () {
-      if (!/^https?:/.test(location.protocol)) return Promise.resolve();
+      if (!/^https?:/.test(location.protocol)) return Promise.resolve(false);
+      var prevStamp = live.cacheStamp();
       return fetchWithTimeout('live-cache.json?ts=' + Date.now(), { cache: 'no-store' }, 4000)
         .then(function (res) { return res.ok ? res.json() : null; })
         .then(function (json) {
           if (json && Array.isArray(json.items)) {
             live.cache = { items: json.items, status: Array.isArray(json.status) ? json.status : [], updatedAt: json.updatedAt || '' };
+            return live.cacheStamp() !== prevStamp;
           }
+          return false;
         })
-        .catch(function () { /* 静态打开时没有缓存文件，忽略 */ });
+        .catch(function () { return false; /* 静态打开时没有缓存文件，忽略 */ });
     },
     getItems: function () {
       var all = [];
@@ -1189,6 +1205,21 @@
     if (refreshBtn) {
       e.preventDefault();
       handleRefreshClick(refreshBtn);
+      return;
+    }
+
+    var liveReadBtn = t.closest('[data-live-read]');
+    if (liveReadBtn) {
+      e.preventDefault();
+      var liveId = liveReadBtn.getAttribute('data-live-read');
+      if (liveId) {
+        marks.setRead(liveId, true);
+        showToast('已标记看过，自动补充下一条');
+        if (M.currentRoute) {
+          handleRoute.keepScroll = true;
+          handleRoute();
+        }
+      }
     }
   }
 
@@ -1198,6 +1229,70 @@
       hideSelCard();
       if (typeof M.onEscape === 'function') M.onEscape();
     }
+  }
+
+  function refreshLiveView() {
+    var r = M.currentRoute;
+    if (!r || ['home', 'videos', 'articles', 'news', 'listening'].indexOf(r.name) < 0) return;
+    handleRoute.keepScroll = true;
+    handleRoute();
+  }
+
+  function checkLiveCacheAuto() {
+    return live.loadCache().then(function (changed) {
+      if (changed) {
+        showToast('已同步网站最新内容');
+        refreshLiveView();
+      }
+      return changed;
+    });
+  }
+
+  function autoServerRefresh() {
+    if (!/^https?:/.test(location.protocol)) return;
+    var last = Number(store.get(K.liveAuto, 0)) || 0;
+    if (Date.now() - last < 6 * 3600 * 1000) return;
+    store.set(K.liveAuto, Date.now());
+    var prevItems = (live.remote && live.remote.items) || [];
+    fetchWithTimeout('/api/refresh', { method: 'POST', headers: { 'Accept': 'application/json' } }, 30000)
+      .then(function (res) {
+        if (!res.ok) throw new Error('no-server');
+        return res.json();
+      })
+      .then(function (json) {
+        if (!json || !Array.isArray(json.status)) return;
+        var items = Array.isArray(json.items) ? json.items : [];
+        var merged = dedupeLive(items.concat(prevItems));
+        var out = { items: merged, status: json.status, updatedAt: json.updatedAt || new Date().toISOString(), via: 'server' };
+        live.remote = out;
+        store.set(K.live, out);
+        showToast('已自动更新站外内容');
+        refreshLiveView();
+      })
+      .catch(function () { /* 静态站点没有 /api/refresh，由 live-cache.json 或手动检查补上 */ });
+  }
+
+  function startLiveAuto() {
+    var lastCheck = Date.now();
+    var tick = function () {
+      if (document.hidden) return;
+      if (Date.now() - lastCheck < 60000) return;
+      lastCheck = Date.now();
+      checkLiveCacheAuto();
+    };
+    setInterval(function () {
+      if (document.hidden) return;
+      lastCheck = Date.now();
+      checkLiveCacheAuto();
+    }, 10 * 60 * 1000);
+    document.addEventListener('visibilitychange', tick);
+    window.addEventListener('focus', tick);
+    window.addEventListener('online', function () {
+      lastCheck = 0;
+      tick();
+      autoServerRefresh();
+    });
+    autoServerRefresh();
   }
 
   function init() {
@@ -1217,7 +1312,7 @@
     window.addEventListener('beforeunload', function () {
       try { if (window.speechSynthesis) window.speechSynthesis.cancel(); } catch (e) { /* ignore */ }
     });
-    var start = function () { handleRoute(); };
+    var start = function () { handleRoute(); startLiveAuto(); };
     if (/^https?:/.test(location.protocol)) live.loadCache().then(start, start);
     else start();
   }

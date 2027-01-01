@@ -1,7 +1,8 @@
 /* 页边 · Margin — Service Worker：应用外壳离线缓存（同源静态资源；/api/ 与跨域请求直接放行） */
 'use strict';
 
-var VERSION = 'margin-shell-v3';
+var VERSION = 'margin-shell-v8';
+var AUDIO_CACHE = 'margin-audio-v1';
 var SHELL = [
   'index.html',
   'styles.css',
@@ -87,6 +88,25 @@ self.addEventListener('fetch', function (event) {
       }).catch(function () {
         return caches.match(req).then(function (hit) {
           return hit || caches.match(abs('index.html'));
+        });
+      })
+    );
+    return;
+  }
+
+  /* 听力音频：单独放一个不会被版本升级清掉的缓存；首次联网播放时整段缓存，之后离线可听 */
+  if (/\/audio\/[^/]+\.mp3$/.test(url.pathname)) {
+    event.respondWith(
+      caches.open(AUDIO_CACHE).then(function (cache) {
+        return cache.match(req).then(function (hit) {
+          if (hit) return hit;
+          return fetch(req).then(function (res) {
+            if (res && res.ok && res.status === 200) {
+              var copy = res.clone();
+              cache.put(req, copy);
+            }
+            return res;
+          });
         });
       })
     );

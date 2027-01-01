@@ -9,6 +9,21 @@
   var FONT_ORDER = ['s', 'm', 'l', 'xl'];
   var FONT_LABEL = { s: '小', m: '中', l: '大', xl: '特大' };
   var newsFilter = 'all';
+  var articleShowDone = false;
+  var newsShowDone = false;
+
+  function bindReadToggle(app, item) {
+    var readBtn = app.querySelector('.js-read-toggle');
+    if (!readBtn) return;
+    readBtn.addEventListener('click', function () {
+      var now = !M.marks.isRead(item.id);
+      M.marks.setRead(item.id, now);
+      readBtn.classList.toggle('is-read', now);
+      readBtn.setAttribute('aria-pressed', now ? 'true' : 'false');
+      readBtn.textContent = now ? '已读完 ✓' : '标记已读';
+      M.showToast(now ? '已标记为读完' : '已取消读完标记');
+    });
+  }
 
   function clip(s, n) {
     s = String(s == null ? '' : s);
@@ -77,17 +92,17 @@
 
   /* ================= 文章列表 ================= */
   function articlesView() {
-    var list = (M.data.articles || []).slice().sort(byDateDesc);
-    var html = '' +
-      '<section class="page-head">' +
-        '<div class="eyebrow">文章 · Articles</div>' +
-        '<h1>慢读一篇，<br>把表达带回自己的句子。</h1>' +
-      '</section>' +
-      '<div class="article-list">' +
-        list.map(function (it) {
+    var all = (M.data.articles || []).slice().sort(byDateDesc);
+    var doneN = all.filter(function (it) { return M.marks.isRead(it.id); }).length;
+    var base = articleShowDone ? all : all.filter(function (it) { return !M.marks.isRead(it.id); });
+    var listHtml;
+    if (base.length) {
+      listHtml = '<div class="article-list">' +
+        base.map(function (it) {
           var orig = it.source === '页边原创';
+          var done = M.marks.isRead(it.id);
           return '' +
-            '<a class="article-card" href="#/article/' + esc(it.id) + '">' +
+            '<a class="article-card' + (done ? ' is-done' : '') + '" href="#/article/' + esc(it.id) + '">' +
               '<div class="ac-main">' +
                 '<div class="card-meta">' +
                   '<span>' + esc(it.sourceName || it.source) + '</span><span>' + esc(it.topic) + '</span><span>' + esc(it.level) + '</span>' +
@@ -99,15 +114,47 @@
                 '<div class="ac-tags">' +
                   '<span>约 ' + (it.readMinutes || 6) + ' 分钟</span>' +
                   '<span>' + (it.glossary || []).length + ' 个表达</span>' +
+                  (done ? '<span class="done-badge">已读 ✓</span>' : '') +
                 '</div>' +
               '</div>' +
               '<div class="ac-side"><span class="ac-date">' + esc(M.fmtDateShort(it.date)) + '</span><span class="ac-arrow" aria-hidden="true">→</span></div>' +
             '</a>';
         }).join('') +
-      '</div>' +
+      '</div>';
+    } else if (all.length && !articleShowDone && doneN === all.length) {
+      listHtml = '<div class="empty-note">文章已全部读完 ✓ 下方“站外最新文章”还有新内容，也可以显示已读回顾。<div class="empty-actions"><button type="button" class="btn btn-ghost btn-sm" data-ashowdone="1">显示已读</button></div></div>';
+    } else if (doneN) {
+      listHtml = '<div class="empty-note">这里暂时没有未读文章。<div class="empty-actions"><button type="button" class="btn btn-ghost btn-sm" data-ashowdone="1">显示已读</button></div></div>';
+    } else {
+      listHtml = '<div class="empty-note">暂时没有文章。</div>';
+    }
+    var toggleRow = doneN
+      ? '<div class="filter-row filter-row-compact" role="group" aria-label="是否显示已读文章">' +
+          '<button type="button" class="filter-chip filter-chip-toggle' + (articleShowDone ? ' is-active' : '') + '" data-ashowdone="1" aria-pressed="' + (articleShowDone ? 'true' : 'false') + '">含已读 ' + doneN + '</button>' +
+        '</div>'
+      : '';
+    var html = '' +
+      '<section class="page-head">' +
+        '<div class="eyebrow">文章 · Articles</div>' +
+        '<h1>慢读一篇，<br>把表达带回自己的句子。</h1>' +
+      '</section>' +
+      toggleRow +
+      listHtml +
       externalStrip('article', '站外最新文章');
 
-    return { title: '文章', html: html };
+    return {
+      title: '文章',
+      html: html,
+      bind: function (app) {
+        app.querySelectorAll('[data-ashowdone]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            articleShowDone = !articleShowDone;
+            M.handleRoute.keepScroll = true;
+            M.handleRoute();
+          });
+        });
+      }
+    };
   }
 
   /* ================= 新闻列表 ================= */
@@ -115,38 +162,36 @@
     var all = (M.data.news || []).map(function (n) { return { item: n, brief: false }; })
       .concat((M.data.briefs || []).map(function (b) { return { item: b, brief: true }; }));
     all.sort(function (a, b) { return byDateDesc(a.item, b.item); });
-    var fullN = all.filter(function (x) { return !x.brief; }).length;
-    var briefN = all.length - fullN;
-    var list = all.filter(function (x) {
+    var doneN = all.filter(function (x) { return M.marks.isRead(x.item.id); }).length;
+    var base = newsShowDone ? all : all.filter(function (x) { return !M.marks.isRead(x.item.id); });
+    var fullN = base.filter(function (x) { return !x.brief; }).length;
+    var briefN = base.length - fullN;
+    var list = base.filter(function (x) {
       if (newsFilter === 'full') return !x.brief;
       if (newsFilter === 'brief') return x.brief;
       return true;
     });
 
     var filters = [
-      { key: 'all', label: '全部 ' + all.length },
+      { key: 'all', label: '全部 ' + base.length },
       { key: 'full', label: '站内深读 ' + fullN },
       { key: 'brief', label: '外链简报 ' + briefN }
     ];
-
-    var html = '' +
-      '<section class="page-head">' +
-        '<div class="eyebrow">新闻 · News</div>' +
-        '<h1>先知道发生了什么，<br>再学会怎么用英文说。</h1>' +
-      '</section>' +
-      '<div class="filter-row" role="group" aria-label="筛选新闻类型">' +
-        filters.map(function (f) {
-          return '<button type="button" class="filter-chip' + (newsFilter === f.key ? ' is-active' : '') + '" data-nfilter="' + f.key + '">' + esc(f.label) + '</button>';
-        }).join('') +
-      '</div>' +
-      '<div class="news-list">' +
+    var toggleChip = doneN
+      ? '<button type="button" class="filter-chip filter-chip-toggle' + (newsShowDone ? ' is-active' : '') + '" data-nshowdone="1" aria-pressed="' + (newsShowDone ? 'true' : 'false') + '">含已读 ' + doneN + '</button>'
+      : '';
+    var listHtml;
+    if (list.length) {
+      listHtml = '<div class="news-list">' +
         list.map(function (x) {
           var it = x.item;
+          var done = M.marks.isRead(it.id);
           if (x.brief) {
             return '' +
-              '<a class="news-card is-brief" href="#/news/' + esc(it.id) + '">' +
+              '<a class="news-card is-brief' + (done ? ' is-done' : '') + '" href="#/news/' + esc(it.id) + '">' +
                 '<div class="news-top">' +
                   '<span class="news-badge b-brief">外链简报</span>' +
+                  (done ? '<span class="news-badge b-done">已读 ✓</span>' : '') +
                   '<span>' + esc(it.source) + '</span><span>' + esc(M.fmtDateShort(it.date)) + '</span><span>' + esc(it.topic) + '</span><span>' + esc(it.level) + '</span>' +
                 '</div>' +
                 '<h3>' + esc(it.title) + '</h3>' +
@@ -157,9 +202,10 @@
               '</a>';
           }
           return '' +
-            '<a class="news-card" href="#/news/' + esc(it.id) + '">' +
+            '<a class="news-card' + (done ? ' is-done' : '') + '" href="#/news/' + esc(it.id) + '">' +
               '<div class="news-top">' +
                 '<span class="news-badge b-full">站内深读</span>' +
+                (done ? '<span class="news-badge b-done">已读 ✓</span>' : '') +
                 '<span>' + esc(it.sourceName || it.source) + '</span><span>' + esc(M.fmtDateShort(it.date)) + '</span><span>' + esc(it.topic) + '</span><span>' + esc(it.level) + '</span>' +
               '</div>' +
               '<h3>' + esc(it.title) + '</h3>' +
@@ -168,7 +214,26 @@
               '<div class="news-foot"><span>约 ' + (it.readMinutes || 7) + ' 分钟 · ' + (it.glossary || []).length + ' 个表达</span><span>读全文 →</span></div>' +
             '</a>';
         }).join('') +
+      '</div>';
+    } else if (base.length || doneN === 0) {
+      listHtml = '<div class="empty-note">这个筛选条件下暂时没有未读新闻。</div>';
+    } else if (!newsShowDone && doneN === all.length) {
+      listHtml = '<div class="empty-note">新闻已全部读完 ✓ 下方“站外最新新闻”还有新内容，也可以显示已读回顾。<div class="empty-actions"><button type="button" class="btn btn-ghost btn-sm" data-nshowdone="1">显示已读</button></div></div>';
+    } else {
+      listHtml = '<div class="empty-note">这里暂时没有未读新闻。<div class="empty-actions"><button type="button" class="btn btn-ghost btn-sm" data-nshowdone="1">显示已读</button></div></div>';
+    }
+
+    var html = '' +
+      '<section class="page-head">' +
+        '<div class="eyebrow">新闻 · News</div>' +
+        '<h1>先知道发生了什么，<br>再学会怎么用英文说。</h1>' +
+      '</section>' +
+      '<div class="filter-row" role="group" aria-label="筛选新闻类型">' +
+        filters.map(function (f) {
+          return '<button type="button" class="filter-chip' + (newsFilter === f.key ? ' is-active' : '') + '" data-nfilter="' + f.key + '">' + esc(f.label) + '</button>';
+        }).join('') + toggleChip +
       '</div>' +
+      listHtml +
       externalStrip('news', '站外最新新闻');
 
     return {
@@ -182,15 +247,26 @@
             M.handleRoute();
           });
         });
+        app.querySelectorAll('[data-nshowdone]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            newsShowDone = !newsShowDone;
+            M.handleRoute.keepScroll = true;
+            M.handleRoute();
+          });
+        });
       }
     };
   }
 
   /* ================= 外链简报详情 ================= */
   function briefView(item) {
+    var isRead = M.marks.isRead(item.id);
     var html = '' +
       '<div class="reader-top">' +
         '<a class="back-link" href="#/news">← 全部新闻</a>' +
+        '<div class="reader-tools">' +
+          '<button type="button" class="btn btn-ghost btn-sm js-read-toggle' + (isRead ? ' is-read' : '') + '" aria-pressed="' + (isRead ? 'true' : 'false') + '">' + (isRead ? '已读完 ✓' : '标记已读') + '</button>' +
+        '</div>' +
       '</div>' +
       '<article class="brief-page">' +
         '<header class="article-head">' +
@@ -217,7 +293,11 @@
         '</div>' +
       '</article>';
 
-    return { title: item.title, html: html };
+    return {
+      title: item.title,
+      html: html,
+      bind: function (app) { bindReadToggle(app, item); }
+    };
   }
 
   /* ================= 完整阅读器（文章 / 新闻深读） ================= */
@@ -315,17 +395,7 @@
             M.store.set(M.K.font, nextKey);
           });
         }
-        var readBtn = app.querySelector('.js-read-toggle');
-        if (readBtn) {
-          readBtn.addEventListener('click', function () {
-            var now = !M.marks.isRead(item.id);
-            M.marks.setRead(item.id, now);
-            readBtn.classList.toggle('is-read', now);
-            readBtn.setAttribute('aria-pressed', now ? 'true' : 'false');
-            readBtn.textContent = now ? '已读完 ✓' : '标记已读';
-            M.showToast(now ? '已标记为读完' : '已取消读完标记');
-          });
-        }
+        bindReadToggle(app, item);
         M.coach.mount(app, item);
       }
     };

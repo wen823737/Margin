@@ -43,7 +43,12 @@
   function registerSW() {
     if (!('serviceWorker' in navigator) || !/^https?:$/.test(location.protocol)) return;
     navigator.serviceWorker.register('sw.js').then(function (reg) {
-      try { if (reg && reg.update) reg.update(); } catch (e) { /* ignore */ }
+      try {
+        if (reg && reg.update) {
+          var p = reg.update();
+          if (p && typeof p.catch === 'function') p.catch(function () { /* 离线时忽略 */ });
+        }
+      } catch (e) { /* ignore */ }
     }).catch(function () { /* 注册失败不影响在线使用 */ });
   }
 

@@ -95,21 +95,168 @@
       '</section>';
   }
 
-  function notebookView() {
+  function collectLearned() {
+    var allReadIds = M.store.get(M.K.read, []);
+    var watchedIds = allReadIds.filter(function (id) { return typeof id === 'string' && id.indexOf('video:') === 0; });
+    var readIds = allReadIds.filter(function (id) {
+      return typeof id === 'string' && id.indexOf('video:') !== 0 && !!(M.find.reading(id) || M.find.newsItem(id));
+    });
+    var listenedIds = M.store.get(M.K.listened, []).filter(function (id) { return typeof id === 'string'; });
+
+    var read = [];
+    readIds.slice().reverse().forEach(function (id) {
+      var found = M.find.reading(id);
+      if (found) {
+        var it = found.item;
+        read.push({
+          kind: found.section === 'news' ? '新闻' : '文章',
+          meta: [it.sourceName || it.source, it.topic, it.level, it.readMinutes ? '约 ' + it.readMinutes + ' 分钟' : ''],
+          title: it.title,
+          zh: it.zhTitle || '',
+          desc: it.zhDek || it.briefZh || '',
+          href: (found.section === 'news' ? '#/news/' : '#/article/') + id,
+          status: '已读完 ✓',
+          go: '回到原文'
+        });
+        return;
+      }
+      var nb = M.find.newsItem(id);
+      if (nb) {
+        var b = nb.item;
+        read.push({
+          kind: '简报',
+          meta: [b.source, b.topic, b.level],
+          title: b.title,
+          zh: b.zhTitle || '',
+          desc: b.summaryZh || '',
+          href: '#/news/' + id,
+          status: '已读完 ✓',
+          go: '回到简报'
+        });
+      }
+    });
+
+    var watched = [];
+    watchedIds.slice().reverse().forEach(function (rawId) {
+      var vid = rawId.slice(6);
+      var v = M.find.video(vid);
+      if (!v) return;
+      watched.push({
+        kind: '视频',
+        meta: [v.source, v.topic, v.level, v.duration],
+        title: v.title,
+        zh: v.zhTitle || '',
+        desc: v.blurbZh || '',
+        href: '#/videos/' + vid,
+        status: '已看完 ✓',
+        go: '再看一遍'
+      });
+    });
+
+    var listened = [];
+    listenedIds.slice().reverse().forEach(function (id) {
+      var l = M.find.listening(id);
+      if (!l) return;
+      var total = Number(l.duration) || 0;
+      var ss = l.sentences || [];
+      if (!total && ss.length) {
+        var a = Number(ss[0].start), z = Number(ss[ss.length - 1].end);
+        if (isFinite(a) && isFinite(z) && z > a) total = z - a;
+      }
+      var mins = total ? Math.round(total / 60) : 0;
+      listened.push({
+        kind: l.category === 'daily' ? '日常英语' : '主题精听',
+        meta: [l.topic, l.level, mins ? '约 ' + mins + ' 分钟' : ''],
+        title: l.title,
+        zh: l.zh || '',
+        desc: l.summaryZh || '',
+        href: '#/listening/' + id,
+        status: '已听完 ✓',
+        go: '再听一遍'
+      });
+    });
+
+    return { read: read, watched: watched, listened: listened };
+  }
+
+  function learnedCard(r) {
+    return '' +
+      '<article class="learned-card">' +
+        '<div class="learned-top">' +
+          '<span class="learned-tag">' + esc(r.kind) + '</span>' +
+          (r.meta.filter(Boolean).length ? '<span class="learned-meta">' + r.meta.filter(Boolean).map(function (m) { return esc(m); }).join(' · ') + '</span>' : '') +
+        '</div>' +
+        '<a class="learned-title" href="' + esc(r.href) + '">' + esc(r.title) + '</a>' +
+        (r.zh ? '<div class="learned-zh">' + esc(r.zh) + '</div>' : '') +
+        (r.desc ? '<p class="learned-desc">' + esc(clip(r.desc, 140)) + '</p>' : '') +
+        '<div class="learned-foot">' +
+          '<span class="learned-status">' + esc(r.status) + '</span>' +
+          '<a class="learned-go" href="' + esc(r.href) + '">' + esc(r.go) + ' →</a>' +
+        '</div>' +
+      '</article>';
+  }
+
+  function learnedTabs(groups) {
+    return [
+      {
+        key: 'read', label: '读完文章 / 新闻', eyebrow: '学习记录 · 已读', records: groups.read,
+        empty: '还没有标记读完的内容，读完文章或新闻后点「标记已读」就会出现在这里。',
+        cta: '去读文章', ctaHref: '#/articles'
+      },
+      {
+        key: 'watched', label: '看完视频', eyebrow: '学习记录 · 已看', records: groups.watched,
+        empty: '还没有标记看过的视频，在视频页点「标记看过」就会出现在这里。',
+        cta: '去看视频', ctaHref: '#/videos'
+      },
+      {
+        key: 'listened', label: '听完听力课', eyebrow: '学习记录 · 已听', records: groups.listened,
+        empty: '还没有听完的听力课，完整听完一课会自动记录在这里。',
+        cta: '去练听力', ctaHref: '#/listening'
+      }
+    ];
+  }
+
+  function learnedDetailView(sub) {
+    var tabs = learnedTabs(collectLearned());
+    var cur = tabs.filter(function (t) { return t.key === sub; })[0] || tabs[0];
+    var listHtml = cur.records.length
+      ? cur.records.map(learnedCard).join('')
+      : '<div class="learned-empty"><p>' + esc(cur.empty) + '</p><a class="btn btn-primary btn-sm" href="' + cur.ctaHref + '">' + esc(cur.cta) + '</a></div>';
+    var html = '' +
+      '<section class="page-head nb-detail-head">' +
+        '<a class="back-link" href="#/notebook">← 我的页边</a>' +
+        '<div class="eyebrow">' + esc(cur.eyebrow) + '</div>' +
+        '<h1>' + esc(cur.label) + ' <span class="nb-count nb-detail-count">' + cur.records.length + '</span></h1>' +
+      '</section>' +
+      '<nav class="filter-row nb-detail-tabs" aria-label="学习记录分类">' +
+        tabs.map(function (t) {
+          var on = t.key === cur.key;
+          return '<a class="filter-chip' + (on ? ' is-active' : '') + '" href="#/notebook/' + t.key + '"' + (on ? ' aria-current="page"' : '') + '>' + esc(t.label) + ' ' + t.records.length + '</a>';
+        }).join('') +
+      '</nav>' +
+      '<div class="learned-list">' + listHtml + '</div>';
+    return { title: cur.label + ' · 学习记录', html: html };
+  }
+
+  function notebookView(route) {
+    var parts = String((route && route.raw) || '').split('?')[0].split('/').filter(Boolean);
+    var sub = parts[1] || '';
+    if (sub === 'read' || sub === 'watched' || sub === 'listened') return learnedDetailView(sub);
+
     var vocab = M.vocab.all();
     var draftsMap = M.getDrafts();
     var drafts = Object.keys(draftsMap).map(function (id) {
       return { id: id, text: draftsMap[id].text || '', updatedAt: draftsMap[id].updatedAt || '' };
     }).sort(function (a, b) { return String(b.updatedAt).localeCompare(String(a.updatedAt)); });
-    var readIds = M.store.get(M.K.read, []);
-    var listenedIds = M.store.get(M.K.listened, []);
+    var learned = collectLearned();
     var rssKey = M.store.get(M.K.rssKey, '') || '';
 
     var stats = [
-      { n: vocab.length, label: '收藏表达' },
-      { n: drafts.length, label: '仿写草稿' },
-      { n: readIds.length, label: '读完文章 / 新闻' },
-      { n: listenedIds.length, label: '听完听力课' }
+      { n: vocab.length, label: '收藏表达', jump: 'nbVocab' },
+      { n: drafts.length, label: '仿写草稿', jump: 'nbDrafts' },
+      { n: learned.read.length, label: '读完文章 / 新闻', href: '#/notebook/read' },
+      { n: learned.watched.length, label: '看完视频', href: '#/notebook/watched' },
+      { n: learned.listened.length, label: '听完听力课', href: '#/notebook/listened' }
     ];
 
     var vocabHtml = vocab.length ? vocab.map(function (v) {
@@ -151,20 +298,14 @@
         '</article>';
     }).join('') : '<div class="empty-note">还没有仿写草稿，在文章页打开「仿写批改」开始写。</div>';
 
-    var records = [];
-    readIds.forEach(function (id) {
-      var found = M.find.reading(id);
-      if (found) {
-        records.push('<a class="record-chip" href="' + (found.section === 'news' ? '#/news/' : '#/article/') + esc(id) + '">' + esc(found.item.title) + '</a>');
-      } else {
-        var nb = M.find.newsItem(id);
-        if (nb) records.push('<a class="record-chip" href="#/news/' + esc(id) + '">' + esc(nb.item.title) + '</a>');
-      }
+    var records = learned.read.map(function (r) {
+      return '<a class="record-chip" href="' + esc(r.href) + '">' + esc(r.title) + '</a>';
     });
-    var lessonChips = [];
-    listenedIds.forEach(function (id) {
-      var l = M.find.listening(id);
-      if (l) lessonChips.push('<a class="record-chip" href="#/listening/' + esc(id) + '">' + esc(l.title) + '</a>');
+    var watchedChips = learned.watched.map(function (r) {
+      return '<a class="record-chip" href="' + esc(r.href) + '">' + esc(r.title) + '</a>';
+    });
+    var lessonChips = learned.listened.map(function (r) {
+      return '<a class="record-chip" href="' + esc(r.href) + '">' + esc(r.title) + '</a>';
     });
 
     var html = '' +
@@ -174,17 +315,22 @@
       '</section>' +
 
       '<div class="nb-stats">' +
-        stats.map(function (s) { return '<div class="stat nb-stat"><b>' + s.n + '</b><span>' + esc(s.label) + '</span></div>'; }).join('') +
+        stats.map(function (s) {
+          if (s.href) {
+            return '<a class="stat nb-stat nb-stat-link" href="' + s.href + '"><b>' + s.n + '</b><span>' + esc(s.label) + '</span></a>';
+          }
+          return '<button type="button" class="stat nb-stat nb-stat-link" data-nb-jump="' + s.jump + '"><b>' + s.n + '</b><span>' + esc(s.label) + '</span></button>';
+        }).join('') +
       '</div>' +
 
       syncPanelHtml() +
 
       '<div class="nb-grid nb-sync-gap">' +
-        '<section class="nb-panel">' +
+        '<section class="nb-panel" id="nbVocab">' +
           '<div class="nb-panel-head"><h2>表达收藏夹 <span class="nb-count">' + vocab.length + '</span></h2></div>' +
           (vocab.length ? '<div class="vocab-grid">' + vocabHtml + '</div>' : vocabHtml) +
         '</section>' +
-        '<section class="nb-panel">' +
+        '<section class="nb-panel" id="nbDrafts">' +
           '<div class="nb-panel-head"><h2>我的仿写 <span class="nb-count">' + drafts.length + '</span></h2></div>' +
           (drafts.length ? '<div class="draft-list">' + draftsHtml + '</div>' : draftsHtml) +
         '</section>' +
@@ -194,6 +340,7 @@
         '<section class="nb-panel">' +
           '<div class="nb-panel-head"><h2>学习记录</h2></div>' +
           '<div class="record-block"><h3>读完的文章 / 新闻</h3>' + (records.length ? '<div class="record-chips">' + records.join('') + '</div>' : '<p class="empty-inline">还没有标记读完的内容。</p>') + '</div>' +
+          '<div class="record-block"><h3>看完的视频</h3>' + (watchedChips.length ? '<div class="record-chips">' + watchedChips.join('') + '</div>' : '<p class="empty-inline">还没有标记看过的视频。</p>') + '</div>' +
           '<div class="record-block"><h3>听完的听力课</h3>' + (lessonChips.length ? '<div class="record-chips">' + lessonChips.join('') + '</div>' : '<p class="empty-inline">还没有听完的听力课。</p>') + '</div>' +
         '</section>' +
         '<section class="nb-panel">' +
@@ -315,6 +462,12 @@
             setProvider(tab.getAttribute('data-sync-provider'));
             return;
           }
+          var jump = t.closest('[data-nb-jump]');
+          if (jump) {
+            var target = app.querySelector('#' + jump.getAttribute('data-nb-jump'));
+            if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            return;
+          }
 
           if (t.closest('#syncGenRoom')) {
             var code = M.sync.generateRoom();
@@ -432,8 +585,8 @@
             return;
           }
           if (t.closest('#wipeData')) {
-            if (!window.confirm('确定清空全部学习记录吗？\n收藏表达、仿写草稿、已读 / 听完标记都会被删除，且无法恢复。')) return;
-            [M.K.vocab, M.K.drafts, M.K.read, M.K.listened].forEach(function (k) { M.store.remove(k); });
+            if (!window.confirm('确定清空全部学习记录吗？\n收藏表达、仿写草稿、已读 / 已看 / 听完标记和本机导入的字幕都会被删除，且无法恢复。')) return;
+            [M.K.vocab, M.K.drafts, M.K.read, M.K.listened, M.K.userSubs].forEach(function (k) { M.store.remove(k); });
             M.showToast('已清空全部学习记录');
             rerender();
             return;

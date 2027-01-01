@@ -1,310 +1,1329 @@
-/* 页边 · Margin — 听力：长篇精听（约 3–5 分钟） */
+/* 页边 · Margin — 听力：日常英语（二）· VOA Learning English 真人原声 */
 window.MARGIN_LISTENING = window.MARGIN_LISTENING || [];
 
 window.MARGIN_LISTENING.push(
   {
-    id: 'listen-long-forest',
-    title: 'What the forest remembers',
-    zh: '森林记得什么',
-    category: 'themed',
-    topic: '自然 · 科学',
-    level: 'B2',
-    accent: 'en-US',
-    sourceNote: '页边原创科普精听，取材于森林生态学中关于菌根网络、树木碳传递与年轮的公开研究报道，非单篇文章逐字改写。',
-    summaryZh: '一段约四分钟的森林精听：树不会说话，但地下的真菌网络、年轮与种子，都在替它们记住过去。',
-    sentences: [
-      { text: 'Walk into an old forest and the first thing you notice is stillness.', zh: '走进一片古老的森林，你首先注意到的是寂静。' },
-      { text: 'The trees stand where they have stood for centuries, seemingly separate and silent.', zh: '树木伫立在它们站了几个世纪的地方，看上去彼此分离、沉默不语。' },
-      { text: 'But beneath the soil, something far busier is taking place.', zh: '但在土壤之下，某种忙碌得多的过程正在发生。' },
-      { text: 'A single teaspoon of forest soil can contain miles of tiny fungal threads.', zh: '一茶匙森林土壤里，可能藏着绵延数英里的微小真菌丝。' },
-      { text: 'These threads are called hyphae, and they belong to fungi that we usually notice only when a mushroom appears.', zh: '这些细丝叫作菌丝，属于那些我们通常只在蘑菇冒头时才注意到的真菌。' },
-      { text: 'The fungi wrap around the roots of trees and form what scientists call mycorrhizae.', zh: '真菌包裹树根，形成科学家所说的“菌根”。' },
-      { text: 'It is a partnership, and a remarkably old one.', zh: '这是一种合作关系，而且历史悠久得惊人。' },
-      { text: 'The fungus helps the tree take in water and minerals from the soil.', zh: '真菌帮助树木从土壤中吸收水分和矿物质。' },
-      { text: 'In return, the tree gives the fungus sugars made in its leaves.', zh: '作为回报，树木把叶片制造出的糖分提供给真菌。' },
-      { text: 'Both sides give something and receive something.', zh: '双方都在给予，也都在获得。' },
-      { text: 'For a long time, people thought each tree lived mostly on its own.', zh: '长期以来，人们以为每棵树基本上都是独自生活。' },
-      { text: 'Recent research paints a more complicated picture.', zh: '近年的研究描绘出更复杂的图景。' },
-      { text: 'A forest may be less like a crowd of strangers than a crowded neighborhood.', zh: '森林也许不像一群陌生人，更像一个熙熙攘攘的街区。' },
-      { text: 'Under the ground, trees can be connected through shared fungal networks.', zh: '在地下，树木可以通过共享的真菌网络彼此相连。' },
-      { text: 'Water and nutrients do not move only downward from rain to root.', zh: '水和养分并不只是从雨水向树根单向流动。' },
-      { text: 'They can travel sideways, from one tree to another.', zh: '它们还能横向移动，从一棵树传到另一棵树。' },
-      { text: 'A tall tree standing in sunlight may send sugars to a smaller one growing in its shade.', zh: '一棵沐浴阳光的大树，可能把糖分送给长在它阴影里的小树。' },
-      { text: 'Scientists have watched carbon move from healthy trees to struggling seedlings.', zh: '科学家观察到碳从健康的树流向生长艰难的幼苗。' },
-      { text: 'In one experiment, they sealed young trees in chambers with a special kind of carbon.', zh: '在一项实验中，他们把幼树密封在带有特殊碳的舱室里。' },
-      { text: 'Later, they found that carbon from one tree had turned up in the roots of its neighbors.', zh: '后来，他们发现一棵树的碳出现在了邻居的根部。' },
-      { text: 'The finding was exciting, and it sparked years of new questions.', zh: '这一发现令人兴奋，也引出了多年的新问题。' },
-      { text: 'Not every tree shares equally, of course.', zh: '当然，并非每棵树都平均分享。' },
-      { text: 'Older trees may act as sources, while young ones take more than they give.', zh: '老树可能充当来源，而幼树索取的比给予的多。' },
-      { text: 'Some fungi may even favor one tree over another.', zh: '有些真菌甚至可能偏爱某棵树胜过另一棵。' },
-      { text: 'The network is not a perfect system of sharing; it is a living, uneven exchange.', zh: '这张网络不是完美的分享系统，而是一种活生生的、不均衡的交换。' },
-      { text: 'Some people have called this the “wood wide web”.', zh: '有人把这称作“森林互联网”。' },
-      { text: 'The name is catchy, and scientists still argue about how far the idea should go.', zh: '这个名字朗朗上口，但科学家仍在争论这个概念能延伸到什么程度。' },
-      { text: 'They warn us not to turn the forest into a fairy tale.', zh: '他们提醒我们，不要把森林变成童话。' },
-      { text: 'Trees are not little people with intentions and plans.', zh: '树木不是怀有意图和计划的小人。' },
-      { text: 'Yet even without a plan, the network changes what survival means.', zh: '然而即便没有计划，这张网络也改变了“生存”的含义。' },
-      { text: 'A tree’s success is not measured only by the seeds it drops.', zh: '一棵树的成功，不只由它落下的种子来衡量。' },
-      { text: 'It can also be measured by the life it supports around it.', zh: '还可以由它周围所维系的生命来衡量。' },
-      { text: 'Forests remember in other ways, too.', zh: '森林还会用其他方式记住事情。' },
-      { text: 'Each ring inside a trunk is a record of a single year.', zh: '树干里的每一圈年轮，都是对某一年的记录。' },
-      { text: 'A wide ring may mark a warm, wet summer of easy growth.', zh: '宽大的年轮可能标记着一个温暖多雨、生长顺利的夏天。' },
-      { text: 'A narrow one may recall a drought or a late frost.', zh: '狭窄的年轮则可能让人想起干旱或晚霜。' },
-      { text: 'Damage from a fire can remain written in the wood for decades.', zh: '火灾留下的伤痕可以在木头里保留数十年。' },
-      { text: 'Seeds waiting in the soil keep another kind of memory.', zh: '在土壤中等待的种子保存着另一种记忆。' },
-      { text: 'Some of them will not wake up until light reaches the clearing above them.', zh: '其中一些要等阳光照到头顶的空地才会醒来。' },
-      { text: 'In this way, an old forest holds the future inside its past.', zh: '就这样，古老的森林把未来藏在自己的过去里。' },
-      { text: 'None of this makes the forest gentle in a simple sense.', zh: '这些并不意味着森林就是简单意义上的温和之地。' },
-      { text: 'Competition for light and water is real, and so is disease.', zh: '对阳光和水分的争夺真实存在，疾病也是如此。' },
-      { text: 'What makes the forest remarkable is that cooperation is real as well.', zh: '让森林了不起的，是合作也同样真实。' },
-      { text: 'The next time you stand among old trees, you might listen differently.', zh: '下次你站在古树之间时，也许会用不同的方式倾听。' },
-      { text: 'The quiet is not empty; it is full of slow exchanges we are only beginning to understand.', zh: '那份寂静并不空洞，其中充满了我们才刚刚开始理解的缓慢交流。' }
+    "id": "listen-auxiliary-verbs",
+    "title": "Auxiliary Verbs in Everyday Speech",
+    "zh": "日常口语里的助动词",
+    "category": "daily",
+    "topic": "语法 · 口语",
+    "level": "B1–B2",
+    "accent": "en-US",
+    "audio": "audio/auxiliary-verbs.mp3",
+    "duration": 248.3,
+    "sourceUrl": "https://voa-story.com/2022-01-06-auxiliary-verbs-in-everyday-speech/",
+    "sourceNote": "真人原声来自 VOA Learning English《Everyday Grammar》栏目，本站整理时间轴、译文与注释；版权归 VOA 所有。",
+    "summaryZh": "can 和 can’t 听起来到底差在哪？答案就在助动词的重读与弱读里。这期《日常语法》用大量对比朗读，带你听清肯定句和否定句里助动词的不同读法。",
+    "sentences": [
+      {
+        "start": 0.66,
+        "end": 4.2,
+        "text": "Imagine someone asks you if you can speak English.",
+        "zh": "想象有人问你会不会说英语。"
+      },
+      {
+        "start": 4.2,
+        "end": 6.1,
+        "text": "You could say:",
+        "zh": "你可能会说："
+      },
+      {
+        "start": 6.56,
+        "end": 8.06,
+        "text": "I can speak English.",
+        "zh": "我会说英语。"
+      },
+      {
+        "start": 8.84,
+        "end": 11.1,
+        "text": "Or you could say:",
+        "zh": "或者你可能会说："
+      },
+      {
+        "start": 11.1,
+        "end": 12.82,
+        "text": "I can’t speak English.",
+        "zh": "我不会说英语。"
+      },
+      {
+        "start": 13.78,
+        "end": 19.98,
+        "text": "In today’s Everyday Grammar, we will explore the connection between grammar and speaking.",
+        "zh": "在今天的《日常语法》中，我们将探讨语法与口语之间的联系。"
+      },
+      {
+        "start": 20.92,
+        "end": 28.44,
+        "text": "You will learn about small details in these two statements that can teach you a lot about American English.",
+        "zh": "你将了解到这两个句子中的一些小细节，它们能让你对美式英语有不少认识。"
+      },
+      {
+        "start": 29.36,
+        "end": 35.62,
+        "text": "In particular, you will learn about how auxiliary verbs are used in everyday speech.",
+        "zh": "具体来说，你将了解助动词在日常口语中是如何使用的。"
+      },
+      {
+        "start": 37.08,
+        "end": 41.64,
+        "text": "But first, let’s start with a few important terms and ideas.",
+        "zh": "但首先，让我们从几个重要的术语和概念开始。"
+      },
+      {
+        "start": 43.02,
+        "end": 43.36,
+        "text": "Definitions",
+        "zh": "定义"
+      },
+      {
+        "start": 43.36,
+        "end": 50.82,
+        "text": "In English, we generally divide words into one of two types – content words and function words.",
+        "zh": "在英语中，我们通常把词分为两类——实词和虚词。"
+      },
+      {
+        "start": 51.96,
+        "end": 55.1,
+        "text": "Content words include nouns, adjectives, and verbs.",
+        "zh": "实词包括名词、形容词和动词。"
+      },
+      {
+        "start": 55.32,
+        "end": 63.6,
+        "text": "These words are often stressed – meaning said louder or in a higher pitch – in everyday speech.",
+        "zh": "在日常口语中，这些词通常要重读——也就是读得更响或音调更高。"
+      },
+      {
+        "start": 65.44,
+        "end": 68.92,
+        "text": "Function words are words that have a grammatical purpose.",
+        "zh": "虚词是具有语法作用的词。"
+      },
+      {
+        "start": 69.84,
+        "end": 74.18,
+        "text": "Function words include pronouns, prepositions, determiners, and auxiliary verbs.",
+        "zh": "虚词包括代词、介词、限定词和助动词。"
+      },
+      {
+        "start": 74.56,
+        "end": 79.1,
+        "text": "These words are less central to expressing exact meaning.",
+        "zh": "这些词对于表达确切意义来说不那么核心。"
+      },
+      {
+        "start": 79.1,
+        "end": 88.92,
+        "text": "For this reason, they are generally not stressed in everyday speaking. There are important exceptions, however, as we will see.",
+        "zh": "因此，在日常口语中它们通常不重读。不过，我们将会看到，也有一些重要的例外。"
+      },
+      {
+        "start": 88.92,
+        "end": 91.64,
+        "text": "When are auxiliary verbs stressed?",
+        "zh": "助动词什么时候重读？"
+      },
+      {
+        "start": 93,
+        "end": 105.36,
+        "text": "You might be asking yourself the following question: What is the connection between word stress, auxiliary verbs, and the example sentences from the beginning of this report?",
+        "zh": "你可能会问自己下面这个问题：单词重音、助动词，以及本报告开头的例句之间有什么联系？"
+      },
+      {
+        "start": 106.54,
+        "end": 117.32,
+        "text": "The answer is this: Although auxiliary verbs are generally not stressed in their positive form, they are often stressed in their negative form.",
+        "zh": "答案是这样的：虽然助动词在肯定形式中通常不重读，但在否定形式中往往要重读。"
+      },
+      {
+        "start": 118.3,
+        "end": 121.56,
+        "text": "The negative form expresses denial, disagreement, inability, or refusal.",
+        "zh": "否定形式表达否认、不同意、不能或拒绝。"
+      },
+      {
+        "start": 122.08,
+        "end": 128.54,
+        "text": "Think back to the example you heard at the beginning of this report:",
+        "zh": "回想一下你在本报告开头听到的那个例句："
+      },
+      {
+        "start": 128.68,
+        "end": 130.3,
+        "text": "I can speak English.",
+        "zh": "我会说英语。"
+      },
+      {
+        "start": 130.44,
+        "end": 137,
+        "text": "Note that the content words such as speak and English are stressed.",
+        "zh": "注意，像 speak 和 English 这样的实词要重读。"
+      },
+      {
+        "start": 137.14,
+        "end": 141.92,
+        "text": "Note that the auxiliary verb can is not stressed.",
+        "zh": "注意，助动词 can 不重读。"
+      },
+      {
+        "start": 142.14,
+        "end": 145.28,
+        "text": "It is in its so-called “weak form.”",
+        "zh": "它处于所谓的“弱读形式”。"
+      },
+      {
+        "start": 145.6,
+        "end": 149.16,
+        "text": "The normal form sounds like this: can.",
+        "zh": "正常形式听起来是这样的：can（强读）。"
+      },
+      {
+        "start": 149.16,
+        "end": 153.9,
+        "text": "The weak form sounds like this: can.",
+        "zh": "弱读形式听起来是这样的：can（弱读）。"
+      },
+      {
+        "start": 154.56,
+        "end": 158.52,
+        "text": "The difference is in the vowel sound.",
+        "zh": "区别在于元音。"
+      },
+      {
+        "start": 159.52,
+        "end": 162.3,
+        "text": "Now listen to our other example sentence:",
+        "zh": "现在听听我们的另一个例句："
+      },
+      {
+        "start": 163.28,
+        "end": 165.22,
+        "text": "I can’t speak English.",
+        "zh": "我不会说英语。"
+      },
+      {
+        "start": 166.3,
+        "end": 173.7,
+        "text": "This has the negative form of can, can’t, which is short for cannot.",
+        "zh": "这里有 can 的否定形式 can’t，它是 cannot 的缩写。"
+      },
+      {
+        "start": 173.7,
+        "end": 176.38,
+        "text": "Our statement could have been:",
+        "zh": "我们的句子本来可以是："
+      },
+      {
+        "start": 176.38,
+        "end": 178.6,
+        "text": "I cannot speak English.",
+        "zh": "我不能说英语。"
+      },
+      {
+        "start": 178.74,
+        "end": 186.88,
+        "text": "Note that in both sentences with the negative auxiliary – can’t or cannot – there is stress on the auxiliary verb.",
+        "zh": "注意，在带有否定助动词 can’t 或 cannot 的两个句子中，助动词都要重读。"
+      },
+      {
+        "start": 187.72,
+        "end": 195.06,
+        "text": "Let’s listen again to our affirmative sentence with the unstressed auxiliary, and our negative sentence with the stressed auxiliary.",
+        "zh": "让我们再听一遍那个助动词不重读的肯定句，以及助动词重读的否定句。"
+      },
+      {
+        "start": 195.4,
+        "end": 197.1,
+        "text": "I can speak English.",
+        "zh": "我会说英语。"
+      },
+      {
+        "start": 198.06,
+        "end": 199.58,
+        "text": "I can’t speak English.",
+        "zh": "我不会说英语。"
+      },
+      {
+        "start": 200.62,
+        "end": 201.56,
+        "text": "Closing Thoughts",
+        "zh": "结语"
+      },
+      {
+        "start": 201.56,
+        "end": 209.5,
+        "text": "The general idea in today’s report is that Americans generally stress auxiliary verbs in their negative forms.",
+        "zh": "今天报告的总体观点是：美国人在否定形式中通常会重读助动词。"
+      },
+      {
+        "start": 209.8,
+        "end": 216.84,
+        "text": "They generally do not stress auxiliary verbs when they are in their positive forms.",
+        "zh": "而在肯定形式中，他们通常不重读助动词。"
+      },
+      {
+        "start": 216.96,
+        "end": 225.12,
+        "text": "This idea holds for all kinds of auxiliary verbs – could, should, would, and so on.",
+        "zh": "这个规律适用于各种助动词——could、should、would 等等。"
+      },
+      {
+        "start": 226.2,
+        "end": 236.46,
+        "text": "The next time you listen to Americans speak, pay careful attention to how they use auxiliary verbs – both in negative and positive forms.",
+        "zh": "下次你听美国人说话时，请特别留意他们如何使用助动词——无论是肯定形式还是否定形式。"
+      },
+      {
+        "start": 237.34,
+        "end": 245.38,
+        "text": "With time and careful study, you will become much more confident in how you use and pronounce auxiliary verbs.",
+        "zh": "只要假以时日并认真研究，你在使用和朗读助动词时会自信得多。"
+      },
+      {
+        "start": 245.38,
+        "end": 247.6,
+        "text": "I’m John Russell.",
+        "zh": "我是约翰·拉塞尔。"
+      }
     ],
-    phrases: [
-      { en: 'a teaspoon of', zh: '一茶匙……' },
-      { en: 'fungal threads', zh: '真菌丝' },
-      { en: 'wrap around', zh: '缠绕；包裹' },
-      { en: 'take in', zh: '吸收；摄入' },
-      { en: 'in return', zh: '作为回报' },
-      { en: 'paint a complicated picture', zh: '描绘出更复杂的图景' },
-      { en: 'less like ... than ...', zh: '与其说像……，不如说像……' },
-      { en: 'in its shade', zh: '在它的树荫下' },
-      { en: 'struggling seedlings', zh: '艰难生长的幼苗' },
-      { en: 'catchy', zh: '朗朗上口的；容易记住的' },
-      { en: 'turn ... into a fairy tale', zh: '把……变成童话' },
-      { en: 'hold the future inside its past', zh: '把未来藏在自己的过去里', note: '文学化的表达：过去留下的痕迹，决定了未来的可能。' }
+    "phrases": [
+      {
+        "en": "auxiliary verb",
+        "zh": "助动词"
+      },
+      {
+        "en": "content words",
+        "zh": "实词（名词、动词、形容词等）"
+      },
+      {
+        "en": "function words",
+        "zh": "虚词（代词、介词、助动词等）"
+      },
+      {
+        "en": "in a higher pitch",
+        "zh": "用更高的音调"
+      },
+      {
+        "en": "determiner",
+        "zh": "限定词"
+      },
+      {
+        "en": "weak form",
+        "zh": "弱读形式"
+      },
+      {
+        "en": "negative form",
+        "zh": "否定形式"
+      },
+      {
+        "en": "pay careful attention to",
+        "zh": "密切注意"
+      }
     ],
-    tip: '注意 “wood wide web” 的双关，它戏仿了 World Wide Web。听第 7 句 “It is a partnership, and a remarkably old one.” 和第 38 句 “not empty; it is full of...” 的停顿与对比重音；mycorrhizae 读作 /ˌmaɪkəˈraɪziː/。'
+    "tip": "这课本身就是发音示范，重点对比三组朗读：第 22 句 I can speak English（can 弱读）与第 30、33 句 I can’t / I cannot speak English（助动词重读）；第 26–27 句 normal form 和 weak form 的 can 连续对比；结尾第 36–37 句再听一遍。可以开 0.7 倍速反复听。",
+    "sourceDate": "2022-01-07"
   },
   {
-    id: 'listen-long-noticing',
-    title: 'The art of noticing',
-    zh: '注意力的练习：重新看见日常',
-    category: 'themed',
-    topic: '心理 · 生活',
-    level: 'B2',
-    accent: 'en-GB',
-    sourceNote: '页边原创主题精听，围绕“慢看”与注意力练习展开，非单篇文章逐字改写。',
-    summaryZh: '一段约四分钟的英音精听：我们不是缺少美，而是缺少停留。跟着一位绘画老师的练习，把注意力放慢。',
-    sentences: [
-      { text: 'When was the last time you looked closely at something ordinary?', zh: '你上一次仔细观察某样寻常事物是什么时候？' },
-      { text: 'Not glanced at, not photographed, but really looked.', zh: '不是瞥一眼，不是拍张照，而是真正地看。' },
-      { text: 'Most of us hurry past the same streets, cups and faces every day.', zh: '我们大多数人每天都匆匆掠过同样的街道、杯子和面孔。' },
-      { text: 'We see enough to recognize them, and then we stop looking.', zh: '我们看到足以认出它们的程度，就不再看了。' },
-      { text: 'A teacher of drawing once gave her students a simple task.', zh: '一位绘画老师曾给学生布置了一个简单的任务。' },
-      { text: 'They had to sit with one object for thirty minutes.', zh: '他们必须守着一件物品坐上三十分钟。' },
-      { text: 'It could be a shoe, a leaf, or a folded piece of cloth.', zh: '可以是一只鞋、一片叶子，或一块叠好的布。' },
-      { text: 'At first, most students were bored within minutes.', zh: '起初，大多数学生几分钟内就感到无聊。' },
-      { text: 'By the end of the half hour, they had seen things they never expected.', zh: '半小时结束时，他们看到了意想不到的东西。' },
-      { text: 'A leaf was not just green; it had veins, spots and a dusty edge.', zh: '叶子不只是绿色的；它有叶脉、斑点，还有沾着灰尘的边缘。' },
-      { text: 'A worn shoe carried the shape of the foot that used it.', zh: '一只旧鞋带着穿它的人脚部的形状。' },
-      { text: 'Nothing had changed, and yet everything had changed.', zh: '什么都没有变，然而一切都变了。' },
-      { text: 'The object was the same; the attention was different.', zh: '物品没变，变的是注意力。' },
-      { text: 'We often think of attention as a kind of fuel.', zh: '我们常把注意力看作一种燃料。' },
-      { text: 'We have a limited amount, and we spend it on whatever shouts loudest.', zh: '它数量有限，而我们把它花在叫得最响的事物上。' },
-      { text: 'Phones buzz, headlines flash, and our eyes jump from one thing to the next.', zh: '手机震动，标题闪烁，我们的目光从一件事跳到另一件事。' },
-      { text: 'But attention can also be understood as a skill.', zh: '但注意力也可以被理解为一种技能。' },
-      { text: 'Like any skill, it grows through practice.', zh: '像任何技能一样，它通过练习成长。' },
-      { text: 'The practice is not about emptying your mind.', zh: '这种练习不是要清空头脑。' },
-      { text: 'It is about returning to the same thing again and again.', zh: '而是关于一次又一次地回到同一件事上。' },
-      { text: 'Notice the colour, then the edge, then the shadow it throws.', zh: '注意颜色，再注意边缘，然后是它投下的影子。' },
-      { text: 'When your mind wanders, you simply come back.', zh: '当思绪飘走时，你只需回来。' },
-      { text: 'You do not scold yourself for wandering.', zh: '不要因为走神而责怪自己。' },
-      { text: 'The moment you notice you have wandered is already a moment of attention.', zh: '意识到自己走神的那一刻，本身就已经是注意力的时刻。' },
-      { text: 'Try it with something small in your pocket: a key, a coin, a tea bag.', zh: '拿口袋里的小东西试试：一把钥匙、一枚硬币、一个茶包。' },
-      { text: 'Turn it over and notice how the light catches one side.', zh: '把它翻过来，注意光如何落在一侧。' },
-      { text: 'Run your thumb across the surface and feel the tiny ridges.', zh: '用拇指划过表面，感受细小的凸起。' },
-      { text: 'Smell it, and see if it reminds you of a place or a person.', zh: '闻一闻，看看它是否让你想起某个地方或某个人。' },
-      { text: 'There is no right answer and nothing to achieve.', zh: '没有正确答案，也没有什么要达成的目标。' },
-      { text: 'The aim is simply to stay a little longer than usual.', zh: '目的只是比平时多停留一会儿。' },
-      { text: 'At first, five minutes may feel like a long time.', zh: '起初，五分钟可能感觉很长。' },
-      { text: 'After a few days, the same five minutes will feel like a gift.', zh: '几天之后，同样的五分钟会感觉像一份礼物。' },
-      { text: 'You may even find that ordinary things begin to look slightly strange.', zh: '你甚至可能发现，寻常之物开始显得有些新奇。' },
-      { text: 'This kind of looking slows time in a useful way.', zh: '这种观看以一种有益的方式让时间慢下来。' },
-      { text: 'A ten-minute walk can begin to feel longer than an hour of scrolling.', zh: '十分钟的散步可能开始感觉比刷一小时手机更长。' },
-      { text: 'The streets do not need to change for the walk to become interesting.', zh: '要让散步变得有趣，街道并不需要改变。' },
-      { text: 'You begin to notice small changes of season: a new flower, a later sunset, a different smell in the air.', zh: '你开始注意到季节的细微变化：一朵新开的花、更晚的日落、空气里不同的气味。' },
-      { text: 'A tree you passed a hundred times can suddenly seem worth stopping for.', zh: '一棵你路过上百次的树，突然会显得值得为之驻足。' },
-      { text: 'The change is not in the tree, but in the time you give it.', zh: '改变不在树身上，而在你给它的时间里。' },
-      { text: 'Writers and painters often describe this as the heart of their work.', zh: '作家和画家常把这一点称作他们创作的核心。' },
-      { text: 'They are not inventing a more beautiful world.', zh: '他们并不是在发明一个更美的世界。' },
-      { text: 'They are paying attention long enough to see what is already there.', zh: '他们只是专注得足够久，看见了原本就在那里的东西。' },
-      { text: 'The same skill can change how we listen to other people.', zh: '同样的技能也能改变我们倾听他人的方式。' },
-      { text: 'Instead of waiting to reply, we can hear the whole sentence.', zh: '与其等着回应，我们可以把整句话听完。' },
-      { text: 'We begin to catch the hesitation behind a confident voice.', zh: '我们开始捕捉自信声音背后的犹豫。' },
-      { text: 'Attention is not only a tool for art or study.', zh: '注意力不仅是艺术或学习的工具。' },
-      { text: 'It is one of the simplest ways of saying that something matters.', zh: '它是表达“这件事很重要”的最简单方式之一。' },
-      { text: 'To look closely is to offer a small kind of respect.', zh: '仔细观看，就是献上一份微小的尊重。' },
-      { text: 'And the world, quietly, begins to look back.', zh: '而世界，也悄悄地开始回望你。' }
+    "id": "listen-library-verbs",
+    "title": "Grammar and Libraries",
+    "zh": "在图书馆用得上的三个动词短语",
+    "category": "daily",
+    "topic": "语法 · 词汇",
+    "level": "B1",
+    "accent": "en-US",
+    "audio": "audio/library-verbs.mp3",
+    "duration": 251.32,
+    "sourceUrl": "https://voa-story.com/2023-07-27-grammar-and-libraries/",
+    "sourceNote": "真人原声来自 VOA Learning English《Everyday Grammar》栏目，本站整理时间轴、译文与注释；版权归 VOA 所有。",
+    "summaryZh": "look up、look for、check out——这三组看似简单的动词短语，恰好对应你在图书馆查书、找书、借书的三个步骤。跟着真实语速，把短语动词一次听熟。",
+    "sentences": [
+      {
+        "start": 0.66,
+        "end": 8.06,
+        "text": "Imagine you are at a library – a place where books, movies, and other publications are available to borrow.",
+        "zh": "想象你在图书馆——一个可以借阅书籍、电影和其他出版物的地方。"
+      },
+      {
+        "start": 8.24,
+        "end": 16.98,
+        "text": "What kinds of terms and structures would you need to know in order to express yourself well at a library?",
+        "zh": "为了在图书馆里得体地表达自己，你需要知道哪些词汇和结构？"
+      },
+      {
+        "start": 17.14,
+        "end": 23.94,
+        "text": "In today’s Everyday Grammar, we will explore one possible answer to that question: phrasal verbs.",
+        "zh": "在今天的《日常语法》中，我们将探讨这个问题的一种可能答案：动词短语。"
+      },
+      {
+        "start": 23.94,
+        "end": 24.24,
+        "text": "Definition",
+        "zh": "定义"
+      },
+      {
+        "start": 24.24,
+        "end": 33.36,
+        "text": "Phrasal verbs are groups of words made up of a verb and another short word or words.",
+        "zh": "动词短语是由一个动词和另一个或几个短词组成的一组词。"
+      },
+      {
+        "start": 33.66,
+        "end": 39.6,
+        "text": "Together, these groups of words mean something different from what the individual words suggest.",
+        "zh": "这组词合在一起的意思，与各个单词单独暗示的意思不同。"
+      },
+      {
+        "start": 39.92,
+        "end": 46.28,
+        "text": "As a result, you can think of phrasal verbs as kinds of special expressions.",
+        "zh": "因此，你可以把动词短语看作一种特殊的表达。"
+      },
+      {
+        "start": 46.84,
+        "end": 55.5,
+        "text": "We will now explore three phrasal verbs that connect to the library: look up, look for, and check out.",
+        "zh": "现在我们将探讨三个与图书馆相关的动词短语：look up、look for 和 check out。"
+      },
+      {
+        "start": 55.82,
+        "end": 56.38,
+        "text": "Look up",
+        "zh": "Look up"
+      },
+      {
+        "start": 56.8,
+        "end": 60.72,
+        "text": "Our first phrasal verb is “look up.”",
+        "zh": "我们的第一个动词短语是“look up”。"
+      },
+      {
+        "start": 61.2,
+        "end": 70.36,
+        "text": "“Look up” means to search for something in a reference book, publication, or on the internet.",
+        "zh": "“look up”的意思是在工具书、出版物或互联网上查找某物。"
+      },
+      {
+        "start": 70.36,
+        "end": 74.78,
+        "text": "We often use a noun or noun phrase after “look up.”",
+        "zh": "我们经常在“look up”后面接名词或名词短语。"
+      },
+      {
+        "start": 76.02,
+        "end": 77.68,
+        "text": "For example, you might say:",
+        "zh": "例如，你可能会说："
+      },
+      {
+        "start": 77.68,
+        "end": 80.54,
+        "text": "I need to look up an article.",
+        "zh": "我需要查一篇文章。"
+      },
+      {
+        "start": 81.46,
+        "end": 81.76,
+        "text": "Or",
+        "zh": "或者"
+      },
+      {
+        "start": 81.76,
+        "end": 85.2,
+        "text": "I need to look up a news story.",
+        "zh": "我需要查一条新闻。"
+      },
+      {
+        "start": 85.34,
+        "end": 85.52,
+        "text": "Or",
+        "zh": "或者"
+      },
+      {
+        "start": 85.52,
+        "end": 91.12,
+        "text": "I need to look up that word in the dictionary.",
+        "zh": "我需要在词典里查那个词。"
+      },
+      {
+        "start": 91.94,
+        "end": 92.54,
+        "text": "Look for",
+        "zh": "Look for"
+      },
+      {
+        "start": 93.26,
+        "end": 96.02,
+        "text": "Our second phrasal verb is “look for.”",
+        "zh": "我们的第二个动词短语是“look for”。"
+      },
+      {
+        "start": 97.16,
+        "end": 103.16,
+        "text": "“Look for” means to try to find something or to search for something.",
+        "zh": "“look for”的意思是设法找到某物或搜寻某物。"
+      },
+      {
+        "start": 103.28,
+        "end": 108.28,
+        "text": "“Look for” is often followed by a noun or noun phrase.",
+        "zh": "“look for”后面常接名词或名词短语。"
+      },
+      {
+        "start": 108.58,
+        "end": 111.8,
+        "text": "You might look for general things or specific things.",
+        "zh": "你可以找宽泛的东西，也可以找具体的东西。"
+      },
+      {
+        "start": 113.12,
+        "end": 120.92,
+        "text": "For example, if you wanted to find science fiction books at the library, you could say:",
+        "zh": "例如，如果你想在图书馆找科幻小说，你可以说："
+      },
+      {
+        "start": 121.04,
+        "end": 123.86,
+        "text": "I am looking for science fiction books.",
+        "zh": "我在找科幻小说。"
+      },
+      {
+        "start": 124.02,
+        "end": 131.1,
+        "text": "If you wanted to find an exact book, you might say something like this:",
+        "zh": "如果你想找某一本特定的书，你可能会这样说："
+      },
+      {
+        "start": 132.1,
+        "end": 135.94,
+        "text": "I am looking for “Dune” by Frank Herbert.",
+        "zh": "我在找弗兰克·赫伯特写的《沙丘》。"
+      },
+      {
+        "start": 135.94,
+        "end": 136.6,
+        "text": "Check out",
+        "zh": "Check out"
+      },
+      {
+        "start": 136.6,
+        "end": 140.38,
+        "text": "Our third phrasal verb is “check out.”",
+        "zh": "我们的第三个动词短语是“check out”。"
+      },
+      {
+        "start": 140.74,
+        "end": 146.14,
+        "text": "“Check out” means to borrow something from a library.",
+        "zh": "“check out”的意思是从图书馆借出某物。"
+      },
+      {
+        "start": 147.22,
+        "end": 148.76,
+        "text": "So, you might say:",
+        "zh": "所以，你可能会说："
+      },
+      {
+        "start": 148.76,
+        "end": 153.36,
+        "text": "I went to the library to check out new books.",
+        "zh": "我去图书馆借新书了。"
+      },
+      {
+        "start": 153.36,
+        "end": 153.62,
+        "text": "Or",
+        "zh": "或者"
+      },
+      {
+        "start": 154.72,
+        "end": 157.32,
+        "text": "I checked out a book from the library.",
+        "zh": "我从图书馆借了一本书。"
+      },
+      {
+        "start": 157.48,
+        "end": 157.7,
+        "text": "Combine",
+        "zh": "串联起来"
+      },
+      {
+        "start": 158.84,
+        "end": 168.26,
+        "text": "So, we have our three phrasal verbs for the library: look up, look for, and check out.",
+        "zh": "现在，我们有了三个图书馆动词短语：look up、look for 和 check out。"
+      },
+      {
+        "start": 168.92,
+        "end": 176.1,
+        "text": "We can think of these phrasal verbs as taking place in steps.",
+        "zh": "我们可以把这些动词短语看作分步骤进行的。"
+      },
+      {
+        "start": 176.36,
+        "end": 184.78,
+        "text": "Perhaps look up is step one, look for is step two, and check out is step three.",
+        "zh": "也许 look up 是第一步，look for 是第二步，check out 是第三步。"
+      },
+      {
+        "start": 185.3,
+        "end": 189.6,
+        "text": "For example, you might look up book reviews.",
+        "zh": "例如，你可能会先查阅书评。"
+      },
+      {
+        "start": 190.04,
+        "end": 197.48,
+        "text": "After you read a book review that covers an interesting book, you might look for the book itself.",
+        "zh": "读完一篇介绍一本有趣书籍的书评后，你可能会去找这本书本身。"
+      },
+      {
+        "start": 198.12,
+        "end": 203.28,
+        "text": "After you find the book, you might check out the book.",
+        "zh": "找到书之后，你可能会把它借出来。"
+      },
+      {
+        "start": 203.74,
+        "end": 204.18,
+        "text": "Practice",
+        "zh": "练习"
+      },
+      {
+        "start": 204.44,
+        "end": 209.08,
+        "text": "Let’s take some time to work with these ideas.",
+        "zh": "让我们花点时间来运用一下这些内容。"
+      },
+      {
+        "start": 209.22,
+        "end": 214.9,
+        "text": "Imagine you have a book that you want to borrow from the library.",
+        "zh": "想象你有一本想从图书馆借的书。"
+      },
+      {
+        "start": 214.9,
+        "end": 218.26,
+        "text": "How can you ask to borrow it?",
+        "zh": "你该怎么开口借它呢？"
+      },
+      {
+        "start": 219.08,
+        "end": 221.5,
+        "text": "Use the phrasal verb “check out.”",
+        "zh": "用动词短语“check out”。"
+      },
+      {
+        "start": 222.82,
+        "end": 225.16,
+        "text": "Pause the audio to consider your answer.",
+        "zh": "暂停音频，想一想你的答案。"
+      },
+      {
+        "start": 227.3,
+        "end": 228.44,
+        "text": "Here is one answer:",
+        "zh": "这里有一个参考答案："
+      },
+      {
+        "start": 229.54,
+        "end": 232.94,
+        "text": "Can I check out this book?",
+        "zh": "我可以借这本书吗？"
+      },
+      {
+        "start": 232.94,
+        "end": 234.14,
+        "text": "Closing thoughts",
+        "zh": "结语"
+      },
+      {
+        "start": 234.14,
+        "end": 238.14,
+        "text": "In today’s report, we explored some useful phrasal verbs for the library.",
+        "zh": "在今天的内容中，我们探讨了一些在图书馆用得上的动词短语。"
+      },
+      {
+        "start": 239.26,
+        "end": 248.66,
+        "text": "There are other phrasal verbs for the library, but the three we explored today are probably the most common ones you will find.",
+        "zh": "图书馆场景中还有其他的动词短语，但我们今天探讨的这三个可能是最常见的。"
+      },
+      {
+        "start": 249.7,
+        "end": 250.62,
+        "text": "I’m John Russell.",
+        "zh": "我是约翰·拉塞尔。"
+      }
     ],
-    phrases: [
-      { en: 'glance at', zh: '瞥一眼' },
-      { en: 'hurry past', zh: '匆匆路过' },
-      { en: 'by the end of', zh: '到……结束时' },
-      { en: 'worn', zh: '用旧的；磨旧的' },
-      { en: 'a kind of fuel', zh: '一种燃料' },
-      { en: 'whatever shouts loudest', zh: '叫得最响的事物', note: '这里用拟人比喻最吸引眼球、最喧闹的信息。' },
-      { en: 'empty your mind', zh: '清空头脑' },
-      { en: 'mind wanders', zh: '走神；思绪飘走' },
-      { en: 'scold yourself', zh: '责怪自己' },
-      { en: 'pay attention', zh: '留心；专注' },
-      { en: 'hesitation', zh: '犹豫；迟疑' },
-      { en: 'look back', zh: '回望；回头看', note: '结尾与开头的 look closely 呼应。' }
+    "phrases": [
+      {
+        "en": "phrasal verb",
+        "zh": "动词短语；短语动词"
+      },
+      {
+        "en": "be made up of",
+        "zh": "由……组成"
+      },
+      {
+        "en": "as a result",
+        "zh": "因此；结果"
+      },
+      {
+        "en": "look up",
+        "zh": "查阅（工具书、网络）"
+      },
+      {
+        "en": "look for",
+        "zh": "寻找"
+      },
+      {
+        "en": "check out",
+        "zh": "（从图书馆）借出"
+      },
+      {
+        "en": "science fiction",
+        "zh": "科幻小说"
+      },
+      {
+        "en": "be followed by",
+        "zh": "后面跟着……"
+      },
+      {
+        "en": "in steps",
+        "zh": "分步骤地"
+      }
     ],
-    tip: '英音中 ordinary 读 /ˈɔːdənri/，half 读 /hɑːf/。注意第 2 句 “Not glanced at, not photographed, but really looked.” 的排比重音；以及第 12–13 句 “Nothing had changed, and yet everything had changed.” 的对比。'
+    "tip": "注意短语动词的重音在后面的副词上：look UP、LOOK for、CHECK out，而不是重读 look 或 check。第 14、16、32 句的 Or 很短，常一带而过；第 46 句 Pause the audio to consider your answer 是节目留给你思考的时间，可以在这里暂停跟读。",
+    "sourceDate": "2023-07-29"
   },
   {
-    id: 'daily-long-weekend',
-    title: 'Planning a weekend away',
-    zh: '策划一次周末短途旅行',
-    category: 'daily',
-    topic: '日常 · 旅行计划',
-    level: 'B1–B2',
-    accent: 'en-US',
-    sourceNote: '页边原创日常长对话。',
-    summaryZh: '一段约四分钟的日常对话：两个大学生商量坐火车去海边过周末——订民宿、买票、做预算、看天气，顺便学会一套商量计划的地道说法。',
-    sentences: [
-      { speaker: 'Lily', text: 'Hey Chen, are you still up for a weekend trip this month?', zh: '嘿，Chen，你这个月还想去周末短途旅行吗？' },
-      { speaker: 'Chen', text: 'Definitely. I just haven’t booked anything yet. Have you got a place in mind?', zh: '当然。我只是还没订任何东西。你心里有想去的地方吗？' },
-      { speaker: 'Lily', text: 'I was thinking of that small coastal town, about two hours away by train.', zh: '我在想那个海边小镇，坐火车大概两小时车程。' },
-      { speaker: 'Chen', text: 'Oh, the one with the old lighthouse? I’ve seen pictures. It looks lovely.', zh: '哦，那个有老灯塔的？我看过照片，看起来很漂亮。' },
-      { speaker: 'Lily', text: 'That’s the one. The problem is the hotels right by the sea are pretty expensive.', zh: '就是那儿。问题是紧挨着海边的酒店相当贵。' },
-      { speaker: 'Chen', text: 'How expensive are we talking?', zh: '贵到什么程度？' },
-      { speaker: 'Lily', text: 'Around eight hundred a night for a double room. That’s too much for a student budget.', zh: '双人间一晚大概八百。对学生预算来说太贵了。' },
-      { speaker: 'Chen', text: 'Yeah, no way. Did you check guesthouses a few streets back?', zh: '是啊，绝对不行。你查过后面几条街的民宿吗？' },
-      { speaker: 'Lily', text: 'I did. There’s a nice family-run guesthouse near the station, and it’s less than half that price.', zh: '查过了。车站附近有一家不错的家庭民宿，价格不到那个的一半。' },
-      { speaker: 'Chen', text: 'That sounds much more reasonable. Does it include breakfast?', zh: '听起来合理多了。含早餐吗？' },
-      { speaker: 'Lily', text: 'It says “simple breakfast included”, so probably bread, fruit and coffee. Good enough for me.', zh: '上面写“含简单早餐”，所以大概是面包、水果和咖啡。对我来说够了。' },
-      { speaker: 'Chen', text: 'Same here. Let’s book two nights, Friday and Saturday.', zh: '我也是。我们订两晚吧，周五和周六。' },
-      { speaker: 'Lily', text: 'Wait, I thought you had a lab on Friday afternoon.', zh: '等等，我以为你周五下午有实验课。' },
-      { speaker: 'Chen', text: 'I do, but it finishes at four. We could take the 5:30 train and get there by seven thirty.', zh: '确实有，但四点结束。我们可以坐五点半的火车，七点半到。' },
-      { speaker: 'Lily', text: 'That works. I’ll book the guesthouse now before the price goes up.', zh: '可以。我现在就订民宿，免得涨价。' },
-      { speaker: 'Chen', text: 'Great. Send me the link when you’re done, and I’ll transfer my half right away.', zh: '太好了。订好把链接发我，我马上转我那一半的钱。' },
-      { speaker: 'Lily', text: 'Will do. Should we rent bikes when we get there?', zh: '好的。我们到了要租自行车吗？' },
-      { speaker: 'Chen', text: 'Definitely. The coast road is supposed to be flat and really scenic.', zh: '当然。听说海边那条路很平坦，风景也很好。' },
-      { speaker: 'Lily', text: 'Perfect. I also found a tiny seafood place near the harbor that’s supposed to be great.', zh: '完美。我还找到港口附近一家很小的海鲜店，据说很棒。' },
-      { speaker: 'Chen', text: 'Let’s keep one dinner free for that, then. What about Saturday lunch?', zh: '那我们留一顿晚饭去那儿吧。周六午饭呢？' },
-      { speaker: 'Lily', text: 'We can pick something up at the market and have a picnic on the beach.', zh: '我们可以在市场买点吃的，在海滩野餐。' },
-      { speaker: 'Chen', text: 'I like that. If it rains, though, we’ll need a plan B.', zh: '我喜欢。不过要是下雨，我们需要备用方案。' },
-      { speaker: 'Lily', text: 'True. The forecast says it might be cloudy on Saturday, but only a small chance of rain.', zh: '确实。天气预报说周六可能多云，但下雨概率很小。' },
-      { speaker: 'Chen', text: 'Cloudy is fine. Less sun means we won’t get too hot on the bikes.', zh: '多云没关系。太阳小一点，骑车才不会太热。' },
-      { speaker: 'Lily', text: 'Exactly. Oh, and bring a warm jacket. The wind by the sea gets cold in the evening.', zh: '没错。哦，带件暖和的外套。海边傍晚风会变凉。' },
-      { speaker: 'Chen', text: 'Good call. Should we pack a small first-aid kit as well?', zh: '好提醒。我们要不要也带个小急救包？' },
-      { speaker: 'Lily', text: 'Good idea. Just plasters and some painkillers. Nothing heavy.', zh: '好主意。就创可贴和一些止痛药，不重。' },
-      { speaker: 'Chen', text: 'I’ll throw one in my bag. And I’ll bring a portable charger for my phone.', zh: '我往包里塞一个。我再带个充电宝给手机。' },
-      { speaker: 'Lily', text: 'Oh, and download the map before we go. The signal is weak along the coast.', zh: '哦，出发前把地图下载好。沿海信号不太好。' },
-      { speaker: 'Chen', text: 'Already done. I also saved a list of rainy-day cafés, just in case.', zh: '已经下好了。我还收藏了几家雨天咖啡馆，以防万一。' },
-      { speaker: 'Lily', text: 'Look at you, so prepared.', zh: '看看你，准备得真充分。' },
-      { speaker: 'Chen', text: 'Trying to be. Do we need to book train tickets in advance?', zh: '尽量吧。火车票需要提前订吗？' },
-      { speaker: 'Lily', text: 'I checked. If we buy them today, they’re about half the price of buying on the day.', zh: '我查了。今天买的话，价格大概是当天买的一半。' },
-      { speaker: 'Chen', text: 'Okay, let’s do that now too. I’ll take care of the tickets if you handle the room.', zh: '好，那现在也买了吧。你订房间，我负责车票。' },
-      { speaker: 'Lily', text: 'Deal. Send me your ID number so I can add you as a passenger.', zh: '成交。把你的证件号发我，我好加你为乘客。' },
-      { speaker: 'Chen', text: 'Sending it now. Oh, one more thing. How much cash should we bring?', zh: '现在发。哦，还有一件事。我们要带多少现金？' },
-      { speaker: 'Lily', text: 'Probably not much. Most places take cards, but some small stalls might only take cash.', zh: '大概不用很多。大多数地方能刷卡，但有些小摊可能只收现金。' },
-      { speaker: 'Chen', text: 'I’ll bring two hundred in cash, just in case.', zh: '我以防万一带两百现金吧。' },
-      { speaker: 'Lily', text: 'Good idea. And we should set a budget for meals, or we’ll spend way too much on coffee.', zh: '好主意。我们还应该给吃饭定个预算，不然会在咖啡上花太多钱。' },
-      { speaker: 'Chen', text: 'Speak for yourself! I can quit coffee any time I want.', zh: '你自己才这样呢！我随时都能戒咖啡。' },
-      { speaker: 'Lily', text: 'Sure you can. You said that before our last trip, and you had three lattes a day.', zh: '当然能。上次旅行前你也这么说，结果一天喝三杯拿铁。' },
-      { speaker: 'Chen', text: 'Fine, fair point. Let’s say a hundred a day for food and coffee.', zh: '好吧，有道理。就定每天一百，含吃饭和咖啡。' },
-      { speaker: 'Lily', text: 'That sounds doable. I’ll make a shared note with the train times and our budget.', zh: '听起来可行。我建个共享备忘录，写上火车时间和预算。' },
-      { speaker: 'Chen', text: 'Perfect. I’m actually getting excited now.', zh: '完美。我现在真的开始兴奋了。' },
-      { speaker: 'Lily', text: 'Me too. Friday night by the sea – I can already hear the waves.', zh: '我也是。周五夜晚在海边——我都已经听见海浪声了。' }
+    "id": "listen-bad-habits",
+    "title": "Bad Habits, Adjectives and the Simple Present",
+    "zh": "从《Bad Habits》学一般现在时",
+    "category": "daily",
+    "topic": "语法 · 音乐",
+    "level": "B1",
+    "accent": "en-US",
+    "audio": "audio/bad-habits.mp3",
+    "duration": 239.52,
+    "sourceUrl": "https://voa-story.com/2021-09-17-bad-habits-adjectives-and-the-simple-present/",
+    "sourceNote": "真人原声来自 VOA Learning English《Everyday Grammar》栏目，本站整理时间轴、译文与注释；版权归 VOA 所有。",
+    "summaryZh": "用艾德·希兰的《Bad Habits》讲语法：every + 名词，以及描述规律性动作的一般现在时。中间还能听到两句原曲片段，边听歌边学句型。",
+    "sentences": [
+      {
+        "start": 0.64,
+        "end": 8.5,
+        "text": "Ed Sheeran’s Bad Habits has been one of the most popular songs on the Billboard Hot 100 and Spotify’s Top Hits.",
+        "zh": "艾德·希兰的《Bad Habits》一直是公告牌百强单曲榜和 Spotify 热门歌曲榜上最受欢迎的歌曲之一。"
+      },
+      {
+        "start": 12.1,
+        "end": 24.48,
+        "text": "In this week’s Everyday Grammar, we will explore how the song can teach you about how to describe regular or repeated actions and events.",
+        "zh": "在本周的《日常语法》中，我们将探讨这首歌如何能教你描述规律性或重复性的动作和事件。"
+      },
+      {
+        "start": 24.48,
+        "end": 26.2,
+        "text": "Repeated activities or events",
+        "zh": "重复的活动或事件"
+      },
+      {
+        "start": 27.6,
+        "end": 33.52,
+        "text": "Every is an adjective that is used to describe a repeated activity or event.",
+        "zh": "every 是一个形容词，用来描述重复的活动或事件。"
+      },
+      {
+        "start": 33.52,
+        "end": 38.78,
+        "text": "It shows how often this activity or event happens or is done.",
+        "zh": "它表明这个活动或事件发生的频率。"
+      },
+      {
+        "start": 39.88,
+        "end": 42.62,
+        "text": "For example, consider the statement:",
+        "zh": "例如，看看下面这句话："
+      },
+      {
+        "start": 42.82,
+        "end": 46.28,
+        "text": "I wake up at 6am every day.",
+        "zh": "我每天早上 6 点起床。"
+      },
+      {
+        "start": 47.24,
+        "end": 49.8,
+        "text": "The repeated action is waking up.",
+        "zh": "重复的动作是“起床”。"
+      },
+      {
+        "start": 49.8,
+        "end": 53.9,
+        "text": "The adjective every describes the noun day.",
+        "zh": "形容词 every 修饰名词 day。"
+      },
+      {
+        "start": 54.44,
+        "end": 67.52,
+        "text": "Notice that the verb wake up is in the simple present – a verb form that can be used to describe regular, repeated actions.",
+        "zh": "注意动词 wake up 用的是一般现在时——这种动词形式可以用来描述规律的、重复的动作。"
+      },
+      {
+        "start": 68.48,
+        "end": 77.52,
+        "text": "Although the verb is called the simple present, it does not exactly connect with the present time.",
+        "zh": "虽然这种动词形式叫做“一般现在时”，但它并不完全与现在的时间相连。"
+      },
+      {
+        "start": 77.94,
+        "end": 83.46,
+        "text": "It suggests that something often happens or is generally true.",
+        "zh": "它表示某事经常发生，或者通常是如此。"
+      },
+      {
+        "start": 84.06,
+        "end": 95.94,
+        "text": "Adjective use and verb form are two important ideas for understanding the grammar behind some of the lines of Ed Sheeran’s song, as we will see.",
+        "zh": "形容词用法和动词形式是两个重要的概念，有助于理解艾德·希兰这首歌某些歌词背后的语法，我们下面就会看到。"
+      },
+      {
+        "start": 95.94,
+        "end": 96.7,
+        "text": "Bad Habits",
+        "zh": "坏习惯"
+      },
+      {
+        "start": 97.04,
+        "end": 101.1,
+        "text": "A habit is a usual way of behaving.",
+        "zh": "习惯（habit）是通常的行为方式。"
+      },
+      {
+        "start": 101.38,
+        "end": 108.58,
+        "text": "It can be something that a person does often in a regular way.",
+        "zh": "它可以是一个人经常、规律地做的事。"
+      },
+      {
+        "start": 109.02,
+        "end": 114.52,
+        "text": "Bad habits are ways of behaving that are not good.",
+        "zh": "坏习惯就是不好的行为方式。"
+      },
+      {
+        "start": 114.92,
+        "end": 121.3,
+        "text": "Let’s listen to a few words from Sheeran’s song called Bad Habits.",
+        "zh": "让我们来听几句希兰这首歌《Bad Habits》的歌词。"
+      },
+      {
+        "start": 122.14,
+        "end": 127.1,
+        "text": "Every time you come around, you know I can’t say no",
+        "zh": "每次你靠近，你知道我无法说不"
+      },
+      {
+        "start": 128.12,
+        "end": 132.56,
+        "text": "Every time the sun goes down, I let you take control",
+        "zh": "每次太阳落下，我都让你掌控我"
+      },
+      {
+        "start": 132.56,
+        "end": 136.4,
+        "text": "Notice that the adjective every describes the noun time.",
+        "zh": "注意形容词 every 修饰名词 time。"
+      },
+      {
+        "start": 136.4,
+        "end": 141.1,
+        "text": "In this case, time does not mean hours, minutes, or seconds.",
+        "zh": "在这里，time 不是指小时、分钟或秒。"
+      },
+      {
+        "start": 141.1,
+        "end": 145.96,
+        "text": "Instead, time means an instance of something happening.",
+        "zh": "相反，time 指的是某事发生的一次。"
+      },
+      {
+        "start": 146.26,
+        "end": 155.76,
+        "text": "Notice that the verbs are in the simple present – you come around, the sun goes down, and so on.",
+        "zh": "注意这些动词用的是一般现在时——you come around、the sun goes down 等等。"
+      },
+      {
+        "start": 156.18,
+        "end": 161.98,
+        "text": "The basic idea of the words is the following structure:",
+        "zh": "这些歌词的基本意思就是下面这个结构："
+      },
+      {
+        "start": 162.1,
+        "end": 165.74,
+        "text": "Every time something happens, something else happens.",
+        "zh": "每当一件事发生，另一件事就会发生。"
+      },
+      {
+        "start": 166.04,
+        "end": 168.5,
+        "text": "Making Your Own Statements",
+        "zh": "造你自己的句子"
+      },
+      {
+        "start": 169.72,
+        "end": 183.16,
+        "text": "You can use the basic structure of Sheeran’s words to make your own statements about habits or things that are generally true.",
+        "zh": "你可以用希兰歌词的基本结构，来造自己的句子，谈论习惯或通常成立的事。"
+      },
+      {
+        "start": 183.52,
+        "end": 188.3,
+        "text": "For example, a person who does not like grammar might say,",
+        "zh": "例如，一个不喜欢语法的人可能会说："
+      },
+      {
+        "start": 188.3,
+        "end": 193.88,
+        "text": "Every time I open a grammar book, I fall asleep.",
+        "zh": "每次我打开语法书，我就会睡着。"
+      },
+      {
+        "start": 194.4,
+        "end": 197.96,
+        "text": "A person who likes grammar might say,",
+        "zh": "一个喜欢语法的人可能会说："
+      },
+      {
+        "start": 198.72,
+        "end": 204.66,
+        "text": "Every time I open a grammar book, my heart fills with joy.",
+        "zh": "每次我打开语法书，我的心里就充满喜悦。"
+      },
+      {
+        "start": 204.84,
+        "end": 214.94,
+        "text": "When you are listening to music or reading in English, pay careful attention to how the speakers or writers describe repeated actions.",
+        "zh": "当你听音乐或读英语时，要特别留意说话者或作者如何描述重复的动作。"
+      },
+      {
+        "start": 215.14,
+        "end": 223.52,
+        "text": "Take note of how they use adjectives such as every and the simple present verb form.",
+        "zh": "注意他们如何使用 every 这样的形容词以及一般现在时的动词形式。"
+      },
+      {
+        "start": 224.34,
+        "end": 226.56,
+        "text": "And remember the following statement:",
+        "zh": "并记住下面这句话："
+      },
+      {
+        "start": 227.28,
+        "end": 237.84,
+        "text": "Every time you have a chance to practice, you should try to make the most of it.",
+        "zh": "每次你有机会练习，都应该尽量好好把握。"
+      },
+      {
+        "start": 237.96,
+        "end": 239.18,
+        "text": "I’m John Russell.",
+        "zh": "我是约翰·拉塞尔。"
+      }
     ],
-    phrases: [
-      { en: 'be up for sth', zh: '愿意 / 有兴趣做某事' },
-      { en: 'have a place in mind', zh: '心里有想去的地方' },
-      { en: 'a student budget', zh: '学生预算' },
-      { en: 'family-run guesthouse', zh: '家庭经营的民宿' },
-      { en: 'less than half that price', zh: '不到那个价格的一半' },
-      { en: 'before the price goes up', zh: '趁还没涨价' },
-      { en: 'transfer my half', zh: '转我那一半的钱' },
-      { en: 'scenic', zh: '风景优美的' },
-      { en: 'a plan B', zh: '备用方案' },
-      { en: 'book ... in advance', zh: '提前预订……' },
-      { en: 'take care of / handle', zh: '负责处理' },
-      { en: 'just in case', zh: '以防万一' },
-      { en: 'Speak for yourself!', zh: '你自己才这样呢！' },
-      { en: 'doable', zh: '可行的；做得到的' }
+    "phrases": [
+      {
+        "en": "simple present",
+        "zh": "一般现在时"
+      },
+      {
+        "en": "regular or repeated actions",
+        "zh": "规律性或重复性的动作"
+      },
+      {
+        "en": "come around",
+        "zh": "过来；到来"
+      },
+      {
+        "en": "say no",
+        "zh": "说不；拒绝"
+      },
+      {
+        "en": "go down",
+        "zh": "（太阳）落下"
+      },
+      {
+        "en": "take control",
+        "zh": "掌控；控制"
+      },
+      {
+        "en": "an instance of",
+        "zh": "……的一次/一例"
+      },
+      {
+        "en": "make the most of it",
+        "zh": "充分利用它；好好把握"
+      }
     ],
-    tip: '注意商量事情时的委婉说法：“I was thinking of...”“That works.”“Good call.”；听价格和时间的数字（eight hundred, 5:30, seven thirty, a hundred a day）；just in case 的连读。'
+    "tip": "第 18–19 句是歌曲原声，旋律和连读跟朗读不同，先听清 every time 的重复节奏；第 29 句和第 31 句是对比句（fall asleep / my heart fills with joy），注意重音落在哪。开头约 8.5 秒后有一小段歌曲片段被略过，第 1 句从 12 秒处开始。",
+    "sourceDate": "2021-10-14"
   },
   {
-    id: 'daily-long-market',
-    title: 'Dinner from the Saturday market',
-    zh: '周六菜市场与一顿晚饭',
-    category: 'daily',
-    topic: '日常 · 买菜做饭',
-    level: 'B1–B2',
-    accent: 'en-GB',
-    sourceNote: '页边原创日常长对话。',
-    summaryZh: '一段约四分钟的英音对话：两个室友逛周六菜市场，为六个人的晚餐采购——问价、挑当季水果、照顾朋友的忌口，再把预算算清楚。',
-    sentences: [
-      { speaker: 'Nora', text: 'Eli, thanks for coming to the market with me. I never know what to buy on my own.', zh: 'Eli，谢谢你陪我来菜市场。我自己总不知道该买什么。' },
-      { speaker: 'Eli', text: 'No problem. I love Saturday mornings here. Everything smells so fresh.', zh: '没问题。我喜欢这里的周六早晨，所有东西闻起来都很新鲜。' },
-      { speaker: 'Nora', text: 'We need to plan dinner for six people tonight, remember.', zh: '我们今晚要给六个人准备晚饭，记得吧。' },
-      { speaker: 'Eli', text: 'Right. What are we making?', zh: '记得。我们做什么？' },
-      { speaker: 'Nora', text: 'I was thinking of a big vegetable bake, a salad, and something simple for dessert.', zh: '我想做一个大份的烤蔬菜、一份沙拉，再加个简单的甜点。' },
-      { speaker: 'Eli', text: 'That sounds good. Let’s start with the vegetables.', zh: '听起来不错。我们先从蔬菜开始吧。' },
-      { speaker: 'Nora', text: 'This stall has tomatoes and peppers that look amazing.', zh: '这个摊位的番茄和甜椒看起来棒极了。' },
-      { speaker: 'Eli', text: 'They really do. Are these tomatoes local, or are they from a greenhouse?', zh: '确实。这些番茄是本地的，还是温室里的？' },
-      { speaker: 'Nora', text: 'The sign says they’re from a farm about thirty kilometres away. Let’s get a big bag of tomatoes.', zh: '牌子写着来自大约三十公里外的农场。我们买一大袋番茄吧。' },
-      { speaker: 'Eli', text: 'Good idea. And some peppers for colour. How much is a kilo?', zh: '好主意。再买些甜椒配色。多少钱一公斤？' },
-      { speaker: 'Nora', text: 'Two fifty a kilo. That’s a bargain compared to the supermarket.', zh: '两块五一公斤。和超市比真便宜。' },
-      { speaker: 'Eli', text: 'Let’s take two kilos of tomatoes and four peppers.', zh: '我们拿两公斤番茄和四个甜椒吧。' },
-      { speaker: 'Nora', text: 'Done. Next, we need something green. How about courgettes and a big bunch of basil?', zh: '好。接下来需要点绿色的。西葫芦和一大把罗勒怎么样？' },
-      { speaker: 'Eli', text: 'Perfect. I can make a quick salad with those and some lemon.', zh: '完美。我可以用它们加些柠檬做一份快手沙拉。' },
-      { speaker: 'Nora', text: 'You’re on salad duty, then. I’ll handle the bake.', zh: '那你负责沙拉。我来负责烤菜。' },
-      { speaker: 'Eli', text: 'Deal. What about the dessert?', zh: '成交。甜点呢？' },
-      { speaker: 'Nora', text: 'There’s a stall over there selling fruit. Let’s see what’s in season.', zh: '那边有个摊位卖水果。我们去看看什么当季吧。' },
-      { speaker: 'Eli', text: 'Peaches! They smell incredible. And those plums look really ripe.', zh: '桃子！闻起来太香了。还有那些李子看起来熟透了。' },
-      { speaker: 'Nora', text: 'Let’s buy a few peaches and make a simple warm fruit dish with yogurt.', zh: '我们买几个桃子，做个简单的温热水果配酸奶。' },
-      { speaker: 'Eli', text: 'I’ve never made that before. Is it hard?', zh: '我以前没做过。难吗？' },
-      { speaker: 'Nora', text: 'Not at all. You just slice the fruit, put it in a pan with a little honey, and warm it for ten minutes.', zh: '一点也不难。把水果切片，放锅里加一点蜂蜜，加热十分钟就行。' },
-      { speaker: 'Eli', text: 'That sounds easy enough. And it won’t keep us in the kitchen all evening.', zh: '听起来够简单。而且不会让我们整晚待在厨房里。' },
-      { speaker: 'Nora', text: 'Exactly. Our guests should be able to enjoy the evening too.', zh: '没错。我们的客人也应该能享受晚上。' },
-      { speaker: 'Eli', text: 'Should we make a dressing for the salad, or just buy one?', zh: '沙拉我们要自己做酱汁，还是直接买？' },
-      { speaker: 'Nora', text: 'Let’s make it. Olive oil, lemon, a little mustard and honey. It takes two minutes.', zh: '自己做吧。橄榄油、柠檬、一点芥末和蜂蜜。两分钟就好。' },
-      { speaker: 'Eli', text: 'Fine, but you’re teaching me how to balance the flavours.', zh: '行，不过你要教我怎样把味道调平衡。' },
-      { speaker: 'Nora', text: 'Easy: taste as you go, and add a little salt at the end.', zh: '简单：边尝边调，最后加一点盐。' },
-      { speaker: 'Eli', text: 'Speaking of guests, did you remember that Sam doesn’t eat cheese?', zh: '说到客人，你记得 Sam 不吃奶酪吗？' },
-      { speaker: 'Nora', text: 'Oh no, I forgot. The bake was going to have cheese on top.', zh: '哦不，我忘了。烤菜本来要在上面铺奶酪的。' },
-      { speaker: 'Eli', text: 'No worries. We can put the cheese on one half and leave the other half plain.', zh: '别担心。我们可以一半加奶酪，另一半原味。' },
-      { speaker: 'Nora', text: 'Good thinking. What about Mia? I think she’s vegetarian.', zh: '好主意。Mia 呢？我记得她吃素。' },
-      { speaker: 'Eli', text: 'She is, so let’s use olive oil instead of butter for the vegetables.', zh: '她是，所以蔬菜我们用橄榄油代替黄油吧。' },
-      { speaker: 'Nora', text: 'Fine. Actually, that’s healthier anyway.', zh: '行。其实那样还更健康。' },
-      { speaker: 'Eli', text: 'Now, how much have we spent so far?', zh: '现在我们花了多少了？' },
-      { speaker: 'Nora', text: 'I’ve been keeping track. About thirty-four pounds, including the fruit.', zh: '我一直在记。算上水果大概三十四镑。' },
-      { speaker: 'Eli', text: 'That’s not bad for six people. Let’s get some bread from that baker and then head home.', zh: '六个人这样不贵。我们去那个面包摊买点面包，然后回家吧。' },
-      { speaker: 'Nora', text: 'We still need drinks. Shall we get a few bottles of lemonade?', zh: '我们还需要饮料。买几瓶柠檬水吧？' },
-      { speaker: 'Eli', text: 'Sure. Or we could just serve water with lemon and mint from the garden.', zh: '好啊。或者我们就上水，加柠檬和园子里的薄荷。' },
-      { speaker: 'Nora', text: 'Even better. That saves money and it looks fancy.', zh: '更好。省钱还显得讲究。' },
-      { speaker: 'Eli', text: 'And it’s one less heavy bag to carry.', zh: '还少提一个重袋子。' },
-      { speaker: 'Nora', text: 'Wait, the bread is sold out. The sign says the next batch comes out at eleven.', zh: '等等，面包卖完了。牌子上写着下一炉十一点出炉。' },
-      { speaker: 'Eli', text: 'What time is it now?', zh: '现在几点？' },
-      { speaker: 'Nora', text: 'Ten past ten. Shall we grab a coffee nearby and come back?', zh: '十点十分。我们要不要在附近喝杯咖啡再回来？' },
-      { speaker: 'Eli', text: 'Good idea. I could really use a sit-down.', zh: '好主意。我还真需要坐下歇会儿。' },
-      { speaker: 'Nora', text: 'My treat. You’re helping me carry all this home.', zh: '我请。你要帮我提这么多东西回家。' },
-      { speaker: 'Eli', text: 'Then I’ll get the coffee next time. Let’s find a bench in the sun.', zh: '那下次我请咖啡。我们找个有太阳的长椅吧。' },
-      { speaker: 'Nora', text: 'Sounds like a plan.', zh: '就这么定了。' }
+    "id": "listen-apologies",
+    "title": "Apologies and Prepositions",
+    "zh": "道歉的三种句型：for、to 和单独用",
+    "category": "daily",
+    "topic": "语法 · 日常交际",
+    "level": "B1",
+    "accent": "en-US",
+    "audio": "audio/apologies.mp3",
+    "duration": 213.56,
+    "sourceUrl": "https://voa-story.com/2021-04-09-apologies-and-prepositions/",
+    "sourceNote": "真人原声来自 VOA Learning English《Everyday Grammar》栏目，本站整理时间轴、译文与注释；版权归 VOA 所有。",
+    "summaryZh": "apologize for + 动名词、apologize for + 名词、apologize to + 人，以及单独一个 apologize。中间还有《一条叫旺达的鱼》里一段被倒吊在窗外时的“被迫道歉”，听听什么叫不真诚。",
+    "sentences": [
+      {
+        "start": 2.16,
+        "end": 12.6,
+        "text": "German Chancellor Angela Merkel recently caused protests with the call for a five-day lockdown over the Easter holiday to slow the spread of the coronavirus.",
+        "zh": "德国总理安格拉·默克尔最近呼吁在复活节假期实施为期五天的封锁以减缓新冠病毒传播，这一呼吁引发了抗议。"
+      },
+      {
+        "start": 12.6,
+        "end": 20.52,
+        "text": "She reacted to the opposition by apologizing to members of the German parliament: “The mistake is my mistake alone.",
+        "zh": "她对此番反对的回应是向德国议会议员道歉：“这个错误完全是我一个人的错误。"
+      },
+      {
+        "start": 22,
+        "end": 25.26,
+        "text": "I ask both the public and you… for forgiveness.”",
+        "zh": "我请求公众和你们……的原谅。”"
+      },
+      {
+        "start": 25.42,
+        "end": 30.02,
+        "text": "In an apology, someone takes responsibility for making a mistake.",
+        "zh": "道歉时，某人为犯下的错误承担责任。"
+      },
+      {
+        "start": 30.34,
+        "end": 36.72,
+        "text": "Today, we will look at how we use the verb “apologize” with prepositions and gerunds.",
+        "zh": "今天，我们将看看如何把动词“apologize”与介词和动名词搭配使用。"
+      },
+      {
+        "start": 36.72,
+        "end": 38.72,
+        "text": "Apologize for (verb +ing)",
+        "zh": "为（做）某事道歉：apologize for + 动词-ing"
+      },
+      {
+        "start": 38.88,
+        "end": 45.4,
+        "text": "The most common sentence structure we find with the word “apologize” is: “apologize for (verb +ing).”",
+        "zh": "我们发现，“apologize”一词最常见的句型是：“apologize for (verb +ing)”。"
+      },
+      {
+        "start": 45.4,
+        "end": 50.54,
+        "text": "For example, after an argument with a friend, you might say:",
+        "zh": "例如，和朋友争吵之后，你可能会说："
+      },
+      {
+        "start": 51.96,
+        "end": 54.4,
+        "text": "I apologize for being angry last night.",
+        "zh": "我为昨晚发脾气道歉。"
+      },
+      {
+        "start": 54.4,
+        "end": 55.9,
+        "text": "Will you forgive me?",
+        "zh": "你能原谅我吗？"
+      },
+      {
+        "start": 57.66,
+        "end": 66.14,
+        "text": "It is easy to change this sentence to talk about something you did not do by simply adding the word “not.”",
+        "zh": "只要加上“not”这个词，就很容易把这个句子改成谈论你没有做的事。"
+      },
+      {
+        "start": 66.5,
+        "end": 70.2,
+        "text": "I apologize for not coming to your party last weekend.",
+        "zh": "我为上周末没来参加你的派对道歉。"
+      },
+      {
+        "start": 70.46,
+        "end": 73.56,
+        "text": "My relatives came to visit.",
+        "zh": "我的亲戚来看我了。"
+      },
+      {
+        "start": 73.74,
+        "end": 74.66,
+        "text": "Apologize for (noun)",
+        "zh": "为某事道歉：apologize for + 名词"
+      },
+      {
+        "start": 74.66,
+        "end": 78.08,
+        "text": "The -ing form of a verb is called a gerund.",
+        "zh": "动词的 -ing 形式叫做动名词。"
+      },
+      {
+        "start": 78.08,
+        "end": 81.08,
+        "text": "It acts like a noun.",
+        "zh": "它的作用相当于名词。"
+      },
+      {
+        "start": 81.22,
+        "end": 88.44,
+        "text": "We can also use the word “apologize” before a noun, as in this sentence structure: “apologize for (noun).”",
+        "zh": "我们也可以把“apologize”用在名词前，比如这个句型：“apologize for (noun)”。"
+      },
+      {
+        "start": 88.68,
+        "end": 93.7,
+        "text": "Imagine you had to go into a meeting in progress.",
+        "zh": "想象你不得不走进一场正在进行的会议。"
+      },
+      {
+        "start": 94.04,
+        "end": 97.26,
+        "text": "Then you would say,",
+        "zh": "那么你会说："
+      },
+      {
+        "start": 97.26,
+        "end": 98.94,
+        "text": "I apologize for the rude interruption.",
+        "zh": "我为冒昧打断道歉。"
+      },
+      {
+        "start": 98.94,
+        "end": 99.84,
+        "text": "Apologize to (noun)",
+        "zh": "向某人道歉：apologize to + 名词"
+      },
+      {
+        "start": 101.06,
+        "end": 106.32,
+        "text": "The third structure you will see with the word “apologize” is “apologize to (noun).”",
+        "zh": "你会看到的“apologize”的第三种结构是“apologize to (noun)”。"
+      },
+      {
+        "start": 108.16,
+        "end": 113.8,
+        "text": "Parents often need to tell their young children to apologize to a friend after a fight.",
+        "zh": "父母常常需要告诉年幼的孩子，吵架后要向朋友道歉。"
+      },
+      {
+        "start": 115.3,
+        "end": 116.76,
+        "text": "You should apologize to Sasha.",
+        "zh": "你应该向萨莎道歉。"
+      },
+      {
+        "start": 116.76,
+        "end": 118.66,
+        "text": "You should not take her toys.",
+        "zh": "你不应该拿她的玩具。"
+      },
+      {
+        "start": 118.8,
+        "end": 119.06,
+        "text": "Apologize",
+        "zh": "Apologize（单独使用）"
+      },
+      {
+        "start": 119.48,
+        "end": 123.76,
+        "text": "Finally, we can use the word “apologize” alone.",
+        "zh": "最后，我们可以单独使用“apologize”这个词。"
+      },
+      {
+        "start": 124.7,
+        "end": 131.46,
+        "text": "An internet company made a mistake and sent out this message to their customers:",
+        "zh": "一家互联网公司出了错，向客户发送了这样一条消息："
+      },
+      {
+        "start": 132.44,
+        "end": 135.54,
+        "text": "There has been an error on our part and we apologize.",
+        "zh": "我们这边出现了一个错误，我们深表歉意。"
+      },
+      {
+        "start": 135.54,
+        "end": 136.94,
+        "text": "Do you believe every apology?",
+        "zh": "你相信每一个道歉吗？"
+      },
+      {
+        "start": 138.68,
+        "end": 146.32,
+        "text": "Sometimes people say they are sorry but we do not believe they really feel bad for saying or doing the wrong thing.",
+        "zh": "有时候人们说他们很抱歉，但我们并不相信他们真的为说错或做错的事感到难过。"
+      },
+      {
+        "start": 147.06,
+        "end": 151.16,
+        "text": "Here is an example from a popular movie of an apology that may not be sincere.",
+        "zh": "下面是一部热门电影里的例子，一个可能并不真诚的道歉。"
+      },
+      {
+        "start": 152.56,
+        "end": 157.98,
+        "text": "In the comedy film, A Fish Called Wanda, John Cleese plays Archie Leach, and Kevin Kline plays Otto.",
+        "zh": "在喜剧电影《一条叫旺达的鱼》中，约翰·克里斯饰演阿奇·利奇，凯文·克莱恩饰演奥托。"
+      },
+      {
+        "start": 159.46,
+        "end": 163.18,
+        "text": "Otto becomes angry with Archie for saying Otto is crazy.",
+        "zh": "奥托因为阿奇说奥托疯了而对他大发雷霆。"
+      },
+      {
+        "start": 163.52,
+        "end": 169.42,
+        "text": "As Otto holds Archie by his feet upside-down from a window, Archie must apologize.",
+        "zh": "奥托抓住阿奇的双脚，把他倒吊在窗外，阿奇只好道歉。"
+      },
+      {
+        "start": 169.54,
+        "end": 170.38,
+        "text": "Now, apologize!",
+        "zh": "（奥托）现在，道歉！",
+        "speaker": "Otto"
+      },
+      {
+        "start": 170.38,
+        "end": 171.56,
+        "text": "What me, to you?",
+        "zh": "（阿奇）什么，我，跟你？",
+        "speaker": "Archie"
+      },
+      {
+        "start": 173.06,
+        "end": 173.34,
+        "text": "Apologize.",
+        "zh": "（奥托）道歉。",
+        "speaker": "Otto"
+      },
+      {
+        "start": 173.34,
+        "end": 174.96,
+        "text": "All right, all right, I apologize.",
+        "zh": "（阿奇）好吧，好吧，我道歉。",
+        "speaker": "Archie"
+      },
+      {
+        "start": 175.14,
+        "end": 175.9,
+        "text": "You’re really sorry.",
+        "zh": "（奥托）你是真的感到抱歉。",
+        "speaker": "Otto"
+      },
+      {
+        "start": 175.9,
+        "end": 178.6,
+        "text": "I’m really really sorry, I apologize unreservedly.",
+        "zh": "（阿奇）我真的真的很抱歉，我毫无保留地道歉。",
+        "speaker": "Archie"
+      },
+      {
+        "start": 180.36,
+        "end": 183.5,
+        "text": "You take it back.",
+        "zh": "（奥托）你把话收回去。",
+        "speaker": "Otto"
+      },
+      {
+        "start": 183.92,
+        "end": 198.42,
+        "text": "I do… and I hereby undertake not to repeat any such slander at any time in the future.",
+        "zh": "（阿奇）我收回……我特此保证，今后任何时候都不会再重复此类诽谤。",
+        "speaker": "Archie"
+      },
+      {
+        "start": 199.36,
+        "end": 200.16,
+        "text": "OK",
+        "zh": "（奥托）行。",
+        "speaker": "Otto"
+      },
+      {
+        "start": 200.6,
+        "end": 211.04,
+        "text": "Now, do you really believe Archie means what he is saying?",
+        "zh": "那么，你真的相信阿奇说的话是真心话吗？"
+      },
+      {
+        "start": 211.04,
+        "end": 211.82,
+        "text": "I’m Jill Robbins.",
+        "zh": "我是吉尔·罗宾斯。"
+      }
     ],
-    phrases: [
-      { en: 'on my own', zh: '独自；靠自己' },
-      { en: 'a big vegetable bake', zh: '一大份烤蔬菜' },
-      { en: 'stall', zh: '摊位' },
-      { en: 'a bargain', zh: '便宜货；划算的东西' },
-      { en: 'compared to', zh: '和……相比' },
-      { en: 'courgette', zh: '西葫芦', note: '英式英语；美式英语常说 zucchini。' },
-      { en: 'a bunch of basil', zh: '一把罗勒' },
-      { en: 'on salad duty', zh: '负责做沙拉' },
-      { en: 'in season', zh: '当季的' },
-      { en: 'ripe', zh: '成熟的' },
-      { en: 'Not at all.', zh: '一点也不。' },
-      { en: 'Speaking of ...', zh: '说到……' },
-      { en: 'No worries.', zh: '别担心；没关系。' },
-      { en: 'plain', zh: '原味的；不加配料的' },
-      { en: 'keep track', zh: '记录；留意' },
-      { en: 'sold out', zh: '卖完了' },
-      { en: 'My treat.', zh: '我请客。' }
+    "phrases": [
+      {
+        "en": "take responsibility for",
+        "zh": "对……承担责任"
+      },
+      {
+        "en": "apologize for + 动名词",
+        "zh": "为做过（或没做）某事道歉",
+        "note": "如 apologize for being angry / for not coming。"
+      },
+      {
+        "en": "gerund",
+        "zh": "动名词"
+      },
+      {
+        "en": "in progress",
+        "zh": "正在进行的"
+      },
+      {
+        "en": "rude interruption",
+        "zh": "冒昧的打断"
+      },
+      {
+        "en": "apologize to + 人",
+        "zh": "向某人道歉"
+      },
+      {
+        "en": "on our part",
+        "zh": "我们这边的；我方造成的"
+      },
+      {
+        "en": "sincere",
+        "zh": "真诚的"
+      },
+      {
+        "en": "unreservedly",
+        "zh": "毫无保留地"
+      },
+      {
+        "en": "take it back",
+        "zh": "收回（说过的话）"
+      },
+      {
+        "en": "slander",
+        "zh": "诽谤；诋毁"
+      },
+      {
+        "en": "hereby undertake",
+        "zh": "特此保证"
+      }
     ],
-    tip: '英式发音里 half 读 /hɑːf/，tomato 读 /təˈmɑːtəʊ/。注意 “two fifty”“thirty-four pounds” 的价格读法，以及 “What about...”“Speaking of...” 自然开启新话题的语调。'
+    "tip": "第 35–43 句是电影对白：Otto 语气咄咄逼人、一句一顿（Now, apologize! / Apologize. / You’re really sorry.），Archie 从敷衍到夸张地拖长音（I’m really really sorry… unreservedly）。第 2 句 I ask both the public and you… for forgiveness 在 you 后有停顿；结尾 Do you really believe… 语调意味深长。",
+    "sourceDate": "2021-10-14"
   }
 );
