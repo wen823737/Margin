@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-01T18:28:55.194Z",
+  "updatedAt": "2027-01-02T06:13:41.267Z",
   "status": [
     {
       "source": "Aeon RSS",
@@ -8,13 +8,13 @@
       "message": "已更新 20 条"
     },
     {
-      "source": "BBC 6 Minute English",
+      "source": "VOA Learning English",
       "ok": true,
       "count": 10,
       "message": "已更新 10 条"
     },
     {
-      "source": "VOA Learning English",
+      "source": "BBC 6 Minute English",
       "ok": false,
       "count": 0,
       "message": "HTTP 429"
@@ -136,6 +136,116 @@
       "url": "http://www.bbc.co.uk/programmes/p0pk7d0p",
       "date": "2026-10-29",
       "audio": "http://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0pk7c8b.mp3"
+    },
+    {
+      "id": "srv-2868682156",
+      "kind": "listening",
+      "source": "VOA Learning English",
+      "title": "Learning English Podcast - March 31, 2025",
+      "author": "VOA Learning English",
+      "summary": "Learning English uses a limited vocabulary and are read at a slower pace than VOA's other English broadcasts. Previously known as Special English.",
+      "url": "https://learningenglish.voanews.com/a/8011955.html",
+      "date": "2025-03-31",
+      "audio": "https://voa-audio.voanews.eu/vle/2025/03/31/20250331-003003-vle122-program_hq.mp3"
+    },
+    {
+      "id": "srv-1712039051",
+      "kind": "listening",
+      "source": "VOA Learning English",
+      "title": "Learning English Podcast - March 30, 2025",
+      "author": "VOA Learning English",
+      "summary": "Learning English use a limited vocabulary and are read at a slower pace than VOA's other English broadcasts. Previously known as Special English.",
+      "url": "https://learningenglish.voanews.com/a/8011766.html",
+      "date": "2025-03-30",
+      "audio": "https://voa-audio.voanews.eu/vle/2025/03/30/20250330-003003-vle122-program_hq.mp3"
+    },
+    {
+      "id": "srv-547148908",
+      "kind": "listening",
+      "source": "VOA Learning English",
+      "title": "Learning English Podcast - March 29, 2025",
+      "author": "VOA Learning English",
+      "summary": "Learning English use a limited vocabulary and are read at a slower pace than VOA's other English broadcasts. Previously known as Special English.",
+      "url": "https://learningenglish.voanews.com/a/8011291.html",
+      "date": "2025-03-29",
+      "audio": "https://voa-audio.voanews.eu/vle/2025/03/29/20250329-003003-vle122-program_hq.mp3"
+    },
+    {
+      "id": "srv-2620046053",
+      "kind": "listening",
+      "source": "VOA Learning English",
+      "title": "Learning English Podcast - March 28, 2025",
+      "author": "VOA Learning English",
+      "summary": "Learning English use a limited vocabulary and are read at a slower pace than VOA's other English broadcasts. Previously known as Special English.",
+      "url": "https://learningenglish.voanews.com/a/8010124.html",
+      "date": "2025-03-28",
+      "audio": "https://voa-audio.voanews.eu/vle/2025/03/28/20250328-003003-vle122-program_hq.mp3"
+    },
+    {
+      "id": "srv-1425539609",
+      "kind": "listening",
+      "source": "VOA Learning English",
+      "title": "Learning English Podcast - March 27, 2025",
+      "author": "VOA Learning English",
+      "summary": "Learning English use a limited vocabulary and are read at a slower pace than VOA's other English broadcasts. Previously known as Special English.",
+      "url": "https://learningenglish.voanews.com/a/8008768.html",
+      "date": "2025-03-27",
+      "audio": "https://voa-audio.voanews.eu/vle/2025/03/27/20250327-003003-vle122-program_hq.mp3"
+    },
+    {
+      "id": "srv-2161295179",
+      "kind": "listening",
+      "source": "VOA Learning English",
+      "title": "Learning English Podcast - March 26, 2025",
+      "author": "VOA Learning English",
+      "summary": "Learning English use a limited vocabulary and are read at a slower pace than VOA's other English broadcasts. Previously known as Special English.",
+      "url": "https://learningenglish.voanews.com/a/8007423.html",
+      "date": "2025-03-26",
+      "audio": "https://voa-audio.voanews.eu/vle/2025/03/26/20250326-003003-vle122-program_hq.mp3"
+    },
+    {
+      "id": "srv-1516850774",
+      "kind": "listening",
+      "source": "VOA Learning English",
+      "title": "Learning English Podcast - March 25, 2025",
+      "author": "VOA Learning English",
+      "summary": "Learning English use a limited vocabulary and are read at a slower pace than VOA's other English broadcasts. Previously known as Special English.",
+      "url": "https://learningenglish.voanews.com/a/8005986.html",
+      "date": "2025-03-25",
+      "audio": "https://voa-audio.voanews.eu/vle/2025/03/25/20250325-003003-vle122-program_hq.mp3"
+    },
+    {
+      "id": "srv-1817876717",
+      "kind": "listening",
+      "source": "VOA Learning English",
+      "title": "Learning English Podcast - March 24, 2025",
+      "author": "VOA Learning English",
+      "summary": "Learning English uses a limited vocabulary and are read at a slower pace than VOA's other English broadcasts. Previously known as Special English.",
+      "url": "https://learningenglish.voanews.com/a/8004565.html",
+      "date": "2025-03-24",
+      "audio": "https://voa-audio.voanews.eu/vle/2025/03/24/20250324-003003-vle122-program_hq.mp3"
+    },
+    {
+      "id": "srv-1456948847",
+      "kind": "listening",
+      "source": "VOA Learning English",
+      "title": "Learning English Podcast - March 23, 2025",
+      "author": "VOA Learning English",
+      "summary": "Learning English use a limited vocabulary and are read at a slower pace than VOA's other English broadcasts. Previously known as Special English.",
+      "url": "https://learningenglish.voanews.com/a/8003884.html",
+      "date": "2025-03-23",
+      "audio": "https://voa-audio.voanews.eu/vle/2025/03/23/20250323-003003-vle122-program_hq.mp3"
+    },
+    {
+      "id": "srv-983472326",
+      "kind": "listening",
+      "source": "VOA Learning English",
+      "title": "Learning English Podcast - March 22, 2025",
+      "author": "VOA Learning English",
+      "summary": "Learning English use a limited vocabulary and are read at a slower pace than VOA's other English broadcasts. Previously known as Special English.",
+      "url": "https://learningenglish.voanews.com/a/8003174.html",
+      "date": "2025-03-22",
+      "audio": "https://voa-audio.voanews.eu/vle/2025/03/22/20250322-003003-vle122-program_hq.mp3"
     },
     {
       "id": "srv-580490150",
